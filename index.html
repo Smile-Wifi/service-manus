@@ -92,11 +92,17 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
 .plan b{font-size:24px;font-weight:800}
 .plan .cta{background:#fff;color:#c2480d;font-size:15px;padding:10px 16px}
 .avs{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}
-.tg.ok{background:#dff6ea;color:#17703f}
+.tg.ok{background:#dff6ea;color:#17703f}.tg.dn{background:#e6e3f7;color:#4b3fa3}.tg.cx{background:#fde0e0;color:#b42323}.rg .tg{display:block}
+.pro.bk{flex-wrap:wrap}.act{flex:1 0 100%;display:flex;gap:8px}.act button{flex:1;min-height:44px;border-radius:99px;font-weight:800;font-size:15px}.act .pri{background:var(--or);color:#fff}.act .sec{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.bsr{padding:0 14px}.bsr input{width:100%;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}.bsr input:focus{border-color:var(--or);outline:none}
+.chip .cnt{opacity:.7;font-weight:800;margin-left:2px}
 .sv{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .sv button{background:var(--card);border-radius:14px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:700;box-shadow:0 4px 12px rgba(20,20,60,.08);border:2px solid transparent}
 .sv button span{font-size:28px}
 .sv button.sel{border-color:var(--or)}
+[hidden]{display:none!important}
+.pt tfoot th,.pt tfoot td{border-bottom:0;padding-top:14px;vertical-align:middle}.pt tfoot th{font-weight:800}.pb{width:100%;min-height:44px;padding:8px 6px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.2}.pb.pri{background:var(--or);color:#fff}.pb.sec{background:transparent;border:2px solid var(--line);color:var(--ink)}.pb.arm{border-color:var(--or);color:var(--or)}
+.pt{overflow-x:auto;margin-top:8px}.pt table{width:100%;border-collapse:collapse;font-size:14px;min-width:300px}.pt th,.pt td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:500;color:var(--ink)}.pt thead th{font-weight:800;font-size:15px}.pt thead th.pm{color:var(--or)}.pt tbody th{text-align:left;font-weight:500}.pt tbody tr:first-child td{font-weight:800;font-size:16px}.pt tbody tr:last-child th,.pt tbody tr:last-child td{border-bottom:0}.bd{display:inline-block;background:#dff6ea;color:#17703f;font-weight:700;font-size:13px;padding:4px 8px;border-radius:6px}
 .ml{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:10px;font-weight:700}
 .ml li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:#16a34a;color:#fff;font-size:13px}
 .ml small{color:var(--mute);font-weight:500}
@@ -181,7 +187,7 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
   <div class="sec"><h3>🕒 Recent Bookings</h3><button id="all">See all →</button></div>
   <div class="list" id="list" style="margin-top:-4px"></div>
   </div>
-  <div id="v-bk" hidden><div class="vh"><h2>Bookings</h2><p>Manage your customer requests</p></div><div class="chips" id="bchips"></div><div class="list" id="blist" style="margin-top:0"></div></div>
+  <div id="v-bk" hidden><div class="vh"><h2>Bookings</h2><p>Manage your customer requests</p></div><div class="bsr"><input id="bq" type="search" placeholder="Search customer or service" aria-label="Search bookings by customer or service" autocomplete="off"></div><div class="chips" id="bchips"></div><div class="list" id="blist" style="margin-top:0"></div></div>
   <div id="v-sv" hidden><div class="vh"><h2>My Services</h2><p>Services you offer to customers</p></div>
     <div class="list" id="slist" style="margin-top:14px;padding-bottom:0"></div>
     <div style="padding:0 14px"><button class="cta" id="addbtn" style="width:100%;margin:14px 0" aria-expanded="false" aria-controls="addp">+ Add a service</button></div>
@@ -190,17 +196,18 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
       <label>Rate per hour (₱)<input id="sr" type="number" min="1" inputmode="numeric" placeholder="350"></label>
       <button class="cta" id="ssave">Save service</button></div></div>
   <div id="v-in" hidden><div class="vh"><h2>Inbox</h2><p id="inc"></p></div><div class="list" id="ilist" style="margin-top:14px"></div></div>
-  <div id="v-th" hidden><div class="vh th"><button id="back" aria-label="Back to inbox">←</button><div><h2 id="thn"></h2><p>Customer</p></div></div>
+  <div id="v-th" hidden><div class="vh th"><button id="back" aria-label="Back to inbox">←</button><div><h2 id="thn"></h2><p id="thp">Customer</p></div></div>
     <div class="msgs" id="msgs"></div><div class="chips" id="qr" style="padding-top:0"></div>
     <div class="cmp"><input id="mi" placeholder="Type a message…" aria-label="Message"><button id="send" aria-label="Send message">➤</button></div></div>
   <div id="v-pf" hidden><div class="vh"><h2>Juan Dela Cruz</h2><p>Merchant id : 004568</p><button class="st" id="on" aria-pressed="true">● Online</button></div>
     <div style="padding:14px 14px 20px"><div class="ms" style="margin-top:0"><div><b>12</b><small>Bookings this month</small><i>↑ +20%</i></div><div><b>48</b><small>New customers</small><i>↑ +15%</i></div><div><b>4.8</b><small>Average rating</small><i class="gs">★★★★★</i></div></div>
-    <div class="plan"><div><small>👑 Premium Plan</small><b>₱399/month</b></div><button class="cta" data-toast="Plan management opened">Manage Plan</button></div>
+    <div class="plan"><div><small>👑 <span id="hpn">Premium</span> Plan</small><b id="hpp">₱399/month</b></div><button class="cta" data-v="sb">Manage Plan</button></div>
     <button class="up" style="margin-top:14px" data-toast="You have been logged out (demo)">Log out</button></div></div>
 
 
   <div id="v-mk" hidden><div class="vh"><h2>AI Marketing</h2><p>Premium • captions, posters &amp; videos</p></div>
-    <div style="padding:14px"><div class="ms" style="margin-top:0;grid-template-columns:1fr 1fr"><div><b id="qv">4</b><small>Videos left this month</small></div><div><b id="qp">10</b><small>Posters left this month</small></div></div>
+    <div class="addp" id="mklock" hidden style="margin:14px"><b>🔒 Premium feature</b><span style="color:var(--mute);font-weight:500">AI videos, posters and captions are included with the Premium plan (₱399/month).</span><button class="cta" data-pl="Premium">Upgrade to Premium</button></div>
+    <div style="padding:14px" id="mkbody"><div class="ms" style="margin-top:0;grid-template-columns:1fr 1fr"><div><b id="qv">4</b><small>Videos left this month</small></div><div><b id="qp">10</b><small>Posters left this month</small></div></div>
     <div class="addp" style="margin:14px 0 0"><label>Service to promote<select id="mks"></select></label>
       <div class="chips" id="mkt"></div>
       <button class="cta" id="mkg">Generate caption &amp; hashtags</button>
@@ -213,14 +220,21 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
     <div class="list" id="rvl" style="padding:14px 0 0"></div></div></div>
   <div id="v-sb" hidden><div class="vh"><h2>Subscription</h2><p>Manage your plan</p></div>
     <div style="padding:14px 14px 20px;display:grid;gap:14px">
-      <div class="plan"><div><small>👑 Premium Plan • <span id="sbs">Active</span></small><b>₱399/month</b><small id="sbr" style="font-weight:500">Renews Dec 28, 2026</small></div><button class="cta" data-toast="Billing details opened">Billing</button></div>
-      <div class="addp" style="margin:0"><b>Your Premium benefits</b><ul class="ml" style="margin:0"><li>AI Promotional Videos <small>(4 per month)</small></li><li>Marketing Posters <small>(10 per month)</small></li><li>AI Captions &amp; Hashtags</li></ul></div>
-      <div class="addp" style="margin:0"><b>Free plan</b><span style="color:var(--mute);font-weight:500">Basic profile, bookings and inbox. No AI marketing tools.</span></div>
-      <button class="up" id="sbc">Cancel subscription</button></div></div>
+      <div class="plan"><div><small>👑 <span id="sbn">Premium</span> Plan • <span id="sbs">Active</span></small><b id="sbp">₱399/month</b><small id="sbr" style="font-weight:500">Renews Dec 28, 2026</small></div><button class="cta" data-toast="Billing details opened">Billing</button></div>
+      <div class="addp" style="margin:0"><b id="sbbt">Your Premium benefits</b><ul class="ml" id="sbb" style="margin:0"><li>AI Promotional Videos <small>(4 per month)</small></li><li>Marketing Posters <small>(10 per month)</small></li><li>AI Captions &amp; Hashtags</li><li>Advanced AI customer chat</li><li>Automated customer follow-ups</li></ul></div>
+      <div class="addp" style="margin:0"><b>Service Buddy AI – Suggested Pricing</b><div class="pt"><table><thead><tr><th scope="col">Feature</th><th scope="col">Basic</th><th scope="col" class="pm">Premium</th></tr></thead><tbody><tr><th scope="row">Monthly subscription</th><td>₱199</td><td>₱399</td></tr><tr><th scope="row">Customer matching</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr><tr><th scope="row">Booking management</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr><tr><th scope="row">AI customer chat</th><td>Basic</td><td>Advanced</td></tr><tr><th scope="row">AI promotional videos</th><td><span aria-label="Not included">—</span></td><td>4 per month</td></tr><tr><th scope="row">Promotional posters</th><td><span aria-label="Not included">—</span></td><td>10 per month</td></tr><tr><th scope="row">AI marketing captions</th><td><span aria-label="Not included">—</span></td><td>Included</td></tr><tr><th scope="row">Customer follow-ups</th><td>Basic</td><td>Automated</td></tr></tbody><tfoot><tr><th scope="row">Your plan</th><td id="plb"></td><td id="plp"></td></tr></tfoot></table></div></div>
+      <button class="up" id="sbc">Cancel subscription</button>
+      <button class="chip" data-ca="Billing" style="justify-self:center">Need billing help? Contact admin</button></div></div>
+  <div id="v-ca" hidden><div class="vh th"><button id="caback" aria-label="Back">←</button><div><h2>Contact Admin</h2><p>We usually reply within 24 hours</p></div></div>
+    <div class="addp" style="margin-top:14px"><b>What do you need help with?</b><div class="chips" id="ctp"></div>
+      <label>Your message<textarea id="cam" rows="6" maxlength="500" placeholder="Describe your concern…"></textarea></label>
+      <small id="cac" style="color:var(--mute);text-align:right">0/500</small>
+      <button class="cta" id="cas">Send to admin</button>
+      <small style="color:var(--mute)">Your merchant ID (004568) and current plan are shared with the admin.</small></div></div>
   <div id="v-st" hidden><div class="vh"><h2>Settings</h2><p>Preferences &amp; account</p></div>
     <div class="list" id="stl" style="margin-top:14px;padding-bottom:0"></div>
     <div class="addp" style="margin-top:14px"><label>Language<select id="lg"><option>English</option><option>Filipino</option><option>Cebuano</option></select></label><label>Service area<input id="sa" maxlength="40" placeholder="e.g. Quezon City"></label><button class="cta" id="ssv">Save settings</button></div>
-    <div style="padding:0 14px 20px"><button class="up" data-toast="You have been logged out (demo)">Log out</button></div></div>
+    <div style="padding:0 14px 20px"><button class="up" data-ca="" style="margin-bottom:10px;background:var(--or)">💬 Contact Admin</button><button class="up" data-toast="You have been logged out (demo)">Log out</button></div></div>
 
   
 <nav aria-label="Main">
@@ -233,14 +247,15 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
   <button class="dx" id="dx" aria-label="Close menu">✕</button>
   <div class="db"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 30 32 8l26 22M14 26v28h36V26"/><path d="M22 40l8 6 10-8"/></svg><h1>Service<br>Buddy AI</h1><p>Find. Book. Grow.</p></div>
   <div id="dnav" role="navigation" aria-label="Menu"></div>
-  <div class="dup"><div style="font-size:30px">🚀</div><h4>Upgrade to Premium</h4><p>Get AI Videos, Posters &amp; More!</p><button class="gold" id="dgo">Go Premium</button></div>
+  <div class="dup" id="dupc"><div style="font-size:30px">🚀</div><h4>Upgrade to Premium</h4><p>Get AI Videos, Posters &amp; More!</p><button class="gold" id="dgo">Go Premium</button></div>
 </aside>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=s=>document.querySelector(s);
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200)}
 const cats=[["Carpenter","🔨","c1"],["Plumber","🔧","c2"],["Electrician","⚡","c3"],["Barber","✂️","c4"],["Massage Therapist","💆","c1"],["House Cleaning","🧹","c2"],["Aircon Technician","❄️","c3"],["Painter","🖌️","c4"],["Appliance Repair","🛠️","c1"],["Gardening / Gardener","🌱","c2"],["Nail Technician","💅","c3"],["Makeup Artist","💄","c4"],["Laundry Services","🧺","c1"],["Motorcycle Mechanic","🏍️","c2"],["Pest Control","🐜","c3"],["Roofer","🏠","c4"],["Welder","🔥","c1"],["Mason / Concrete Worker","🧱","c2"],["Tile Installer","🔲","c3"],["Glass and Aluminum Installer","🪟","c4"],["Locksmith","🔑","c1"],["Furniture Maker","🪑","c2"],["Handyman","🧰","c3"],["CCTV Installer","📹","c4"],["Solar Panel Installer","☀️","c1"],["Hair Stylist","💇","c2"],["Facial / Skin Care Therapist","🧖","c3"],["Eyelash Technician","👁️","c4"],["Eyebrow / Microblading Artist","🪮","c1"],["Personal Trainer","🏋️","c2"],["Yoga Instructor","🧘","c3"],["Home Caregiver","🧑‍⚕️","c4"],["Private Tutor","📚","c1"],["Music Teacher","🎵","c2"],["Language Tutor","🗣️","c3"],["Computer Technician","💻","c4"],["Graphic Designer","🎨","c1"],["Video Editor","🎬","c2"],["Photographer","📷","c3"],["Virtual Assistant","🎧","c4"],["Private Driver","🚗","c1"],["Delivery / Errand Service","📦","c2"],["Pet Groomer","🐩","c3"],["Pet Sitter","🐾","c4"],["Dog Trainer","🐕","c1"],["Event Planner","🎉","c2"],["Caterer","🍽️","c3"],["Home Baker","🧁","c4"],["Tailor / Dressmaker","🧵","c1"],["Shoe and Bag Repair","👜","c2"]];
-const bks=[["Maria Santos","Carpenter","Quezon City","Confirmed","Today, 3:30 PM","#c2410c"],["Pedro Reyes","Plumber","Manila","Pending","Today, 2:15 PM","#0f766e"],["Ana Cruz","Massage Therapist","Makati","Confirmed","Today, 1:45 PM","#a21caf"]];
+const bks=[["Maria Santos","Carpenter","Quezon City","Confirmed","Today, 3:30 PM","#c2410c"],["Pedro Reyes","Plumber","Manila","Pending","Today, 2:15 PM","#0f766e"],["Ana Cruz","Massage Therapist","Makati","Confirmed","Today, 1:45 PM","#a21caf"],["Carlo Mendoza","Barber","Mandaluyong","Pending","Tomorrow, 9:00 AM","#15803d"],["Juan Dela Cruz","Electrician","Pasig","Completed","Yesterday, 4:00 PM","#1d4ed8"],["Liza Ramos","House Cleaning","Taguig","Cancelled","Yesterday, 10:00 AM","#be123c"]];
+try{const m=JSON.parse(localStorage.getItem("sbm-bst")||"{}");bks.forEach(b=>{if(m[b[0]])b[3]=m[b[0]]})}catch(e){}
 let cat=null,query="";
 const store={get(k){try{return localStorage.getItem("sbm-"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("sbm-"+k,v)}catch(e){}}};
 function setPhoto(el,src){const im=new Image();im.alt="";im.src=src;el.textContent="";el.appendChild(im)}
@@ -251,18 +266,22 @@ function renderCats(){const el=$("#cats"),x=el.scrollLeft;let h="";
   if(!$("#cdots").children.length)$("#cdots").innerHTML=Array.from({length:NP},(_,i)=>`<button data-p="${i}" aria-label="Page ${i+1} of ${NP}"></button>`).join("");
   dots()}
 function dots(){const el=$("#cats"),p=Math.round(el.scrollLeft/el.clientWidth);document.querySelectorAll("#cdots button").forEach((b,i)=>b.setAttribute("aria-current",i===p))}
+function bcard(b){const n=b[0],st=b[3],cls={Pending:"tb",Confirmed:"ok",Completed:"dn",Cancelled:"cx"}[st]||"tb";
+  const A=st==="Pending"?[["Confirmed","Accept","pri"],["Cancelled","Decline","sec"]]:st==="Confirmed"?[["Completed","Complete","pri"],["Cancelled","Cancel","sec"]]:[];
+  return `<article class="pro bk"><div class="ph"><button class="av pic" data-key="${n}" aria-label="Change photo for ${n}" style="background:${b[5]}">${n.split(" ").map(w=>w[0]).join("")}</button><span class="ck" aria-label="Verified">✓</span></div><div class="info"><b style="font-size:19px">${n}</b><small style="font-size:14px">${b[1]} • ${b[2]}</small></div><div class="rg"><span class="tg ${cls}" style="padding:9px 6px;font-size:15px;border-radius:99px">${st}</span><span class="when">${b[4]}</span></div>${A.length?`<div class="act">${A.map(a=>`<button class="${a[2]}" data-act="${a[0]}" data-n="${n}" aria-label="${a[1]} booking for ${n}">${a[1]}</button>`).join("")}</div>`:""}</article>`}
+const MSG={Confirmed:"Booking accepted",Completed:"Marked as completed",Cancelled:"Booking cancelled"};
+function setStatus(n,st){const b=bks.find(x=>x[0]===n);if(!b||b[3]===st)return;const was=b[3];b[3]=st;
+  try{const m=JSON.parse(localStorage.getItem("sbm-bst")||"{}");m[n]=st;localStorage.setItem("sbm-bst",JSON.stringify(m))}catch(e){}
+  renderList();renderB();updBadges();toast(was==="Pending"&&st==="Cancelled"?"Booking declined":MSG[st])}
 function renderList(){
   const L=bks.filter(b=>(!cat||b[1]===cat)&&(!query||(b[0]+b[1]+b[2]).toLowerCase().includes(query)));
-  $("#list").innerHTML=L.length?L.map(b=>`<article class="pro"><div class="ph"><button class="av pic" data-key="${b[0]}" aria-label="Change photo for ${b[0]}" style="background:${b[5]}">${b[0].split(" ").map(w=>w[0]).join("")}</button><span class="ck" aria-label="Verified">✓</span></div>
-  <div class="info"><b style="font-size:19px">${b[0]}</b><small style="font-size:14px">${b[1]} • ${b[2]}</small></div>
-  <div class="rg"><button class="tg ${b[3]=="Confirmed"?"ok":"tb"}" style="padding:9px 6px;font-size:15px;border-radius:99px" ${b[3]=="Pending"?`data-cf="${b[0]}" aria-label="Confirm booking for ${b[0]}"`:""}>${b[3]}</button><span class="when">${b[4]}</span></div></article>`).join(""):`<div class="empty">No bookings in this category yet.</div>`;
+  $("#list").innerHTML=L.length?L.map(bcard).join(""):`<div class="empty">No bookings in this category yet.</div>`;
   document.querySelectorAll(".pic").forEach(el=>{const s=store.get(el.dataset.key);if(s)setPhoto(el,s)})}
 renderCats();renderList();
 $("#cats").addEventListener("scroll",()=>requestAnimationFrame(dots),{passive:true});
 $("#cdots").onclick=e=>{const b=e.target.closest("[data-p]");if(b)$("#cats").scrollTo({left:b.dataset.p*$("#cats").clientWidth,behavior:"smooth"})};
 $("#cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=cat===b.dataset.c?null:b.dataset.c;renderCats();renderList()};
 $("#all").onclick=()=>{cat=null;query="";$("#q").value="";renderCats();renderList()};
-$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-cf]");if(!b)return;bks.find(x=>x[0]===b.dataset.cf)[3]="Confirmed";renderList();renderB();toast("Booking confirmed")});
 function openSearch(){go("home");$("#sb").classList.add("on");$("#q").focus()}
 $("#sbtn").onclick=openSearch;
 $("#q").oninput=e=>{query=e.target.value.trim().toLowerCase();renderList()};
@@ -274,12 +293,17 @@ $("#tabs").innerHTML=TL.map(t=>`<button data-v="${t[0]}"><svg viewBox="0 0 32 32
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
 function applyPh(){document.querySelectorAll(".pic").forEach(el=>{const s=store.get(el.dataset.key);if(s)setPhoto(el,s)})}
 // Bookings
-let bf="All";
-const bcard=b=>`<article class="pro"><div class="ph"><button class="av pic" data-key="${b[0]}" aria-label="Change photo for ${b[0]}" style="background:${b[5]}">${b[0].split(" ").map(w=>w[0]).join("")}</button><span class="ck">✓</span></div><div class="info"><b style="font-size:19px">${b[0]}</b><small style="font-size:14px">${b[1]} • ${b[2]}</small></div><div class="rg"><button class="tg ${b[3]=="Confirmed"?"ok":"tb"}" style="padding:9px 6px;font-size:15px;border-radius:99px" ${b[3]=="Pending"?`data-cf="${b[0]}" aria-label="Confirm booking for ${b[0]}"`:""}>${b[3]}</button><span class="when">${b[4]}</span></div></article>`;
-function renderB(){$("#bchips").innerHTML=["All","Pending","Confirmed"].map(f=>`<button class="chip" aria-pressed="${bf===f}" data-f="${f}">${f}</button>`).join("");
-  const L=bks.filter(b=>bf==="All"||b[3]===bf);$("#blist").innerHTML=L.length?L.map(bcard).join(""):`<div class="empty">No ${bf.toLowerCase()} bookings.</div>`;applyPh()}
-$("#v-bk").onclick=e=>{const c=e.target.closest("[data-cf]"),f=e.target.closest("[data-f]");
-  if(c){bks.find(x=>x[0]===c.dataset.cf)[3]="Confirmed";renderB();renderList();toast("Booking confirmed")}else if(f){bf=f.dataset.f;renderB()}};
+let bf="All",bq="";
+const BF=["All","Pending","Confirmed","Completed","Cancelled"];
+function renderB(){
+  const n=f=>f==="All"?bks.length:bks.filter(b=>b[3]===f).length;
+  $("#bchips").innerHTML=BF.map(f=>`<button class="chip" aria-pressed="${bf===f}" data-f="${f}">${f} <span class="cnt">${n(f)}</span></button>`).join("");
+  const L=bks.filter(b=>(bf==="All"||b[3]===bf)&&(!bq||(b[0]+" "+b[1]+" "+b[2]).toLowerCase().includes(bq)));
+  $("#blist").innerHTML=L.length?L.map(bcard).join(""):`<div class="empty">${bq?"No bookings match your search.":"No "+bf.toLowerCase()+" bookings."}</div>`;applyPh()}
+$("#bq").oninput=e=>{bq=e.target.value.trim().toLowerCase();renderB()};
+$("#v-bk").addEventListener("click",e=>{const f=e.target.closest("[data-f]");if(f){bf=f.dataset.f;renderB()}});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-act]");if(a)setStatus(a.dataset.n,a.dataset.act)});
+renderB();
 // Services
 const EM={"Carpenter":"🔨","Plumber":"🔧","Electrician":"⚡","Barber":"✂️","Massage Therapist":"💆","House Cleaning":"🧹","Aircon Technician":"❄️","Painter":"🖌️","Appliance Repair":"🛠️","Gardening / Gardener":"🌱","Nail Technician":"💅","Makeup Artist":"💄","Laundry Services":"🧺","Motorcycle Mechanic":"🏍️","Pest Control":"🐜","Roofer":"🏠","Welder":"🔥","Mason / Concrete Worker":"🧱","Tile Installer":"🔲","Glass and Aluminum Installer":"🪟","Locksmith":"🔑","Furniture Maker":"🪑","Handyman":"🧰","CCTV Installer":"📹","Solar Panel Installer":"☀️","Hair Stylist":"💇","Facial / Skin Care Therapist":"🧖","Eyelash Technician":"👁️","Eyebrow / Microblading Artist":"🪮","Personal Trainer":"🏋️","Yoga Instructor":"🧘","Home Caregiver":"🧑‍⚕️","Private Tutor":"📚","Music Teacher":"🎵","Language Tutor":"🗣️","Computer Technician":"💻","Graphic Designer":"🎨","Video Editor":"🎬","Photographer":"📷","Virtual Assistant":"🎧","Private Driver":"🚗","Delivery / Errand Service":"📦","Pet Groomer":"🐩","Pet Sitter":"🐾","Dog Trainer":"🐕","Event Planner":"🎉","Caterer":"🍽️","Home Baker":"🧁","Tailor / Dressmaker":"🧵","Shoe and Bag Repair":"👜"},CATN=Object.keys(EM);EM["Aircon Tech"]="❄️";
 let svc=[{n:"Carpenter",r:350,on:true}];
@@ -309,8 +333,8 @@ function renderIn(){const u=convs.reduce((a,c)=>a+c.u,0);$("#inc").textContent=u
   const b=$("#inb");b.textContent=u;b.hidden=!u;
   $("#ilist").innerHTML=convs.map((c,i)=>{const l=c.m[c.m.length-1];return `<button class="pro cv" data-i="${i}">${av(c.n,c.c)}<div class="info"><b>${c.n}</b><small>${l[0]==="me"?"You: ":""}${esc(l[1])}</small></div><div class="rg" style="width:auto"><small>${c.t}</small>${c.u?`<span class="bd2" aria-label="${c.u} unread">${c.u}</span>`:""}</div></button>`}).join("")}
 function renderMsgs(){$("#msgs").innerHTML=convs[cur].m.map(x=>`<div class="mg ${x[0]}">${esc(x[1])}</div>`).join("");
-  $("#qr").innerHTML=["I’m on my way","Available today","Can you share your address?"].map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join("")}
-function openTh(i){cur=i;convs[i].u=0;$("#thn").textContent=convs[i].n;renderMsgs();renderIn();go("th","in")}
+  $("#qr").innerHTML=(convs[cur].admin?["Thank you!","I have another question"]:["I’m on my way","Available today","Can you share your address?"]).map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join("")}
+function openTh(i){cur=i;convs[i].u=0;$("#thn").textContent=convs[i].n;$("#thp").textContent=convs[i].admin?"Admin":"Customer";renderMsgs();renderIn();go("th","in")}
 function send(t){t=t.trim();if(!t)return;const c=convs[cur];c.m.push(["me",t]);c.t="Now";renderMsgs();renderIn();$("#mi").value="";$("#mi").scrollIntoView({block:"nearest"})}
 $("#ilist").onclick=e=>{const b=e.target.closest("[data-i]");if(b)openTh(+b.dataset.i)};
 $("#back").onclick=()=>go("in");
@@ -321,7 +345,7 @@ $("#qr").onclick=e=>{const b=e.target.closest("[data-q]");if(b)send(b.dataset.q)
 $("#on").onclick=function(){const on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);this.textContent=on?"● Online":"○ Offline";toast(on?"You’re visible to customers":"You’re hidden from customers")};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-toast]");if(b)toast(b.dataset.toast)});
 // ---- Hamburger drawer ----
-const DN=[["home","🏠","Dashboard"],["pf","👤","My Profile"],["sv","💼","Services"],["bk","📅","Bookings"],["in","💬","Messages"],["mk","▶","AI Marketing"],["rv","⭐","Ratings & Reviews"],["sb","👑","Subscription"],["st","⚙","Settings"]];
+const DN=[["home","🏠","Dashboard"],["pf","👤","My Profile"],["sv","💼","Services"],["bk","📅","Bookings"],["in","💬","Messages"],["mk","▶","AI Marketing"],["rv","⭐","Ratings & Reviews"],["sb","👑","Subscription"],["ca","🛟","Contact Admin"],["st","⚙","Settings"]];
 $("#dnav").innerHTML=DN.map(d=>`<button data-v="${d[0]}"><span class="ic">${d[1]}</span>${d[2]}<span class="badge" id="dbg-${d[0]}" hidden></span></button>`).join("");
 function updBadges(){const p=bks.filter(b=>b[3]==="Pending").length,u=convs.reduce((a,c)=>a+c.u,0);
   [["bk",p],["in",u]].forEach(x=>{const e=$("#dbg-"+x[0]);e.textContent=x[1];e.hidden=!x[1]})}
@@ -363,8 +387,8 @@ $("#rvl").onclick=e=>{const o=e.target.closest("[data-ro]"),s=e.target.closest("
 let sbstate=0;
 $("#sbc").onclick=function(){
   if(sbstate===0){sbstate=1;this.textContent="Tap again to confirm cancellation";return}
-  if(sbstate===1){sbstate=2;$("#sbs").textContent="Cancelling";$("#sbr").textContent="Ends Dec 28, 2026";this.textContent="Keep Premium";toast("Premium will end on Dec 28");return}
-  sbstate=0;$("#sbs").textContent="Active";$("#sbr").textContent="Renews Dec 28, 2026";this.textContent="Cancel subscription";toast("Premium kept")};
+  if(sbstate===1){sbstate=2;$("#sbs").textContent="Cancelling";$("#sbr").textContent="Ends Dec 28, 2026";this.textContent="Keep "+plan;toast(plan+" will end on Dec 28");return}
+  sbstate=0;$("#sbs").textContent="Active";$("#sbr").textContent="Renews Dec 28, 2026";this.textContent="Cancel subscription";toast(plan+" kept")};
 // ---- Settings ----
 const SD=[["n","Push notifications"],["b","New booking alerts"],["m","Message alerts"],["d","Dark mode"]];
 let set={n:true,b:true,m:true,d:null,lg:"English",sa:"Quezon City"};
@@ -376,9 +400,43 @@ function renderSt(){$("#stl").innerHTML=SD.map(d=>`<article class="pro"><div cla
 $("#stl").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;set[k]=!sval(k);saveSet();if(k==="d")applyTheme();renderSt()};
 $("#ssv").onclick=()=>{set.lg=$("#lg").value;set.sa=$("#sa").value.trim();saveSet();toast("Settings saved")};
 applyTheme();
-function onView(v){if(v==="mk")renderMk();else if(v==="rv")renderRv();else if(v==="st")renderSt();else if(v==="sv")renderSv();
+// Contact admin
+let caTopic="Billing",lastV="home";
+const CAT=["Billing","Account","Bookings","Report a problem","Other"];
+try{const a=JSON.parse(localStorage.getItem("sbm-adm")||"null");if(a&&a.m&&a.m.length)convs.unshift({n:"Admin Support",c:"#0c1a5c",t:a.t||"Earlier",u:a.u||0,m:a.m,admin:true})}catch(e){}
+function admConv(){let c=convs.find(x=>x.admin);if(!c){c={n:"Admin Support",c:"#0c1a5c",t:"Now",u:0,m:[],admin:true};convs.unshift(c)}return c}
+function saveAdm(){const c=convs.find(x=>x.admin);try{if(c)localStorage.setItem("sbm-adm",JSON.stringify({m:c.m,t:c.t,u:c.u}))}catch(e){}}
+function renderCA(){$("#ctp").innerHTML=CAT.map(t=>`<button class="chip" aria-pressed="${caTopic===t}" data-ct="${t}">${t}</button>`).join("");$("#cac").textContent=$("#cam").value.length+"/500"}
+function openCA(t){if(CAT.includes(t))caTopic=t;go("ca")}
+function sendAdmin(){const t=$("#cam").value.trim();if(!t){toast("Write a message first");$("#cam").focus();return}
+  const c=admConv(),topic=caTopic;c.m.push(["me","["+topic+"] "+t]);c.t="Now";saveAdm();$("#cam").value="";
+  renderIn();updBadges();toast("Message sent to admin");openTh(convs.indexOf(c));
+  setTimeout(()=>{c.m.push(["them","Thanks for contacting Service Buddy AI about "+topic.toLowerCase()+". This is an automatic reply: our admin team will get back to you within 24 hours."]);c.t="Now";
+    const viewing=!$("#v-th").hidden&&convs[cur]===c;if(!viewing)c.u++;saveAdm();renderIn();updBadges();if(viewing)renderMsgs()},1200)}
+$("#ctp").onclick=e=>{const b=e.target.closest("[data-ct]");if(b){caTopic=b.dataset.ct;renderCA()}};
+$("#cam").oninput=()=>{$("#cac").textContent=$("#cam").value.length+"/500"};
+$("#cas").onclick=sendAdmin;
+$("#caback").onclick=()=>go(lastV);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ca]");if(b)openCA(b.dataset.ca)});
+// Plans
+const PL={Basic:{price:"₱199/month",ben:["Customer matching","Booking management","Basic AI customer chat","Basic customer follow-ups"]},Premium:{price:"₱399/month",ben:["AI Promotional Videos <small>(4 per month)</small>","Marketing Posters <small>(10 per month)</small>","AI Captions &amp; Hashtags","Advanced AI customer chat","Automated customer follow-ups"]}};
+let plan="Premium",dgArm=false;try{const p=localStorage.getItem("sbm-plan");if(PL[p])plan=p}catch(e){}
+function applyPlan(){const P=PL[plan];
+  $("#hpn").textContent=$("#sbn").textContent=plan;$("#hpp").textContent=$("#sbp").textContent=P.price;
+  $("#sbbt").textContent=`Your ${plan} benefits`;$("#sbb").innerHTML=P.ben.map(x=>`<li>${x}</li>`).join("");
+  $("#dupc").hidden=plan==="Premium";$("#mklock").hidden=plan==="Premium";$("#mkbody").hidden=plan!=="Premium";
+  $("#plb").innerHTML=plan==="Basic"?'<span class="bd">Current plan</span>':`<button class="pb sec${dgArm?" arm":""}" data-pl="Basic">${dgArm?"Tap again to confirm":"Switch to Basic"}</button>`;
+  $("#plp").innerHTML=plan==="Premium"?'<span class="bd">Current plan</span>':'<button class="pb pri" data-pl="Premium">Upgrade</button>'}
+function setPlan(p){if(p===plan)return;
+  if(p==="Basic"&&!dgArm){dgArm=true;applyPlan();return}
+  dgArm=false;plan=p;try{localStorage.setItem("sbm-plan",p)}catch(e){}
+  sbstate=0;$("#sbs").textContent="Active";$("#sbr").textContent="Renews Dec 28, 2026";$("#sbc").textContent="Cancel subscription";
+  applyPlan();toast(p==="Premium"?"Upgraded to Premium – ₱399/month":"Switched to Basic – ₱199/month")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(b){setPlan(b.dataset.pl);return}if(dgArm&&!e.target.closest("#plb")){dgArm=false;applyPlan()}const v=e.target.closest("[data-v].cta");if(v)go(v.dataset.v)});
+applyPlan();
+function onView(v){if(v==="ca")renderCA();else if(v==="mk")renderMk();else if(v==="rv")renderRv();else if(v==="st")renderSt();else if(v==="sv")renderSv();
   else if(v==="sb"&&sbstate===1){sbstate=0;$("#sbc").textContent="Cancel subscription"}}
-function go(v,tab){["home","bk","sv","in","th","pf","mk","rv","sb","st"].forEach(x=>$("#v-"+x).hidden=x!==v);
+function go(v,tab){if(v!=="ca")lastV=v==="th"?"in":v;["home","bk","sv","in","th","pf","mk","rv","sb","st","ca"].forEach(x=>$("#v-"+x).hidden=x!==v);
   const t=tab||v;document.querySelectorAll("#tabs button,#dnav button").forEach(b=>{if(b.dataset.v===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
   onView(v);scrollTo(0,0)}
 renderB();renderSv();renderIn();go("home");
