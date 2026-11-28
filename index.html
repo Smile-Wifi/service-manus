@@ -1127,6 +1127,85 @@ nav {
 }
 #toast.ut { pointer-events: auto; }
 
+/* ——— Photo picker sheet ——— */
+.pscrim {
+  position: fixed;
+  inset: 0;
+  left: max(0px, calc((100vw - 440px) / 2));
+  width: min(100vw, 440px);
+  background: rgba(5, 8, 30, 0.5);
+  z-index: 30;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s var(--ease), visibility 0.25s;
+  backdrop-filter: blur(4px);
+}
+.pscrim.open { opacity: 1; visibility: visible; }
+.psheet {
+  position: fixed;
+  left: max(0px, calc((100vw - 440px) / 2));
+  bottom: 0;
+  width: min(100vw, 440px);
+  background: var(--card);
+  border-radius: 22px 22px 0 0;
+  padding: 12px 16px calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 31;
+  transform: translateY(110%);
+  transition: transform 0.3s var(--ease);
+  box-shadow: 0 -8px 32px rgba(0,0,0,0.2);
+}
+.psheet.open { transform: none; }
+.psheet .phandle {
+  width: 40px;
+  height: 4px;
+  background: var(--line);
+  border-radius: 99px;
+  margin: 0 auto 14px;
+}
+.psheet h3 {
+  margin: 0 0 14px;
+  font-size: 18px;
+  text-align: center;
+}
+.psheet .prow {
+  display: grid;
+  gap: 8px;
+}
+.psheet button.popt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-weight: 700;
+  font-size: 15px;
+  background: var(--bg);
+  color: var(--ink);
+  text-align: left;
+  transition: transform 0.15s, background 0.15s;
+}
+.psheet button.popt:active { transform: scale(0.98); }
+.psheet button.popt span { font-size: 20px; }
+.psheet button.popt.danger { color: var(--danger); }
+.psheet .purl {
+  display: none;
+  gap: 8px;
+  margin-top: 4px;
+}
+.psheet .purl.on { display: grid; }
+.psheet .purl input {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 600;
+}
+.psheet .purl input:focus { border-color: var(--or); outline: none; }
+.psheet .purl .cta { width: 100%; font-size: 15px; padding: 12px; }
+
 /* ——— Utilities ——— */
 [hidden] { display: none !important; }
 @keyframes fadeUp {
@@ -1390,6 +1469,21 @@ h2[tabindex="-1"]:focus { outline: none; }
 </aside>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<div class="pscrim" id="pscrim"></div>
+<div class="psheet" id="psheet" role="dialog" aria-label="Change photo" aria-hidden="true">
+  <div class="phandle"></div>
+  <h3 id="psht">Change photo</h3>
+  <div class="prow">
+    <button class="popt" id="pupload"><span>📷</span> Upload from gallery</button>
+    <button class="popt" id="purlbtn"><span>🔗</span> Use image URL</button>
+    <button class="popt danger" id="premove" hidden><span>🗑</span> Remove photo</button>
+  </div>
+  <div class="purl" id="purlbox">
+    <input id="purl" type="url" placeholder="https://thumbs.dreamstime.com/b/happy-smiling-young-woman-face-portrait-people-female-business-concept-65610810.jpg" inputmode="url" autocomplete="off">
+    <button class="cta" id="purlgo">Apply URL</button>
+  </div>
+</div>
+
 <script>
 const $=s=>document.querySelector(s);
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("ut");t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200)}
@@ -1399,6 +1493,22 @@ const bks=[["Maria Santos","Carpenter","Quezon City","Confirmed","Today, 3:30 PM
 try{const m=JSON.parse(localStorage.getItem("sbm-bst")||"{}");bks.forEach(b=>{if(m[b[0]])b[3]=m[b[0]]})}catch(e){}
 let cat=null,query="";
 const store={get(k){try{return localStorage.getItem("sbm-"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("sbm-"+k,v)}catch(e){}}};
+
+// Default client photos — replace letter initials with real images
+const DEFAULT_PHOTOS={
+  "Maria Santos":"https://thumbs.dreamstime.com/b/happy-smiling-young-woman-face-portrait-people-female-business-concept-65610810.jpg",
+  "Pedro Reyes":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTz_VdlchZ81rG2-cAhxCuyWU9spwih_J_Hyd3scoHrcg&s=10",
+  "Ana Cruz":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT-XXZhnU94SQaeu6XfIm4QsRAMC9YWVb4rSjtCGuDkPUdzsXGH0pUPtkQu&s=10",
+  "Carlo Mendoza":"https://i.pravatar.cc/150?u=carlomendoza",
+  "Juan Dela Cruz":"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOrDVBHNwyQ0zsBJEfJniTyEo8Eqd1i31z1TKnEyGI7g&s=10",
+  "Liza Ramos":"https://i.pravatar.cc/150?u=lizaramos",
+  "Liza Gomez":"https://i.pravatar.cc/150?u=lizagomez",
+  "Admin Support":"https://i.pravatar.cc/150?u=adminsupport"
+};
+Object.keys(DEFAULT_PHOTOS).forEach(name=>{
+  if(!store.get(name)) store.set(name, DEFAULT_PHOTOS[name]);
+});
+
 function setPhoto(el,src){const im=new Image();im.alt="";im.src=src;el.textContent="";el.appendChild(im)}
 const PG=8,NP=Math.ceil(cats.length/PG);
 function renderCats(){const el=$("#cats"),x=el.scrollLeft;let h="";
@@ -1409,7 +1519,11 @@ function renderCats(){const el=$("#cats"),x=el.scrollLeft;let h="";
 function dots(){const el=$("#cats"),p=Math.round(el.scrollLeft/el.clientWidth);document.querySelectorAll("#cdots button").forEach((b,i)=>b.setAttribute("aria-current",i===p))}
 function bcard(b){const n=esc(b[0]),st=b[3],cls={Pending:"tb",Confirmed:"ok",Completed:"dn",Cancelled:"cx"}[st]||"tb";
   const A=st==="Pending"?[["Confirmed","Accept","pri"],["Cancelled","Decline","gh"]]:st==="Confirmed"?[["Completed","Complete","pri"],["Cancelled","Cancel","gh"]]:[];
-  return `<article class="pro bk"><div class="ph"><div class="av" style="background:${b[5]}" aria-hidden="true">${esc(b[0].split(" ").map(w=>w[0]).join(""))}</div></div><div class="info"><b style="font-size:17px">${n}</b><small style="font-size:13.5px">${esc(b[1])} • ${esc(b[2])}</small></div><div class="rg"><span class="tg ${cls}" style="padding:8px 6px;font-size:13px;border-radius:99px">${st}</span><span class="when">${b[4]}</span></div>${A.length?`<div class="act">${A.map(a=>`<button class="${a[2]}" data-act="${a[0]}" data-n="${n}" aria-label="${a[1]} booking for ${n}">${a[1]}</button>`).join("")}</div>`:""}</article>`}
+  const key=b[0],src=store.get(key);
+  const avHtml=src
+    ?`<div class="av pic" data-key="${esc(key)}" style="background:${b[5]}" aria-label="Change photo for ${n}"><img src="${esc(src)}" alt=""></div>`
+    :`<div class="av pic" data-key="${esc(key)}" style="background:${b[5]}" aria-label="Change photo for ${n}">${esc(b[0].split(" ").map(w=>w[0]).join(""))}</div>`;
+  return `<article class="pro bk"><div class="ph">${avHtml}</div><div class="info"><b style="font-size:17px">${n}</b><small style="font-size:13.5px">${esc(b[1])} • ${esc(b[2])}</small></div><div class="rg"><span class="tg ${cls}" style="padding:8px 6px;font-size:13px;border-radius:99px">${st}</span><span class="when">${b[4]}</span></div>${A.length?`<div class="act">${A.map(a=>`<button class="${a[2]}" data-act="${a[0]}" data-n="${n}" aria-label="${a[1]} booking for ${n}">${a[1]}</button>`).join("")}</div>`:""}</article>`}
 const MSG={Pending:"Booking restored",Confirmed:"Booking accepted",Completed:"Marked as completed",Cancelled:"Booking cancelled"};
 function setStatus(n,st){const b=bks.find(x=>x[0]===n);if(!b||b[3]===st)return;const was=b[3];b[3]=st;
   try{const m=JSON.parse(localStorage.getItem("sbm-bst")||"{}");m[n]=st;localStorage.setItem("sbm-bst",JSON.stringify(m))}catch(e){}
@@ -1432,7 +1546,11 @@ const IC={home:'<path d="M4 17l12-11 12 11v11H19v-7h-6v7H4z" fill="currentColor"
 const TL=[["home","Home"],["bk","Bookings"],["sv","Services"],["in","Inbox"],["pf","Profile"]];
 $("#tabs").innerHTML=TL.map(t=>`<button data-v="${t[0]}"><svg viewBox="0 0 32 32">${IC[t[0]]}</svg>${t[1]}${t[0]==="in"?'<span class="nb" id="inb" hidden></span>':""}</button>`).join("");
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
-function applyPh(){document.querySelectorAll(".pic").forEach(el=>{const s=store.get(el.dataset.key);if(s)setPhoto(el,s)})}
+function applyPh(){document.querySelectorAll(".pic").forEach(el=>{
+  const s=store.get(el.dataset.key);
+  if(s) setPhoto(el,s);
+  else if(el.querySelector("img")){ /* keep initials if no stored photo */ }
+})}
 // Bookings
 let bf="All",bq="";
 const BF=["All","Pending","Confirmed","Completed","Cancelled"];
@@ -1469,7 +1587,7 @@ const convs=[
  {n:"Pedro Reyes",c:"#0f766e",t:"Yesterday",u:0,m:[["them","Thanks for confirming!"],["me","You’re welcome, see you at 2:15 PM."]]},
  {n:"Ana Cruz",c:"#a21caf",t:"Mon",u:0,m:[["me","Your booking is confirmed."],["them","Great, see you!"]]}];
 let cur=0;
-function av(n,c){const p=store.get(n);return `<div class="avs" style="background:${c}">${p?`<img src="${p}" alt="">`:esc(n.split(" ").map(w=>w[0]).join(""))}</div>`}
+function av(n,c){const p=store.get(n);return `<div class="avs pic" data-key="${esc(n)}" style="background:${c}" aria-label="Change photo for ${esc(n)}">${p?`<img src="${esc(p)}" alt="">`:esc(n.split(" ").map(w=>w[0]).join(""))}</div>`}
 function renderIn(){const u=convs.reduce((a,c)=>a+c.u,0);$("#inc").textContent=u?u+" unread message"+(u>1?"s":""):"You’re all caught up";
   const b=$("#inb");b.textContent=u;b.hidden=!u;$("#dot").hidden=!u;
   $("#ilist").innerHTML=convs.map((c,i)=>{const l=c.m[c.m.length-1];return `<button class="pro cv" data-i="${i}">${av(c.n,c.c)}<div class="info"><b>${esc(c.n)}</b><small>${l[0]==="me"?"You: ":""}${esc(l[1])}</small></div><div class="rg" style="width:auto"><small>${c.t}</small>${c.u?`<span class="bd2" aria-label="${c.u} unread">${c.u}</span>`:""}</div></button>`}).join("")}
@@ -1593,13 +1711,92 @@ function keepFocus(fn){const a=document.activeElement,k=a&&a.dataset?Object.keys
   fn();if(sel){const n=document.querySelector(sel);if(n)n.focus({preventScroll:true})}}
 {const f1=renderCats,f2=renderB,f3=renderSv,f4=renderSt,f5=renderCA,f6=renderMk;renderCats=()=>keepFocus(f1);renderB=()=>keepFocus(f2);renderSv=()=>keepFocus(f3);renderSt=()=>keepFocus(f4);renderCA=()=>keepFocus(f5);renderMk=()=>keepFocus(f6)}
 renderB();renderSv();renderIn();route();booted=true;
-// Photo upload: tap an avatar
-const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.hidden=true;document.body.appendChild(fi);let target;
-document.addEventListener("click",e=>{const p=e.target.closest(".pic");if(p){target=p;fi.click()}});
-fi.onchange=()=>{const f=fi.files[0];if(!f||!target)return;const rd=new FileReader();
- rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),z=160,r=Math.min(img.width,img.height);c.width=c.height=z;
-  c.getContext("2d").drawImage(img,(img.width-r)/2,(img.height-r)/2,r,r,0,0,z,z);const d=c.toDataURL("image/jpeg",.85);
-  setPhoto(target,d);store.set(target.dataset.key,d);toast("Photo updated")};img.src=rd.result};rd.readAsDataURL(f);fi.value=""};
+
+// ——— Photo: file upload + image URL for any user/client ———
+const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.hidden=true;document.body.appendChild(fi);
+let target=null, photoKey=null;
+
+function openPhotoSheet(el){
+  target=el; photoKey=el.dataset.key;
+  const has=!!store.get(photoKey);
+  $("#premove").hidden=!has;
+  $("#purlbox").classList.remove("on");
+  $("#purl").value="";
+  $("#psht").textContent=photoKey==="me"?"Change your photo":"Photo for "+photoKey;
+  $("#pscrim").classList.add("open");
+  $("#psheet").classList.add("open");
+  $("#psheet").setAttribute("aria-hidden","false");
+}
+function closePhotoSheet(){
+  $("#pscrim").classList.remove("open");
+  $("#psheet").classList.remove("open");
+  $("#psheet").setAttribute("aria-hidden","true");
+  target=null; photoKey=null;
+}
+function applyPhotoSrc(src){
+  if(!photoKey) return;
+  store.set(photoKey, src);
+  // Refresh all matching avatars
+  document.querySelectorAll(`.pic[data-key="${CSS.escape(photoKey)}"]`).forEach(el=>setPhoto(el,src));
+  // Also re-render lists so structure stays consistent
+  renderList(); renderB(); renderIn();
+  toast("Photo updated");
+  closePhotoSheet();
+}
+function clearPhoto(){
+  if(!photoKey) return;
+  try{localStorage.removeItem("sbm-"+photoKey)}catch(e){}
+  renderList(); renderB(); renderIn();
+  // Restore merchant initials on home (static HTML, not re-rendered)
+  document.querySelectorAll('.pic[data-key="me"]').forEach(el=>{
+    el.innerHTML=""; el.textContent="JD";
+  });
+  toast("Photo removed");
+  closePhotoSheet();
+}
+
+document.addEventListener("click",e=>{
+  const p=e.target.closest(".pic");
+  if(p && p.dataset.key){
+    e.preventDefault();
+    e.stopPropagation();
+    openPhotoSheet(p);
+  }
+});
+$("#pscrim").onclick=closePhotoSheet;
+$("#pupload").onclick=()=>fi.click();
+$("#purlbtn").onclick=()=>{
+  $("#purlbox").classList.toggle("on");
+  if($("#purlbox").classList.contains("on")) $("#purl").focus();
+};
+$("#purlgo").onclick=()=>{
+  const url=($("#purl").value||"").trim();
+  if(!url) return toast("Paste an image URL");
+  if(!/^https?:\/\//i.test(url) && !url.startsWith("data:")) return toast("URL must start with http or https");
+  // Preload to validate
+  const im=new Image();
+  im.onload=()=>applyPhotoSrc(url);
+  im.onerror=()=>toast("Could not load that image URL");
+  im.src=url;
+};
+$("#premove").onclick=clearPhoto;
+$("#purl").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();$("#purlgo").click()}};
+
+fi.onchange=()=>{
+  const f=fi.files[0]; if(!f||!photoKey) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      const c=document.createElement("canvas"), z=160, r=Math.min(img.width,img.height);
+      c.width=c.height=z;
+      c.getContext("2d").drawImage(img,(img.width-r)/2,(img.height-r)/2,r,r,0,0,z,z);
+      applyPhotoSrc(c.toDataURL("image/jpeg",.85));
+    };
+    img.src=rd.result;
+  };
+  rd.readAsDataURL(f); fi.value="";
+};
 </script>
 </body>
 </html>
