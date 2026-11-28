@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Service Buddy AI – Admin</title>
+<meta name="theme-color" content="#0b1654">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SB Admin">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADDElEQVR42u3dMW7cMBRFUfbu02RbXkP2X6Rn+jSBneGI/71D3AVo+A8oATak9fHjU/p2yxYIIAEkgASQBJAAEkACSAJIAAkgASQBJIAEkACSABJAAkgACSAJIAEkgASQBJAAEkACSAJIAAkgASQBJIAEkAASQPrx+fvXz69m06oBfUMMT+2AXo4GpsUNSQDdSKeE0UIHI4BupxPMaKGDEUCT6IQxWvQw1AtoNJ0MRosehhoBhemZa2ihg1ERoHg94wwtehiqAFSlZ5ChRQ9D4YBq9YwwtOj5q/2vxdAYQJeIucETQNcB2q9eALXo2SdXm6FVpWe/a/UYWiV69hOrwVA+oP30AogehoYAitSTbSgT0L51AUQPQ9GA9oQFED0MxQHa0xZAjh+HUAqgPXMBRE+7ofGA9vwFkOOn9xBajh+HEEAAVQKiJ8AQQABVAtqJCyCAAKKHIYAAAggggM4A2ukLIIAAcv9yFwMIIIAAAsgDUPRjEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAHkb2EAAQQQQAD5j0QPQAABBJC7WMj9CyCAAAKoExBDAXoAAsj7gegBCCCAGGrUAxBA3hNdr6cakENoe1O9Q6j2+PG1HnoA8r0wgHyx0BcLHUKNx8+HrzbTA5DvxgNUYyhMTyygCxm99qcB1GUoVc+NgPIMBeupAPQgoxM/BKDHDL2T0aHrv3BSlwI6Z+g0o3OXfeeY7gV01NAJRkev9toZ9QJ6laT3XCRAVxv6kqf3X9LNA7od0COGrury6QwA1Gzo/tHMANRpaMRcxgBqMzRlKJMA9RgaNJFhgBoMzRrHPEDBjCYOYiqgPENDpzAYUJKhuSOYDSiA0fTNTwA011DAzocAGscoZs+jAI1gFLbbgYCuZRS5z7GArmIUvMPhgB5nFL+3FYDeL6lnS7sAHcXUuY29gP7fk00DSAAJIAEkgCSABJAAEkASQAJIAAkgCSABJIAEkASQABJAAkgASQAJIAEkgCSABJAAEkASQAJIAAkgCSABJIAEkOr7A4dSUUNcTKA0AAAAAElFTkSuQmCC">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADDElEQVR42u3dMW7cMBRFUfbu02RbXkP2X6Rn+jSBneGI/71D3AVo+A8oATak9fHjU/p2yxYIIAEkgASQBJAAEkACSAJIAAkgASQBJIAEkACSABJAAkgACSAJIAEkgASQBJAAEkACSAJIAAkgASQBJIAEkAASQPrx+fvXz69m06oBfUMMT+2AXo4GpsUNSQDdSKeE0UIHI4BupxPMaKGDEUCT6IQxWvQw1AtoNJ0MRosehhoBhemZa2ihg1ERoHg94wwtehiqAFSlZ5ChRQ9D4YBq9YwwtOj5q/2vxdAYQJeIucETQNcB2q9eALXo2SdXm6FVpWe/a/UYWiV69hOrwVA+oP30AogehoYAitSTbSgT0L51AUQPQ9GA9oQFED0MxQHa0xZAjh+HUAqgPXMBRE+7ofGA9vwFkOOn9xBajh+HEEAAVQKiJ8AQQABVAtqJCyCAAKKHIYAAAggggM4A2ukLIIAAcv9yFwMIIIAAAsgDUPRjEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAHkb2EAAQQQQAD5j0QPQAABBJC7WMj9CyCAAAKoExBDAXoAAsj7gegBCCCAGGrUAxBA3hNdr6cakENoe1O9Q6j2+PG1HnoA8r0wgHyx0BcLHUKNx8+HrzbTA5DvxgNUYyhMTyygCxm99qcB1GUoVc+NgPIMBeupAPQgoxM/BKDHDL2T0aHrv3BSlwI6Z+g0o3OXfeeY7gV01NAJRkev9toZ9QJ6laT3XCRAVxv6kqf3X9LNA7od0COGrury6QwA1Gzo/tHMANRpaMRcxgBqMzRlKJMA9RgaNJFhgBoMzRrHPEDBjCYOYiqgPENDpzAYUJKhuSOYDSiA0fTNTwA011DAzocAGscoZs+jAI1gFLbbgYCuZRS5z7GArmIUvMPhgB5nFL+3FYDeL6lnS7sAHcXUuY29gP7fk00DSAAJIAEkgCSABJAAEkASQAJIAAkgCSABJIAEkASQABJAAkgASQAJIAEkgCSABJAAEkASQAJIAAkgCSABJIAEkOr7A4dSUUNcTKA0AAAAAElFTkSuQmCC">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22Service%20Buddy%20AI%20Admin%22%2C%20%22short_name%22%3A%20%22SB%20Admin%22%2C%20%22start_url%22%3A%20%22https%3A//claude.ai/artifact/18GqadPPds2YP8iBLa7wWJ%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22background_color%22%3A%20%22%230b1654%22%2C%20%22theme_color%22%3A%20%22%230b1654%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADDElEQVR42u3dMW7cMBRFUfbu02RbXkP2X6Rn%2BjSBneGI/71D3AVo%2BA8oATak9fHjU/p2yxYIIAEkgASQBJAAEkACSAJIAAkgASQBJIAEkACSABJAAkgACSAJIAEkgASQBJAAEkACSAJIAAkgASQBJIAEkAASQPrx%2BfvXz69m06oBfUMMT%2B2AXo4GpsUNSQDdSKeE0UIHI4BupxPMaKGDEUCT6IQxWvQw1AtoNJ0MRosehhoBhemZa2ihg1ERoHg94wwtehiqAFSlZ5ChRQ9D4YBq9YwwtOj5q/2vxdAYQJeIucETQNcB2q9eALXo2SdXm6FVpWe/a/UYWiV69hOrwVA%2BoP30AogehoYAitSTbSgT0L51AUQPQ9GA9oQFED0MxQHa0xZAjh%2BHUAqgPXMBRE%2B7ofGA9vwFkOOn9xBajh%2BHEEAAVQKiJ8AQQABVAtqJCyCAAKKHIYAAAggggM4A2ukLIIAAcv9yFwMIIIAAAsgDUPRjEEAAAQQQQAABBBBAAAEEEEAAAQQQQAABBBBAAAHkb2EAAQQQQAD5j0QPQAABBJC7WMj9CyCAAAKoExBDAXoAAsj7gegBCCCAGGrUAxBA3hNdr6cakENoe1O9Q6j2%2BPG1HnoA8r0wgHyx0BcLHUKNx8%2BHrzbTA5DvxgNUYyhMTyygCxm99qcB1GUoVc%2BNgPIMBeupAPQgoxM/BKDHDL2T0aHrv3BSlwI6Z%2Bg0o3OXfeeY7gV01NAJRkev9toZ9QJ6laT3XCRAVxv6kqf3X9LNA7od0COGrury6QwA1Gzo/tHMANRpaMRcxgBqMzRlKJMA9RgaNJFhgBoMzRrHPEDBjCYOYiqgPENDpzAYUJKhuSOYDSiA0fTNTwA011DAzocAGscoZs%2BjAI1gFLbbgYCuZRS5z7GArmIUvMPhgB5nFL%2B3FYDeL6lnS7sAHcXUuY29gP7fk00DSAAJIAEkgCSABJAAEkASQAJIAAkgCSABJIAEkASQABJAAkgASQAJIAEkgCSABJAAEkASQAJIAAkgCSABJIAEkOr7A4dSUUNcTKA0AAAAAElFTkSuQmCC%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/png%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIACAIAAAB7GkOtAAAKuUlEQVR42u3YwQ1BURRFUXNzE22pQf8Dc3oQibyz182qgDj7f5fr7QFA0MVHACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACAIAAACAAAAgAAAIAgAAAIAAACAAAAgCAAAAgAAAIAAACACAAPgUAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAAAfApAAgAAAIAgAAAIAAACAAAAgCAAAAgAPBHr%2Bf9t3ykCAAsr7w2IABg7iUBAQCLrwcIABh9MUAAwOiLAQIAdl8JEACw%2B0qAAIDdVwIEALuPEiAA2H2UAAHA9CMDCACmHxlAALD7KAECgOlHBhAATD8ygABg%2BpEBBADTjwwgAJh%2BZAABwPQjAwgA1h8NQAAw/cgAAoDplwEQAKy/BiAAmH6zKAMIANYfDUAAMP3IAAKA9UcDEABMPzKAAGD90QAEAOuPBiAAmH5kAAHA%2BqMBCADWHw1AADD9yAACgPVHAxAArD8agABg/dEABADrjwYgAFh/NAABwPQjAwgA1h8NQACsP2gAAmD9QQMQAOsPGoAAWH/QAATA%2BoMGIADWHzRAALD%2BoAECgPUHDRAABAAEQACw/md6f3s%2BOg0QAKz//targgYIANbf3EuCBggA1t/oi4EGCADW3%2B4rgQYIANbf7iuBBggAAmD3lUAABADrb/eVQAMEAOtv%2BmVAAwQA62/6ZUADBAABMP0yIAACgPU3/ekM%2BJkLANH1t/IyoAECQG79LbsMaIAAkAuANZcBARAAcutvwWVAAwQA6%2B80QAMEgEAA7LUMCIAAYP2dBmiAAGD9nQZogAAwGQC7LAMCIABYf6cBGiAAWH%2BnARogAEwGwP7KgAAIANbfaYAGCACNABhcDRAAAcD6Ow3QAAHA%2BjsN0AABYDUA5lUDBEAAsP5OAzRAAGgEwKRqgAAIANbfaYAGCACNAJhRDRAAAcD6Ow3QAAGgEQDTqQECIABYf6cBGiAANAJgLjVAAAQA6%2B80QAMEAAFwAiAAAoD1dxqgAQLAVACMowYIgABQDIBZ1AABEAA8/jsB0AABwOO/0wABEACsv9MADRAApgJgBDVAAAQAj/9OADRAAPD47zRAAASA4QAYPndcA8yLAFh/AXBeAhAAAbD%2BzksAAiAAAuAEAAGw/tbfaQACIAAC4AQAARAA6%2B82GmBqBMD6C4DzEoAACID1d14CEAABEAAnAAiA9bf%2BTgMQAAEQACcACEA2AEbNjTXA7AiA9RcA5yUAARAA6%2B%2B8BCAAAiAATgAQAAGw/m62AcZHAKy/ADgvAQiAAAiAEwAEQACsv/MvEAIgAM4JAALg/x/n/AuEAHj8d85LgAD4FATAOQEQAATAOQEQAE4PgNlykQYYIgGw/gLgvAQgAAIgAE4AEAD//zjnXyAEQACcEwAEQACcEwAEQACcEwABwPo7pwECgAA4JwACgAA4JwACgAA4ARAAAUAAnAAIgAAIgAA4ARAAARAA6%2B80QAAEQAAEwAmAAAiAAAiAEwABEADrLwBOADRAAARAAJwACIAACIAAOAEQAAEQAAFwAiAAAiAA1t9pgAAIgAAIgBMAARAAARAAJwACIAACIABOAARAAARAAJwACIAACIBzAoAACIBzAoAACIBzAoAACIBzAoAACIBzAiAACIBzAiAACIBzAiAACIBzAiAACIBzAiAACIATAAEQAAEQACcAAiAAAiAATgAEQAAEQACcAAiAAAiAADgBEAABEAANcNZfAARAAATACYAACIAACIATAAEQAAEQACcAAiAAGiAATgCsvwAIgAA4ARAAARAAAXACIAACIAAa4Ky/AAiAAAiAEwABEAABEAAnAAiAADgnAAiAADgnAAiAADgnAAiABjhn/REAAXBOAAQAAXBOAAQAAXBOAASAMwOgAa6z/gIgAAIgAE4AEAANEADn/x8EwEuAcx7/EQABcE4AEAABcE4AEIDtAGiAm19/ARAADRAA5/EfARAAAXACgAAIgAY4//8gAALgnAAgAP4Fcs7/PwiAlwDnPP4LAALgnAAIAIsB0AC3t/4CIAAaIADO4z8CIAAa4Dz%2BIwACIABOABAADdAAZ/0RAAEQACcACEA2ABrgBtZfAARAAwTAefxHAARAA5zHfwRAAATACQACoAEa4Kw/AiAAAuAEAAEQAA1w566/AAiABgiA8/iPAAiABjiP/wiAAGiA215/ARAADRAA5/EfARAADXAe/xEADdAAZ/0RAAHQALe2/gIgABogAM7jPwIgABrgPP4jAAKgAW57/QVAADRAA5z1RwAEQACcACAAGqABzvojAAKgAW5t/QVAADRAA5z1RwAEQANcZv0FQAA0QAOc9UcABEADXGb9BUAANEADnPVHAARAA1xm/QVAADRAA5z1RwAEQANcZv0FQAA0QAOc9UcANEADnPVHAARAA9zw%2BguAAGiABjjrjwAIgAy4xvQLgABogAY4648AaIAGOOuPAAiADLjh6RcAAdAADXDWHwHQAA1w1h8BEAAZcMPTLwACgAY4648AaMDoj1wGTL/1FwC6AZAB0y8AAkC9ATJg%2Bq2/AJBugAyUp9/6CwAaIAPF6bf%2BAoAAyEBx%2BgVAANAAGYhOv/UXADRABt7NL9ePWgDQgG4Jyl%2Bon7MAIADFEvgSBUAA0IBWCXxl1l8A0IBWCXxB1l8A0IBQDHwR1l8A0IBEEnzI1l8A0ID9KvjorL8AoAFg/QUAAQABEAA0AKy/AKABYP0FAA3A%2BiMAaADWHwFAA7D%2BCAAagPVHANAArD8CgAZg/REANADrjwAgA5h%2BBAANwPojAGgA1h8BQAOw/ggAGoD1RwDQAKw/AoAMYPoRAA0A648AaABYfwRABsD0CwAaANZfANAArD8CgAxg%2BhEANADrjwAgA5h%2BBAANwPojAMgAph8BQAOw/ggAMoDpRwCQAUw/AoAGYP0RAGQA048AIAOYfgQAGcD0IwDIAKYfAUAGMP0IADKA6UcAUAK7DwKADJh%2BEABkwPSDAKAEdh8EACWw%2ByAAKIHdRwBACew%2BAgBKYPcRABADo48AgBgYfQQA9MDiIwAgCeYeAYD5NvhIEQAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAEAQAAAEAAABAAAAQBAAAAQAAAEAAABAEAAABAAAAQAgH/5ADWR16%2BVH3caAAAAAElFTkSuQmCC%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/png%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D">
+<style>
+:root{--navy:#0b1654;--or:#f4661b;--bg:#f4f1ec;--card:#fff;--ink:#0b1654;--mute:#4a5178;--line:#e6e1da;--ok:#16a34a;--bad:#dc2626;--wn:#d97706;color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0f28;--card:#161b3d;--ink:#f0efff;--mute:#a8add8;--line:#2a2f5c}}
+:root[data-theme="dark"]{--bg:#0c0f28;--card:#161b3d;--ink:#f0efff;--mute:#a8add8;--line:#2a2f5c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+header{background:#0b1654;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header b{font-size:18px}header small{color:#9aa8ff;display:block;font-size:12px}header .sp{flex:1}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+nav button{padding:8px 14px;border-radius:99px;font-weight:700;font-size:14px;white-space:nowrap;color:var(--mute)}
+nav button[aria-current]{background:var(--or);color:#fff}
+main{max-width:980px;margin:0 auto;padding:16px}
+h2{margin:4px 0 14px;font-size:22px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.c b.n{font-size:26px;display:block}.c small,.mu{color:var(--mute)}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.item .t{font-weight:800}
+.tag{display:inline-block;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.pending{background:#fff0d6;color:#9a5b00}.approved{background:#e0f6e8;color:#17703f}.rejected{background:#fde8e8;color:#b42323}.info{background:#dbe6ff;color:#1f4bb8}.suspended{background:#e8e8ed;color:#444}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag{filter:brightness(.95)}}
+.btn{background:var(--or);color:#fff;font-weight:800;border-radius:12px;padding:10px 16px}
+.btn.gh{background:transparent;border:2px solid var(--line);color:var(--ink)}.btn.bad{background:var(--bad)}.btn.ok{background:var(--ok)}
+.btn.sm{padding:6px 12px;font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:2px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:700;font-size:13px;background:var(--card)}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card)}
+label{display:grid;gap:5px;font-weight:700;font-size:13px;margin-bottom:10px}
+.form{max-width:460px;margin:0 auto}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:140px;padding-top:8px}
+.bars div{flex:1;text-align:center;font-size:11px;color:var(--mute)}.bars i{display:block;background:linear-gradient(var(--or),#ff8a3d);border-radius:6px 6px 0 0;margin-bottom:4px}
+.bn{background:#fff0d6;color:#6b4200;padding:8px 12px;border-radius:10px;font-size:13px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#0b1654;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .25s;pointer-events:none;font-weight:700}
+#toast.on{opacity:1}
+[hidden]{display:none!important}
+input,select,textarea{font-size:16px}.btn{min-height:44px}.btn.sm{min-height:40px}.chip{min-height:40px}
+@media(max-width:640px){header{padding:12px 14px}
+nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:6;gap:0;overflow:visible;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);border-bottom:0}
+nav button{flex:1;min-height:48px;padding:6px 2px;font-size:11px;line-height:1.15;white-space:normal;border-radius:12px}
+main{padding:14px 12px calc(92px + env(safe-area-inset-bottom,0px))}
+#toast{bottom:calc(84px + env(safe-area-inset-bottom,0px));max-width:90vw;text-align:center}
+.rt table{min-width:0!important}.rt thead{display:none}.rt tr{display:block;border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:8px}
+.rt td{display:flex;justify-content:space-between;gap:10px;border:0;padding:4px 2px;text-align:right}.rt td:before{content:attr(data-l);font-weight:700;color:var(--mute);text-align:left}
+.rt td:empty:before{content:none}.act select{flex:1}.act .btn{flex:1}}
+@media(display-mode:standalone){header{padding-top:calc(14px + env(safe-area-inset-top,0px))}}
+</style></head><body>
+<header><div><b>Service Buddy AI</b><small>Admin · Philippines</small></div><span class="sp"></span><button class="btn sm" id="inst" hidden>Install app</button><button class="btn gh sm" id="out" hidden style="color:#fff;border-color:#4a5cc8">Log out</button></header>
+<nav id="nav"></nav>
+<main id="m"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const PIN="1234",CATS=["Carpenter","Plumber","Electrician","Barber","Massage Therapist","House Cleaning","Aircon Technician","Painter","Hair Stylist","Photographer","Private Tutor","Pet Groomer"];
+const PLANS={Basic:199,Premium:399},$=s=>document.querySelector(s);
+const esc=t=>String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const peso=n=>"₱"+Number(n||0).toLocaleString("en-PH");
+const dt=ms=>ms?new Date(ms).toLocaleDateString("en-PH",{month:"short",day:"numeric",year:"numeric"}):"—";
+const DEMO=[{"amt":399,"ap":-12773000000,"at":-12873000000,"bk":48,"c":"Carpenter","city":"Quezon City","end":1814400000,"er":62400,"m":"GCash","n":"Dela Cruz Carpentry","o":"Juan Dela Cruz","plan":"Premium","ref":"GC-100234","rt":4.8,"st":"approved","sus":false,"why":"","id":"m01"},{"amt":199,"ap":-10273000000,"at":-10373000000,"bk":31,"c":"Plumber","city":"Manila","end":518400000,"er":24800,"m":"Maya","n":"Reyes Plumbing","o":"Pedro Reyes","plan":"Basic","ref":"MY-558210","rt":4.6,"st":"approved","sus":false,"why":"","id":"m02"},{"amt":399,"ap":-7773000000,"at":-7873000000,"bk":57,"c":"Massage Therapist","city":"Makati","end":2246400000,"er":81200,"m":"Bank transfer","n":"Ana's Relax Spa","o":"Ana Cruz","plan":"Premium","ref":"BT-774120","rt":4.9,"st":"approved","sus":false,"why":"","id":"m03"},{"amt":199,"ap":-5173000000,"at":-5273000000,"bk":22,"c":"Barber","city":"Mandaluyong","end":172800000,"er":9900,"m":"GCash","n":"Carlo's Barber Shop","o":"Carlo Mendoza","plan":"Basic","ref":"GC-203311","rt":4.4,"st":"approved","sus":false,"why":"","id":"m04"},{"amt":399,"ap":-2573000000,"at":-2673000000,"bk":14,"c":"House Cleaning","city":"Taguig","end":-259200000,"er":11200,"m":"Maya","n":"Ramos Home Cleaning","o":"Liza Ramos","plan":"Premium","ref":"MY-661904","rt":3.9,"st":"approved","sus":true,"why":"","id":"m05"},{"amt":199,"ap":-873000000,"at":-973000000,"bk":6,"c":"Aircon Technician","city":"Cebu City","end":1123200000,"er":7300,"m":"GCash","n":"CoolAir Cebu","o":"Mark Villanueva","plan":"Basic","ref":"GC-884402","rt":4.7,"st":"approved","sus":false,"why":"","id":"m06"},{"amt":399,"ap":-13824000000,"at":-13914000000,"bk":39,"c":"Electrician","city":"Cebu City","end":777600000,"er":52300,"m":"GCash","n":"Villanueva Electric","o":"Rey Villanueva","plan":"Premium","ref":"GC-411820","rt":4.7,"st":"approved","sus":false,"why":"","id":"m07"},{"amt":199,"ap":-10800000000,"at":-10890000000,"bk":27,"c":"House Cleaning","city":"Davao City","end":1468800000,"er":16200,"m":"Maya","n":"Bright Spark Cleaners","o":"Grace Tan","plan":"Basic","ref":"MY-330118","rt":4.5,"st":"approved","sus":false,"why":"","id":"m08"},{"amt":399,"ap":-8208000000,"at":-8298000000,"bk":44,"c":"Aircon Technician","city":"Makati","end":86400000,"er":58800,"m":"Bank transfer","n":"Manny's Aircon Care","o":"Manny Dizon","plan":"Premium","ref":"BT-120987","rt":4.6,"st":"approved","sus":false,"why":"","id":"m09"},{"amt":199,"ap":-6048000000,"at":-6138000000,"bk":18,"c":"Barber","city":"Pasig","end":-172800000,"er":8100,"m":"GCash","n":"Cuts & Co Barbershop","o":"Leo Bautista","plan":"Basic","ref":"GC-775530","rt":4.3,"st":"approved","sus":false,"why":"","id":"m10"},{"amt":399,"ap":-5616000000,"at":-5706000000,"bk":52,"c":"Massage Therapist","city":"Cebu City","end":2073600000,"er":74600,"m":"GCash","n":"Zen Touch Massage","o":"Bea Navarro","plan":"Premium","ref":"GC-662001","rt":4.9,"st":"approved","sus":false,"why":"","id":"m11"},{"amt":199,"ap":-3456000000,"at":-3546000000,"bk":12,"c":"Painter","city":"Quezon City","end":432000000,"er":19400,"m":"Over the counter","n":"Kulay Painters","o":"Ben Castillo","plan":"Basic","ref":"OTC-55120","rt":4.2,"st":"approved","sus":false,"why":"","id":"m12"},{"amt":399,"ap":-2419200000,"at":-2509200000,"bk":21,"c":"Photographer","city":"Manila","end":2419200000,"er":63500,"m":"Maya","n":"SnapStory Photography","o":"Cathy Flores","plan":"Premium","ref":"MY-889102","rt":4.8,"st":"approved","sus":false,"why":"","id":"m13"},{"amt":199,"ap":-1209600000,"at":-1299600000,"bk":33,"c":"Private Tutor","city":"Taguig","end":1382400000,"er":28900,"m":"GCash","n":"Bright Minds Tutoring","o":"Paolo Garcia","plan":"Basic","ref":"GC-990214","rt":4.9,"st":"approved","sus":false,"why":"","id":"m14"},{"amt":399,"ap":-518400000,"at":-608400000,"bk":9,"c":"Pet Groomer","city":"Mandaluyong","end":2592000000,"er":7200,"m":"Bank transfer","n":"Happy Paws Grooming","o":"Nina Soriano","plan":"Premium","ref":"BT-558811","rt":4.4,"st":"approved","sus":false,"why":"","id":"m15"},{"amt":199,"ap":-259200000,"at":-349200000,"bk":5,"c":"Plumber","city":"Davao City","end":1036800000,"er":3100,"m":"Maya","n":"Plumb Perfect PH","o":"Arman Ledesma","plan":"Basic","ref":"MY-224410","rt":3.8,"st":"approved","sus":true,"why":"","id":"m16"},{"amt":399,"at":-73000000,"bk":0,"c":"Electrician","city":"Pasig","er":0,"m":"GCash","n":"Santos Electric","o":"Rico Santos","plan":"Premium","ref":"GC-910027","rt":0,"st":"pending","sus":false,"why":"","id":"p01"},{"amt":199,"at":-23000000,"bk":0,"c":"Hair Stylist","city":"Davao City","er":0,"m":"Over the counter","n":"Glow Hair Studio","o":"Jenny Lim","plan":"Basic","ref":"OTC-33871","rt":0,"st":"pending","sus":false,"why":"","id":"p02"},{"amt":399,"at":-273000000,"bk":0,"c":"Pet Groomer","city":"Cebu City","er":0,"m":"Maya","n":"PawPerfect Grooming","o":"Mika Aquino","plan":"Premium","ref":"MY-902211","rt":0,"st":"info","sus":false,"why":"Reference number does not match our records. Please re-upload your receipt.","id":"p03"},{"amt":199,"at":-673000000,"bk":0,"c":"Painter","city":"Quezon City","er":0,"m":"GCash","n":"QuickFix Handyman","o":"Dan Ortega","plan":"Basic","ref":"GC-000000","rt":0,"st":"rejected","sus":false,"why":"Payment could not be verified.","id":"p04"},{"amt":399,"at":-13000000,"bk":0,"c":"Electrician","city":"Cebu City","er":0,"m":"GCash","n":"Tan Electrical Works","o":"Mario Tan","plan":"Premium","ref":"GC-120455","rt":0,"st":"pending","sus":false,"why":"","id":"p05"},{"amt":199,"at":-7000000,"bk":0,"c":"Hair Stylist","city":"Davao City","er":0,"m":"Maya","n":"Island Cuts Salon","o":"Joy Mercado","plan":"Basic","ref":"MY-770045","rt":0,"st":"pending","sus":false,"why":"","id":"p06"}];
+let D=[],coll=null,live=false,ready=false,view="dash",flt="pending",q="",sel=null,authed=false,tt;
+try{authed=sessionStorage.getItem("sba")==="1"}catch(e){}
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("on"),m.length>40?5000:2200)};
+const VIEWS=[["dash","Dashboard"],["appr","Approvals"],["merch","Merchants"],["sub","Package expiry"],["pay","Payments"],["signup","Merchant signup"]];
+function stOf(a){return a.sus?"suspended":a.st}
+const endOf=a=>a.end||(a.ap?a.ap+30*864e5:0),dl=a=>Math.ceil((endOf(a)-Date.now())/864e5);
+async function write(id,patch){
+  if(coll){try{await coll.doc(id).update(patch)}catch(e){toast("Could not save: "+(e.code||"error"));return false}}
+  else{const a=D.find(x=>x.id===id);Object.assign(a,patch);draw()}
+  return true}
+async function addApp(o){
+  if(coll){try{await coll.add(o)}catch(e){toast("Could not submit: "+(e.code||"error"));return false}}
+  else{D.unshift({id:"l"+Date.now(),...o});draw()}
+  return true}
+function nav(){
+  $("#nav").hidden=!authed&&view!=="signup";
+  $("#nav").innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" ${view===v[0]?'aria-current="page"':""}>${v[1]}${v[0]==="appr"?` (${D.filter(a=>a.st==="pending"||a.st==="info").length})`:""}</button>`).join("");
+  $("#out").hidden=!authed}
+function login(){return `<div class="form c"><h2>Admin login</h2><label>Demo PIN<input id="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="1234"></label><button class="btn" id="lg" style="width:100%">Sign in</button><p class="mu">Demo only: the PIN is not real security.</p></div>`}
+function dash(){
+  const ap=D.filter(a=>a.st==="approved"),rev=ap.reduce((s,a)=>s+a.amt,0),pen=D.filter(a=>a.st==="pending").length;
+  const now=new Date(),ms=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);ms.push({l:d.toLocaleDateString("en",{month:"short"}),y:d.getFullYear(),m:d.getMonth(),v:0})}
+  ap.forEach(a=>{if(!a.ap)return;const d=new Date(a.ap),k=ms.find(x=>x.y===d.getFullYear()&&x.m===d.getMonth());if(k)k.v+=a.amt});
+  const mx=Math.max(1,...ms.map(x=>x.v));
+  const act=[...D].sort((a,b)=>(b.ap||b.at)-(a.ap||a.at)).slice(0,6);
+  return `<h2>Dashboard</h2><div class="g">
+  <div class="c"><small>Active merchants</small><b class="n">${ap.filter(a=>!a.sus).length}</b></div>
+  <div class="c"><small>Pending approvals</small><b class="n">${pen}</b></div>
+  <div class="c"><small>Subscription revenue</small><b class="n">${peso(rev)}</b></div>
+  <div class="c"><small>Bookings (all merchants)</small><b class="n">${ap.reduce((s,a)=>s+(a.bk||0),0)}</b></div>
+  <div class="c"><small>Packages ending within 7 days</small><b class="n" style="color:var(--or)">${ap.filter(a=>!a.sus&&dl(a)>=0&&dl(a)<=7).length}</b></div></div>
+  <div class="c" style="margin-bottom:16px"><b>Revenue by month</b><div class="bars">${ms.map(x=>`<div><i style="height:${Math.round(x.v/mx*100)}px"></i>${peso(x.v)}<br>${x.l}</div>`).join("")}</div></div>
+  <div class="c"><b>Recent activity</b>${act.length?act.map(a=>`<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>${esc(a.n)} · ${esc(a.plan)}</span><span class="tag ${stOf(a)}">${stOf(a)}</span></div>`).join(""):'<p class="mu">No activity yet.</p>'}</div>`}
+function apprList(){
+  const F=[["pending","Pending"],["info","Needs info"],["approved","Approved"],["rejected","Rejected"],["all","All"]];
+  const L=D.filter(a=>flt==="all"||a.st===flt).sort((a,b)=>b.at-a.at);
+  return `<h2>Approvals</h2><div class="chips">${F.map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="${flt===f[0]}">${f[1]} ${f[0]==="all"?D.length:D.filter(a=>a.st===f[0]).length}</button>`).join("")}</div>`+
+  (L.length?L.map(a=>`<button class="item" data-o="${esc(a.id)}" style="display:block;width:100%;text-align:left"><div class="row"><span class="t">${esc(a.n)}</span><span class="tag ${a.st}">${a.st}</span></div><div class="mu">${esc(a.c)} · ${esc(a.city)} · ${esc(a.plan)} ${peso(a.amt)} · ${dt(a.at)}</div></button>`).join(""):'<p class="mu">Nothing here.</p>')}
+function apprDetail(a){
+  const open=a.st==="pending"||a.st==="info";
+  return `<button class="btn gh sm" data-bk="1">← Back</button><h2 style="margin-top:12px">${esc(a.n)} <span class="tag ${a.st}">${a.st}</span></h2>
+  <div class="c"><table><tr><th>Owner</th><td>${esc(a.o)}</td></tr><tr><th>Category</th><td>${esc(a.c)}</td></tr><tr><th>City</th><td>${esc(a.city)}</td></tr><tr><th>Package</th><td>${esc(a.plan)} · ${peso(a.amt)}/month</td></tr><tr><th>Payment method</th><td>${esc(a.m)}</td></tr><tr><th>Reference no.</th><td>${esc(a.ref)}</td></tr><tr><th>Submitted</th><td>${dt(a.at)}</td></tr>${a.ap?`<tr><th>Approved / renews</th><td>${dt(a.ap)} / ${dt(a.ap+30*864e5)}</td></tr>`:""}${a.why?`<tr><th>Admin note</th><td>${esc(a.why)}</td></tr>`:""}</table></div>
+  ${open?`<div class="c" style="margin-top:12px"><label>Note to merchant (required to reject or request info)<textarea id="why" rows="3"></textarea></label><div class="act"><button class="btn ok" data-d="approved">Verify payment &amp; approve</button><button class="btn bad" data-d="rejected">Reject</button><button class="btn gh" data-d="info">Request more info</button></div></div>`:""}`}
+function merch(){
+  const L=D.filter(a=>a.st==="approved"&&(!q||(a.n+a.o+a.c+a.city).toLowerCase().includes(q)));
+  return `<h2>Merchants</h2><input id="mq" type="search" placeholder="Search merchant, category or city" value="${esc(q)}" style="margin-bottom:12px">`+
+  (L.length?L.map(a=>`<div class="item"><div class="row"><span class="t">${esc(a.n)}</span><span class="tag ${stOf(a)}">${stOf(a)}</span></div><div class="mu">${esc(a.c)} · ${esc(a.city)} · ${a.bk||0} bookings · ★ ${a.rt||"–"} · ${peso(a.er)} earned</div>
+  <div class="act"><select data-pl="${esc(a.id)}" style="width:auto" aria-label="Plan for ${esc(a.n)}">${Object.keys(PLANS).map(p=>`<option ${a.plan===p?"selected":""}>${p}</option>`).join("")}</select><button class="btn sm ${a.sus?"ok":"bad"}" data-su="${esc(a.id)}">${a.sus?"Reactivate":"Suspend"}</button></div></div>`).join(""):'<p class="mu">No approved merchants yet.</p>')}
+function pay(){
+  const L=[...D].sort((a,b)=>b.at-a.at),v=a=>a.st==="approved"?"Verified":a.st==="rejected"?"Rejected":"Pending";
+  const tot=p=>D.filter(a=>a.st==="approved"&&a.plan===p).reduce((s,a)=>s+a.amt,0);
+  return `<h2>Payments</h2><div class="g"><div class="c"><small>Basic revenue</small><b class="n">${peso(tot("Basic"))}</b></div><div class="c"><small>Premium revenue</small><b class="n">${peso(tot("Premium"))}</b></div></div>
+  <div class="c rt" style="overflow-x:auto"><table style="min-width:520px"><thead><tr><th>Merchant</th><th>Method</th><th>Reference</th><th>Amount</th><th>Status</th></tr></thead><tbody>${L.map(a=>`<tr><td data-l="Merchant">${esc(a.n)}</td><td data-l="Method">${esc(a.m)}</td><td data-l="Reference">${esc(a.ref)}</td><td data-l="Amount">${peso(a.amt)}</td><td data-l="Status">${v(a)}</td></tr>`).join("")||'<tr><td colspan="5" class="mu">No payments yet.</td></tr>'}</tbody></table></div>`}
+function signup(){return `<div class="form"><h2>Become a merchant</h2>
+  <label>Business name<input id="sn" maxlength="40"></label><label>Owner name<input id="so" maxlength="40"></label>
+  <label>Service category<select id="sc">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></label><label>City<input id="sy" maxlength="30"></label>
+  <label>Package<select id="sp"><option value="Basic">Basic – ₱199/month</option><option value="Premium">Premium – ₱399/month</option></select></label>
+  <label>Payment method<select id="sm"><option>GCash</option><option>Maya</option><option>Bank transfer</option><option>Over the counter</option></select></label>
+  <label>Payment reference number<input id="sr" maxlength="30"></label>
+  <button class="btn" id="sgo" style="width:100%">Submit application</button><p class="mu">Admin verifies your payment, then activates your account.</p></div>`}
+function sub(){
+  const A=D.filter(a=>a.st==="approved").sort((a,b)=>dl(a)-dl(b)),T=Date.now(),W=864e5;
+  const col=a=>a.sus?"#8a8fa8":dl(a)<0?"#dc2626":dl(a)<=7?"#f4661b":"#16a34a";
+  const cd=(l,f)=>`<div class="c"><small>${l}</small><b class="n">${A.filter(f).length}</b></div>`;
+  const x0=130,pw=460,xs=d=>x0+(Math.min(30,Math.max(-30,d))+30)/60*pw,H=44+A.length*28;
+  const rows=A.map((a,i)=>{const y=30+i*28,s=(endOf(a)-30*W-T)/W,e=(endOf(a)-T)/W;return `<text x="0" y="${y+13}" font-size="12" fill="currentColor">${esc(a.n.slice(0,18))}</text><rect x="${xs(s)}" y="${y}" width="${Math.max(3,xs(e)-xs(s))}" height="18" rx="5" fill="${col(a)}"/>`}).join("");
+  const ticks=[-30,-15,0,15,30].map(d=>`<line x1="${xs(d)}" x2="${xs(d)}" y1="20" y2="${H-8}" stroke="currentColor" opacity="${d?".15":".7"}" ${d?'stroke-dasharray="3 3"':""}/><text x="${xs(d)}" y="12" font-size="11" text-anchor="middle" fill="currentColor">${d===0?"Today":(d>0?"+":"")+d+"d"}</text>`).join("");
+  const lbl=a=>dl(a)<0?`Expired ${-dl(a)}d ago`:dl(a)===0?"Ends today":dl(a)+" days left";
+  return `<h2>Package expiry</h2><div class="g">${cd("Expired",a=>dl(a)<0)}${cd("Ends in 7 days",a=>dl(a)>=0&&dl(a)<=7)}${cd("Ends in 8–14 days",a=>dl(a)>7&&dl(a)<=14)}${cd("Ends in 15+ days",a=>dl(a)>14)}</div>
+  <div class="c" style="margin-bottom:16px;overflow-x:auto"><b>Subscription timeline</b> <span class="mu">(green: active, orange: ends within 7 days, red: expired)</span>${A.length?`<svg viewBox="0 0 600 ${H}" style="min-width:520px;width:100%;margin-top:6px" role="img" aria-label="Timeline of merchant package end dates">${ticks}${rows}</svg>`:'<p class="mu">No approved merchants yet.</p>'}</div>
+  <div class="c rt" style="overflow-x:auto"><table style="min-width:560px"><thead><tr><th>Merchant</th><th>Plan</th><th>Package ends</th><th>Time left</th><th></th></tr></thead><tbody>${A.map(a=>`<tr><td data-l="Merchant">${esc(a.n)}${a.sus?' <span class="tag suspended">suspended</span>':""}</td><td data-l="Plan">${esc(a.plan)}</td><td data-l="Ends">${dt(endOf(a))}</td><td data-l="Time left" style="color:${col(a)};font-weight:700">${lbl(a)}</td><td><button class="btn sm" data-ex="${esc(a.id)}">Extend 30 days</button></td></tr>`).join("")||'<tr><td colspan="5" class="mu">No approved merchants yet.</td></tr>'}</tbody></table></div>`}
+function draw(){
+  nav();const m=$("#m");
+  if(view!=="signup"&&!authed){m.innerHTML=login();return}
+  const warn=live||!ready?"":'<div class="bn">Demo mode: showing sample data. Changes stay on this device only.</div>';
+  if(view==="signup")m.innerHTML=signup();
+  else if(view==="appr"&&sel){const a=D.find(x=>x.id===sel);m.innerHTML=warn+(a?apprDetail(a):"")}
+  else m.innerHTML=warn+({dash,appr:apprList,merch,sub,pay}[view]||dash)();
+  const t={dash:"Dashboard",appr:"Approvals",merch:"Merchants",sub:"Package expiry",pay:"Payments",signup:"Merchant signup"}[view];document.title="Service Buddy AI – "+t}
+function go(v){view=v;sel=null;if(location.hash!=="#"+v)try{history.pushState(null,"","#"+v)}catch(e){}draw();scrollTo(0,0)}
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);view=VIEWS.some(v=>v[0]===h)?h:"dash";sel=null;draw()});
+document.addEventListener("click",async e=>{
+  const t=e.target.closest("button");if(!t)return;
+  if(t.dataset.v)return go(t.dataset.v);
+  if(t.id==="lg"){if($("#pin").value===PIN){authed=true;try{sessionStorage.setItem("sba","1")}catch(x){}draw()}else toast("Wrong PIN");return}
+  if(t.id==="out"){authed=false;try{sessionStorage.removeItem("sba")}catch(x){}draw();return}
+  if(t.dataset.f){flt=t.dataset.f;draw();return}
+  if(t.dataset.o){sel=t.dataset.o;draw();scrollTo(0,0);return}
+  if(t.dataset.bk){sel=null;draw();return}
+  if(t.dataset.d){const w=$("#why").value.trim(),d=t.dataset.d;
+    if(d!=="approved"&&!w)return toast("Add a note for the merchant");
+    const p={st:d,why:w};if(d==="approved"){p.ap=Date.now();p.end=p.ap+30*864e5}
+    if(await write(sel,p)){toast(d==="approved"?"Merchant approved and activated":d==="rejected"?"Application rejected":"Info requested");sel=null;draw()}return}
+  if(t.dataset.su){const a=D.find(x=>x.id===t.dataset.su);if(await write(a.id,{sus:!a.sus}))toast(a.sus?"Merchant reactivated":"Merchant suspended");return}
+  if(t.dataset.ex){const a=D.find(x=>x.id===t.dataset.ex),b=Math.max(endOf(a),Date.now());if(await write(a.id,{end:b+30*864e5,sus:false}))toast(a.n+" extended by 30 days");return}
+  if(t.id==="sgo"){const o={n:$("#sn").value.trim(),o:$("#so").value.trim(),c:$("#sc").value,city:$("#sy").value.trim(),plan:$("#sp").value,m:$("#sm").value,ref:$("#sr").value.trim()};
+    if(!o.n||!o.o||!o.city||!o.ref)return toast("Fill in every field");
+    Object.assign(o,{amt:PLANS[o.plan],st:"pending",why:"",at:Date.now(),bk:0,rt:0,er:0,sus:false});
+    if(await addApp(o)){toast("Application submitted. We will review your payment.");["#sn","#so","#sy","#sr"].forEach(s=>$(s).value="")}}
+});
+document.addEventListener("change",async e=>{const s=e.target.closest("[data-pl]");if(s&&await write(s.dataset.pl,{plan:s.value,amt:PLANS[s.value]}))toast("Plan changed to "+s.value)});
+document.addEventListener("input",e=>{if(e.target.id==="mq"){q=e.target.value.trim().toLowerCase();const p=e.target.selectionStart;draw();const n=$("#mq");n.focus();n.setSelectionRange(p,p)}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pin")$("#lg").click()});
+{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))view=h}
+let ip=null;const sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();ip=e});
+if(!sa){$("#inst").hidden=false;$("#inst").onclick=async()=>{if(ip){ip.prompt();ip=null}else toast("iPhone: tap Share, then Add to Home Screen. Android: browser menu, then Install app.")}}
+draw();
+function demo(){if(live)return;live=false;coll=null;ready=true;if(!D.length){const n=Date.now();D=DEMO.map(a=>{const o={...a};["at","ap","end"].forEach(k=>{if(k in o)o[k]+=n});return o})}draw()}
+(async()=>{try{const db=typeof claude!=="undefined"&&await claude.use("db");if(!db)return demo();
+  const c=db.collection("apps"),timer=setTimeout(()=>{coll=null;live=false;demo()},10000);
+  c.onSnapshot(s=>{clearTimeout(timer);coll=c;live=true;ready=true;D=s.docs.map(d=>({id:d.id,...d.data()}));draw()},()=>{clearTimeout(timer);coll=null;live=false;demo()})}catch(e){demo()}})();
+</script></body></html>
