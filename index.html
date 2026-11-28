@@ -39,9 +39,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-off
 h3{margin:22px 20px 12px;font-size:26px;font-weight:800;letter-spacing:-.5px}
 .sec{display:flex;align-items:center;justify-content:space-between;padding-right:20px}
 .sec button{color:var(--or);font-weight:800;font-size:17px}
-.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:0 12px}
+.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px 0 6px;-webkit-overflow-scrolling:touch}.cats::-webkit-scrollbar{display:none}
+.cp{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:0 12px;align-content:start}
+.cd{display:flex;justify-content:center;gap:4px;margin-top:6px}.cd button{width:24px;height:24px;display:grid;place-items:center}.cd button:after{content:"";width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .2s,background .2s}.cd button[aria-current="true"]:after{width:22px;background:var(--or)}
 .cats button{border-radius:16px;padding:12px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--navy);box-shadow:0 8px 16px rgba(20,20,60,.15);border:3px solid transparent}
 .cats button span{font-size:42px;line-height:1.1}
+.cats button{font-size:12px;text-align:center;line-height:1.15;word-break:break-word;justify-content:flex-start}
 .cats button[aria-pressed="true"]{border-color:var(--navy);transform:translateY(-2px)}
 .c1{background:#ffb81f}.c2{background:#5fa2f7}.c3{background:#a58bf7}.c4{background:#f276b4}
 .list{display:grid;gap:14px;padding:0 14px 20px}
@@ -114,7 +117,7 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
 .chip{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--ink)}
 .chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .addp{margin:0 14px 20px;background:var(--card);border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:0 6px 16px rgba(20,20,60,.1)}
-.addp .chips{padding:0}.addp label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.addp .chips{padding:0;max-height:180px;overflow-y:auto}.addp label{display:grid;gap:6px;font-weight:700;font-size:14px}
 .addp input{padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
 .x{width:36px;height:36px;border-radius:50%;background:#fde4d4;color:#c2480d;font-weight:800}
 .sw{margin:0;align-self:center}
@@ -172,7 +175,8 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
   <div class="sb" id="sb"><input id="q" type="search" placeholder="Search carpenter, plumber, electrician…" aria-label="Search professionals"></div>
 
   <h3>Categories</h3>
-  <div class="cats" id="cats"></div>
+  <div class="cats" id="cats" aria-label="Service categories, swipe left or right"></div>
+  <div class="cd" id="cdots"></div>
 
   <div class="sec"><h3>🕒 Recent Bookings</h3><button id="all">See all →</button></div>
   <div class="list" id="list" style="margin-top:-4px"></div>
@@ -235,12 +239,18 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
 <script>
 const $=s=>document.querySelector(s);
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200)}
-const cats=[["Carpenter","🔨","c1"],["Plumber","🔧","c2"],["Electrician","⚡","c3"],["Barber","✂️","c4"]];
+const cats=[["Carpenter","🔨","c1"],["Plumber","🔧","c2"],["Electrician","⚡","c3"],["Barber","✂️","c4"],["Massage Therapist","💆","c1"],["House Cleaning","🧹","c2"],["Aircon Technician","❄️","c3"],["Painter","🖌️","c4"],["Appliance Repair","🛠️","c1"],["Gardening / Gardener","🌱","c2"],["Nail Technician","💅","c3"],["Makeup Artist","💄","c4"],["Laundry Services","🧺","c1"],["Motorcycle Mechanic","🏍️","c2"],["Pest Control","🐜","c3"],["Roofer","🏠","c4"],["Welder","🔥","c1"],["Mason / Concrete Worker","🧱","c2"],["Tile Installer","🔲","c3"],["Glass and Aluminum Installer","🪟","c4"],["Locksmith","🔑","c1"],["Furniture Maker","🪑","c2"],["Handyman","🧰","c3"],["CCTV Installer","📹","c4"],["Solar Panel Installer","☀️","c1"],["Hair Stylist","💇","c2"],["Facial / Skin Care Therapist","🧖","c3"],["Eyelash Technician","👁️","c4"],["Eyebrow / Microblading Artist","🪮","c1"],["Personal Trainer","🏋️","c2"],["Yoga Instructor","🧘","c3"],["Home Caregiver","🧑‍⚕️","c4"],["Private Tutor","📚","c1"],["Music Teacher","🎵","c2"],["Language Tutor","🗣️","c3"],["Computer Technician","💻","c4"],["Graphic Designer","🎨","c1"],["Video Editor","🎬","c2"],["Photographer","📷","c3"],["Virtual Assistant","🎧","c4"],["Private Driver","🚗","c1"],["Delivery / Errand Service","📦","c2"],["Pet Groomer","🐩","c3"],["Pet Sitter","🐾","c4"],["Dog Trainer","🐕","c1"],["Event Planner","🎉","c2"],["Caterer","🍽️","c3"],["Home Baker","🧁","c4"],["Tailor / Dressmaker","🧵","c1"],["Shoe and Bag Repair","👜","c2"]];
 const bks=[["Maria Santos","Carpenter","Quezon City","Confirmed","Today, 3:30 PM","#c2410c"],["Pedro Reyes","Plumber","Manila","Pending","Today, 2:15 PM","#0f766e"],["Ana Cruz","Massage Therapist","Makati","Confirmed","Today, 1:45 PM","#a21caf"]];
 let cat=null,query="";
 const store={get(k){try{return localStorage.getItem("sbm-"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("sbm-"+k,v)}catch(e){}}};
 function setPhoto(el,src){const im=new Image();im.alt="";im.src=src;el.textContent="";el.appendChild(im)}
-function renderCats(){$("#cats").innerHTML=cats.map(c=>`<button class="${c[2]}" aria-pressed="${cat===c[0]}" data-c="${c[0]}"><span>${c[1]}</span>${c[0]}</button>`).join("")}
+const PG=8,NP=Math.ceil(cats.length/PG);
+function renderCats(){const el=$("#cats"),x=el.scrollLeft;let h="";
+  for(let p=0;p<NP;p++)h+=`<div class="cp">`+cats.slice(p*PG,p*PG+PG).map(c=>`<button class="${c[2]}" aria-pressed="${cat===c[0]}" data-c="${c[0]}"><span>${c[1]}</span>${c[0]}</button>`).join("")+`</div>`;
+  el.innerHTML=h;el.scrollLeft=x;
+  if(!$("#cdots").children.length)$("#cdots").innerHTML=Array.from({length:NP},(_,i)=>`<button data-p="${i}" aria-label="Page ${i+1} of ${NP}"></button>`).join("");
+  dots()}
+function dots(){const el=$("#cats"),p=Math.round(el.scrollLeft/el.clientWidth);document.querySelectorAll("#cdots button").forEach((b,i)=>b.setAttribute("aria-current",i===p))}
 function renderList(){
   const L=bks.filter(b=>(!cat||b[1]===cat)&&(!query||(b[0]+b[1]+b[2]).toLowerCase().includes(query)));
   $("#list").innerHTML=L.length?L.map(b=>`<article class="pro"><div class="ph"><button class="av pic" data-key="${b[0]}" aria-label="Change photo for ${b[0]}" style="background:${b[5]}">${b[0].split(" ").map(w=>w[0]).join("")}</button><span class="ck" aria-label="Verified">✓</span></div>
@@ -248,6 +258,8 @@ function renderList(){
   <div class="rg"><button class="tg ${b[3]=="Confirmed"?"ok":"tb"}" style="padding:9px 6px;font-size:15px;border-radius:99px" ${b[3]=="Pending"?`data-cf="${b[0]}" aria-label="Confirm booking for ${b[0]}"`:""}>${b[3]}</button><span class="when">${b[4]}</span></div></article>`).join(""):`<div class="empty">No bookings in this category yet.</div>`;
   document.querySelectorAll(".pic").forEach(el=>{const s=store.get(el.dataset.key);if(s)setPhoto(el,s)})}
 renderCats();renderList();
+$("#cats").addEventListener("scroll",()=>requestAnimationFrame(dots),{passive:true});
+$("#cdots").onclick=e=>{const b=e.target.closest("[data-p]");if(b)$("#cats").scrollTo({left:b.dataset.p*$("#cats").clientWidth,behavior:"smooth"})};
 $("#cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=cat===b.dataset.c?null:b.dataset.c;renderCats();renderList()};
 $("#all").onclick=()=>{cat=null;query="";$("#q").value="";renderCats();renderList()};
 $("#list").addEventListener("click",e=>{const b=e.target.closest("[data-cf]");if(!b)return;bks.find(x=>x[0]===b.dataset.cf)[3]="Confirmed";renderList();renderB();toast("Booking confirmed")});
@@ -269,13 +281,13 @@ function renderB(){$("#bchips").innerHTML=["All","Pending","Confirmed"].map(f=>`
 $("#v-bk").onclick=e=>{const c=e.target.closest("[data-cf]"),f=e.target.closest("[data-f]");
   if(c){bks.find(x=>x[0]===c.dataset.cf)[3]="Confirmed";renderB();renderList();toast("Booking confirmed")}else if(f){bf=f.dataset.f;renderB()}};
 // Services
-const EM={"Carpenter":"🔨","Plumber":"🔧","Electrician":"⚡","Barber":"✂️","Massage Therapist":"💆","House Cleaning":"🧴","Aircon Tech":"❄️","Painter":"🖌️","Appliance Repair":"🛠️"};
+const EM={"Carpenter":"🔨","Plumber":"🔧","Electrician":"⚡","Barber":"✂️","Massage Therapist":"💆","House Cleaning":"🧹","Aircon Technician":"❄️","Painter":"🖌️","Appliance Repair":"🛠️","Gardening / Gardener":"🌱","Nail Technician":"💅","Makeup Artist":"💄","Laundry Services":"🧺","Motorcycle Mechanic":"🏍️","Pest Control":"🐜","Roofer":"🏠","Welder":"🔥","Mason / Concrete Worker":"🧱","Tile Installer":"🔲","Glass and Aluminum Installer":"🪟","Locksmith":"🔑","Furniture Maker":"🪑","Handyman":"🧰","CCTV Installer":"📹","Solar Panel Installer":"☀️","Hair Stylist":"💇","Facial / Skin Care Therapist":"🧖","Eyelash Technician":"👁️","Eyebrow / Microblading Artist":"🪮","Personal Trainer":"🏋️","Yoga Instructor":"🧘","Home Caregiver":"🧑‍⚕️","Private Tutor":"📚","Music Teacher":"🎵","Language Tutor":"🗣️","Computer Technician":"💻","Graphic Designer":"🎨","Video Editor":"🎬","Photographer":"📷","Virtual Assistant":"🎧","Private Driver":"🚗","Delivery / Errand Service":"📦","Pet Groomer":"🐩","Pet Sitter":"🐾","Dog Trainer":"🐕","Event Planner":"🎉","Caterer":"🍽️","Home Baker":"🧁","Tailor / Dressmaker":"🧵","Shoe and Bag Repair":"👜"},CATN=Object.keys(EM);EM["Aircon Tech"]="❄️";
 let svc=[{n:"Carpenter",r:350,on:true}];
 try{const j=localStorage.getItem("sbm-svc");if(j)svc=JSON.parse(j)}catch(e){}
 const saveSvc=()=>{try{localStorage.setItem("sbm-svc",JSON.stringify(svc))}catch(e){}};
 function renderSv(){
   $("#slist").innerHTML=svc.length?svc.map((s,i)=>`<article class="pro"><div class="avs" style="background:#fde4d4;font-size:28px">${EM[s.n]||"🛠️"}</div><div class="info"><b style="font-size:18px">${esc(s.n)}</b><small style="font-size:14px">₱${s.r}/hour • ${s.on?"Visible to customers":"Hidden"}</small></div><div class="rg" style="width:auto;flex-direction:row;gap:8px"><button class="st sw" data-t="${i}" aria-pressed="${s.on}" aria-label="Toggle ${esc(s.n)}">${s.on?"On":"Off"}</button><button class="x" data-x="${i}" aria-label="Remove ${esc(s.n)}">✕</button></div></article>`).join(""):`<div class="empty">No services yet. Add your first one below.</div>`;
-  $("#sugg").innerHTML=Object.keys(EM).map(n=>`<button class="chip" data-s="${n}">${EM[n]} ${n}</button>`).join("")}
+  $("#sugg").innerHTML=CATN.map(n=>`<button class="chip" data-s="${n}">${EM[n]} ${n}</button>`).join("")}
 $("#slist").onclick=e=>{const t=e.target.closest("[data-t]"),x=e.target.closest("[data-x]");
   if(t){const s=svc[+t.dataset.t];s.on=!s.on;saveSvc();renderSv()}
   else if(x){const r=svc.splice(+x.dataset.x,1)[0];saveSvc();renderSv();toast(r.n+" removed")}};
