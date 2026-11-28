@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Service Buddy AI – Merchant</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0c1a5c;--navy2:#13267f;--or:#f4661b;--bg:#f6f3ef;--card:#fff;--ink:#0c1a5c;--mute:#3d4468;--line:#e9e5df;--lav:#8fa0ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1230;--card:#1a1e45;--ink:#f1efff;--mute:#b3b8de;--line:#2b3064}}
+:root[data-theme="dark"]{--bg:#0f1230;--card:#1a1e45;--ink:#f1efff;--mute:#b3b8de;--line:#2b3064}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#070b2b;color:var(--ink);display:flex;justify-content:center;min-height:100vh}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.app{width:100%;max-width:440px;background:var(--bg);min-height:100vh;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.top{position:relative;background:var(--navy);color:#fff;padding:22px 20px 56px;display:flex;align-items:center;gap:12px}
+.top:before{content:"";position:absolute;inset:0;background:var(--or);clip-path:polygon(0 0,72% 0,58% 100%,0 100%)}
+.top>*{position:relative}
+.logo{width:62px;height:62px;flex:none}
+.title{flex:1;line-height:1.02}
+.title b{font-size:30px;font-weight:800;display:block;letter-spacing:-.5px}
+.title small{font-size:15px;font-weight:700;color:var(--lav)}
+.ib{width:44px;height:44px;display:grid;place-items:center;position:relative;border-radius:50%}
+.ib svg{width:30px;height:30px}
+.dot{position:absolute;top:6px;right:5px;width:12px;height:12px;border-radius:50%;background:var(--or)}
+.hero{position:relative;margin:-36px 14px 0;background:linear-gradient(135deg,#0f2070,#0a1450);border-radius:22px;padding:22px 20px;color:#fff;box-shadow:0 14px 30px rgba(8,14,70,.35);overflow:hidden}
+.hero h2{margin:0;font-size:36px;line-height:1.05;font-weight:800;max-width:70%;letter-spacing:-1px}
+.hero h2 span{color:var(--or);display:block}
+.hero p{margin:12px 0 16px;color:var(--lav);font-weight:700;font-size:14px}
+.robot{position:absolute;right:6px;top:14px;width:118px}
+.cta{background:linear-gradient(180deg,#ff7a2a,#ee5a10);color:#fff;font-weight:800;font-size:18px;border-radius:14px;padding:14px 28px}
+.sb{display:none;margin:12px 14px 0}
+.sb.on{display:block}
+.sb input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--or);background:var(--card);font-weight:600}
+h3{margin:22px 20px 12px;font-size:26px;font-weight:800;letter-spacing:-.5px}
+.sec{display:flex;align-items:center;justify-content:space-between;padding-right:20px}
+.sec button{color:var(--or);font-weight:800;font-size:17px}
+.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px 0 6px;-webkit-overflow-scrolling:touch}.cats::-webkit-scrollbar{display:none}
+.cp{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:0 12px;align-content:start}
+.cd{display:flex;justify-content:center;gap:4px;margin-top:6px}.cd button{width:24px;height:24px;display:grid;place-items:center}.cd button:after{content:"";width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .2s,background .2s}.cd button[aria-current="true"]:after{width:22px;background:var(--or)}
+.cats button{border-radius:16px;padding:12px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--navy);box-shadow:0 8px 16px rgba(20,20,60,.15);border:3px solid transparent}
+.cats button span{font-size:42px;line-height:1.1}
+.cats button{font-size:12px;text-align:center;line-height:1.15;word-break:break-word;justify-content:flex-start}
+.cats button[aria-pressed="true"]{border-color:var(--navy);transform:translateY(-2px)}
+.c1{background:#ffb81f}.c2{background:#5fa2f7}.c3{background:#a58bf7}.c4{background:#f276b4}
+.list{display:grid;gap:14px;padding:0 14px 20px}
+.pro{background:var(--card);border-radius:20px;padding:14px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 16px rgba(20,20,60,.1)}
+.ph{position:relative;flex:none}
+.av{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:24px;overflow:hidden;padding:0}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av:hover:after,.av:focus-visible:after{content:"📷";position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;background:rgba(12,26,92,.55);font-size:20px}
+.ck{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#3b82f6;color:#fff;font-size:13px;display:grid;place-items:center;border:2px solid var(--card)}
+.info{flex:1;min-width:0;line-height:1.3}
+.info b{font-size:17px;font-weight:800}
+.info .rt{font-weight:700;font-size:14px;margin:2px 0}
+.info .rt i{color:#f6a81a;font-style:normal}
+.info small{display:block;color:var(--mute);font-size:12.5px;font-weight:500}
+.rg{display:flex;flex-direction:column;align-items:center;gap:7px;flex:none;width:122px}
+.pr{width:100%;text-align:center;color:#fff;font-weight:800;font-size:18px;border-radius:10px;padding:8px 4px}
+.pr small{font-size:13px;font-weight:700}
+.o{background:var(--or)}.n{background:var(--navy)}
+.tg{font-size:11px;font-weight:700;border-radius:8px;padding:5px 6px;text-align:center;width:100%}
+.to{background:#fde4d4;color:#c2480d}.tb{background:#dbe6ff;color:#1f4bb8}
+.empty{text-align:center;color:var(--mute);font-weight:600;padding:20px}
+nav{position:sticky;bottom:0;margin-top:auto;background:var(--navy);border-radius:26px 26px 0 0;padding:14px 8px calc(10px + env(safe-area-inset-bottom,0px));color:#c3c8e8;z-index:5}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:700;font-size:15px;color:#aeb4dc;padding:4px}
+.tabs button svg{width:36px;height:36px}
+.tabs button[aria-current="page"]{color:var(--or)}
+nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
+#prof{padding:0 14px 20px}
+#prof h3{margin:22px 6px 12px}
+#prof .list{padding:0}
+.mh{position:relative;margin-top:-36px;border-radius:22px;padding:20px;display:flex;gap:16px;align-items:center;color:#fff;background:linear-gradient(135deg,#0f2070,#0a1450);box-shadow:0 14px 30px rgba(8,14,70,.35)}
+.mi{display:flex;flex-direction:column;gap:4px;line-height:1.2}
+.mi b{font-size:24px;font-weight:800}
+.mi small{color:var(--lav);font-weight:700;font-size:14px}
+.st{align-self:flex-start;margin-top:6px;background:#dff6ea;color:#17703f;font-weight:700;border-radius:99px;padding:6px 14px;font-size:14px}
+.st[aria-pressed="false"]{background:#e5e7eb;color:#4b5563}
+.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.ms>div{background:var(--card);border-radius:16px;padding:14px 8px;text-align:center;box-shadow:0 6px 16px rgba(20,20,60,.1);display:flex;flex-direction:column;gap:2px}
+.ms b{font-size:30px;font-weight:800}
+.ms small{color:var(--mute);font-size:12.5px;font-weight:600}
+.ms i{font-style:normal;font-weight:800;font-size:13px;color:#16a34a}
+.ms i.gs{color:#f6a81a;letter-spacing:1px}
+.plan{margin-top:14px;border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,#ff8a2a,#ee5a10);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.plan small{font-weight:700;font-size:15px;display:block}
+.plan b{font-size:24px;font-weight:800}
+.plan .cta{background:#fff;color:#c2480d;font-size:15px;padding:10px 16px}
+.avs{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}
+.tg.ok{background:#dff6ea;color:#17703f}.tg.dn{background:#e6e3f7;color:#4b3fa3}.tg.cx{background:#fde0e0;color:#b42323}.rg .tg{display:block}
+.pro.bk{flex-wrap:wrap}.act{flex:1 0 100%;display:flex;gap:8px}.act button{flex:1;min-height:44px;border-radius:99px;font-weight:800;font-size:15px}.act .pri{background:var(--or);color:#fff}.act .sec{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.bsr{padding:0 14px}.bsr input{width:100%;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}.bsr input:focus{border-color:var(--or);outline:none}
+.chip .cnt{opacity:.7;font-weight:800;margin-left:2px}
+.sv{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.sv button{background:var(--card);border-radius:14px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:700;box-shadow:0 4px 12px rgba(20,20,60,.08);border:2px solid transparent}
+.sv button span{font-size:28px}
+.sv button.sel{border-color:var(--or)}
+[hidden]{display:none!important}
+.pt tfoot th,.pt tfoot td{border-bottom:0;padding-top:14px;vertical-align:middle}.pt tfoot th{font-weight:800}.pb{width:100%;min-height:44px;padding:8px 6px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.2}.pb.pri{background:var(--or);color:#fff}.pb.sec{background:transparent;border:2px solid var(--line);color:var(--ink)}.pb.arm{border-color:var(--or);color:var(--or)}
+.pt{overflow-x:auto;margin-top:8px}.pt table{width:100%;border-collapse:collapse;font-size:14px;min-width:300px}.pt th,.pt td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:500;color:var(--ink)}.pt thead th{font-weight:800;font-size:15px}.pt thead th.pm{color:var(--or)}.pt tbody th{text-align:left;font-weight:500}.pt tbody tr:first-child td{font-weight:800;font-size:16px}.pt tbody tr:last-child th,.pt tbody tr:last-child td{border-bottom:0}.bd{display:inline-block;background:#dff6ea;color:#17703f;font-weight:700;font-size:13px;padding:4px 8px;border-radius:6px}
+.ml{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:10px;font-weight:700}
+.ml li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:#16a34a;color:#fff;font-size:13px}
+.ml small{color:var(--mute);font-weight:500}
+.up{width:100%;background:var(--navy);color:#fff;font-weight:800;border-radius:12px;padding:13px}
+.wc{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:22px 20px}
+.wc .av{position:relative;width:96px;height:96px;border-radius:50%;border:3px solid #fff;font-size:30px;background:#f4661b}
+.wc .av:hover:after,.wc .av:focus-visible:after{border-radius:50%}
+.wc small{display:block;color:#fff;font-weight:700;font-size:18px}
+.wc h2{font-size:28px;max-width:none;margin-top:2px}
+.mid{background:var(--or);color:#fff;font-weight:800;font-style:italic;border-radius:12px;padding:12px 18px;font-size:18px;border:2px solid rgba(255,255,255,.25)}
+.when{display:block;color:var(--mute);font-size:13px;font-weight:600;margin-top:6px;text-align:center}
+.tabs{grid-template-columns:repeat(5,1fr)}.tabs button{font-size:12.5px;position:relative}.tabs button svg{width:30px;height:30px}
+.bd{position:absolute;top:-2px;right:18%;background:var(--or);color:#fff;font-size:11px;font-weight:800;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;border:2px solid var(--navy)}
+.vh{position:relative;margin:-36px 14px 0;background:linear-gradient(135deg,#0f2070,#0a1450);border-radius:22px;padding:18px 20px;color:#fff;box-shadow:0 14px 30px rgba(8,14,70,.35)}
+.vh h2{margin:0;font-size:28px;font-weight:800}.vh p{margin:4px 0 0;color:var(--lav);font-weight:700}
+.vh.th{display:flex;gap:14px;align-items:center}.vh.th button{font-size:26px;color:#fff;width:40px;height:40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.addp{margin:0 14px 20px;background:var(--card);border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:0 6px 16px rgba(20,20,60,.1)}
+.addp .chips{padding:0;max-height:180px;overflow-y:auto}.addp label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.addp input{padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.x{width:36px;height:36px;border-radius:50%;background:#fde4d4;color:#c2480d;font-weight:800}
+.sw{margin:0;align-self:center}
+.avs{overflow:hidden}.avs img{width:100%;height:100%;object-fit:cover}
+.cv{width:100%;text-align:left;font:inherit;color:inherit;border:0}
+.cv .info small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bd2{background:var(--or);color:#fff;font-weight:800;font-size:12px;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center}
+.msgs{display:grid;gap:8px;padding:16px 14px}
+.mg{max-width:80%;padding:10px 14px;border-radius:16px;font-weight:600;font-size:15px;line-height:1.35}
+.mg.them{background:var(--card);justify-self:start;box-shadow:0 3px 10px rgba(20,20,60,.08)}
+.mg.me{background:var(--or);color:#fff;justify-self:end}
+.cmp{display:flex;gap:8px;padding:0 14px 18px}
+.cmp input{flex:1;min-width:0;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.cmp button{width:50px;border-radius:14px;background:var(--navy);color:#fff;font-size:18px}
+.top{gap:8px;padding-left:12px;padding-right:12px}.logo{width:50px;height:50px}.title b{font-size:26px}.ib{width:40px}
+.scrim{position:fixed;top:0;bottom:0;left:max(0px,calc((100vw - 440px)/2));width:min(100vw,440px);background:rgba(5,8,40,.55);z-index:14;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.scrim.open{opacity:1;visibility:visible}
+.drawer{position:fixed;top:0;bottom:0;left:max(0px,calc((100vw - 440px)/2));width:min(290px,84vw);z-index:15;background:linear-gradient(180deg,#1b1888,#241f9e);color:#fff;padding:16px 12px;overflow-y:auto;transform:translateX(-102%);visibility:hidden;transition:transform .25s,visibility .25s;display:flex;flex-direction:column}
+.drawer.open{transform:none;visibility:visible}
+.dx{align-self:flex-end;width:40px;height:40px;font-size:20px;color:#fff;border-radius:50%}
+.db{text-align:center;margin:-8px 0 18px}.db svg{width:60px;height:60px}.db h1{margin:2px 0;font-size:26px;line-height:1;font-weight:800}.db p{margin:6px 0 0;font-size:13px;opacity:.85}
+#dnav button{display:flex;align-items:center;gap:16px;width:100%;padding:12px 16px;border-radius:12px;font-weight:600;color:#fff;margin-bottom:4px;text-align:left;font-size:16px}
+#dnav button:hover{background:rgba(255,255,255,.1)}
+#dnav button[aria-current]{background:linear-gradient(90deg,#6c4cf1,#8a63f5);font-weight:800}
+#dnav .ic{width:24px;text-align:center}
+#dnav .badge{margin-left:auto;background:#ef3b4b;font-size:12px;font-weight:700;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center}
+.dup{margin-top:16px;border-radius:16px;padding:16px 12px;text-align:center;background:linear-gradient(160deg,#4b3fe0,#2a25b0);border:1px solid rgba(255,255,255,.18)}
+.dup h4{margin:6px 0 4px;font-size:17px}.dup p{margin:0 0 12px;font-size:13px;opacity:.85}
+.gold{background:linear-gradient(180deg,#ffbf2e,#f29b0c);color:#3b2600;font-weight:800;border-radius:10px;padding:10px 24px}
+.addp textarea,.addp select{padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.pst{position:relative;border-radius:16px;padding:22px 16px;text-align:center;color:#fff;background:linear-gradient(135deg,#0f2070,#f4661b);display:grid;gap:6px}
+.pst .pe{font-size:46px}.pst b{font-size:24px}
+.pst em{background:#ffb81f;color:#222;font-style:normal;font-weight:800;border-radius:8px;padding:4px 12px;justify-self:center}
+.pst .pl{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center}
+.bar{display:grid;grid-template-columns:28px 1fr 38px;gap:8px;align-items:center;font-size:13px;font-weight:700;margin-top:6px}
+.bar i{height:8px;border-radius:99px;background:var(--line);position:relative;display:block}
+.bar i:after{content:"";position:absolute;inset:0;width:var(--w);border-radius:99px;background:#f6a81a}
+.rp{background:#f3f1ff;color:#1a1840;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:6px}
+#toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#fff;color:var(--navy);font-weight:700;padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toast.act{pointer-events:auto;display:flex;gap:14px;align-items:center}#toast button{color:var(--or);font-weight:800;padding:4px 6px;text-decoration:underline}
+.act button{font-size:14px}.act .sec[data-rs]{border-color:var(--navy);color:var(--navy)}
+#rsh{position:fixed;inset:0;background:rgba(5,10,40,.55);display:grid;align-items:end;z-index:30}.rsc{width:100%;max-width:520px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:12px}.rsc b{font-size:20px}.rsc small{color:var(--mute);font-weight:600}.rsc label{display:grid;gap:6px;font-weight:700;font-size:14px}.rsc input{padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}.rsc .act button{min-height:46px}
+#bsm b,.pfv,#shs b{font-size:22px}
+.shx{position:fixed;inset:0;background:rgba(5,10,40,.55);display:grid;align-items:end;z-index:30}.rsc{max-height:92vh;overflow-y:auto}
+.ith{width:64px;height:64px;border-radius:14px;overflow:hidden;background:var(--line);display:grid;place-items:center;font-size:28px;flex:none}.ith img{width:100%;height:100%;object-fit:cover}
+.sbn{border-radius:20px;padding:16px 18px;color:#fff;display:flex;gap:14px;align-items:center;background-image:linear-gradient(135deg,rgba(255,255,255,.2),rgba(0,0,0,.2));box-shadow:0 10px 24px rgba(20,20,60,.2)}
+.sbn .lg{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:30px;flex:none}.sbn b{font-size:21px;display:block}.sbn small{display:block;font-weight:600;opacity:.92;font-size:14px}.sbn .cta{background:#fff;color:#1a1a2e;font-size:14px;padding:9px 14px;margin-left:auto;flex:none}
+.tagx{display:inline-block;font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--line);color:var(--ink);margin:4px 4px 0 0}.tagx.w{background:#fde0e0;color:#b42323}.tagx.g{background:#dff6ea;color:#17703f}
+.it.off{opacity:.62}.it .info small{display:block}.it .pr{font-weight:800;font-size:17px;color:var(--ink)}
+.orow{display:grid;grid-template-columns:1fr 90px 40px;gap:8px}.orow input{padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;min-width:0}.orow button{border-radius:12px;border:2px solid var(--line);color:var(--ink)}
+.sw2{width:38px;height:38px;border-radius:50%;border:2px solid #fff}.sw2[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}.row2{display:flex;flex-wrap:wrap;gap:10px}
+.chk{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:14px;padding:6px 0;color:var(--ink)}.chk input{width:20px;height:20px;accent-color:var(--or)}.chk span{display:flex;gap:10px;align-items:center}
+.pvc{display:grid;gap:10px}.pvc .tt{font-weight:800}
+
+@media (max-width:380px){.hero h2{font-size:30px}.rg{width:108px}.title b{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top"><button class="ib" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" style="width:28px;height:28px"><path d="M5 9h22M5 16h22M5 23h22"/></svg></button>
+    <svg class="logo" viewBox="0 0 64 64" fill="#fff" aria-hidden="true"><path d="M20 4l3.5 9.5L33 17l-9.5 3.5L20 30l-3.5-9.5L7 17l9.5-3.5zM44 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM8 36l2 4.5 4.5 2-4.5 2L8 49l-2-4.5L1.5 42.500 6 40.500z"/><circle cx="26" cy="38" r="2.600"/><circle cx="40" cy="38" r="2.600"/><path d="M26 44q7 6 14 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M14 40q2 22 28 20 14-2 18-18-6 16-22 16-20 0-24-18z"/></svg>
+    <div class="title"><b>Service<br>Buddy AI</b><small>Philippines</small></div>
+    <button class="ib" id="sbtn" aria-label="Search"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="14" cy="14" r="9"/><path d="M21 21l8 8"/></svg></button>
+    <button class="ib" id="bell" aria-label="Notifications"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a2 2 0 0 1 2 2v1.200c4 1 6.500 4.500 6.500 8.800V20l3 4.500H4.500L7.500 20v-5c0-4.300 2.500-7.800 6.500-8.800V5a2 2 0 0 1 2-2zM12.500 26h7a3.500 3.500 0 0 1-7 0z"/></svg><i class="dot" id="dot"></i></button>
+  </header>
+
+  <div id="v-home"><section class="hero wc"><button class="av pic" data-key="me" aria-label="Change profile photo">JD</button><div><small>Welcome back,</small><h2>Juan Dela Cruz!</h2></div><span class="mid">Merchant id : 004568</span></section>
+  <div class="sb" id="sb"><input id="q" type="search" placeholder="Search carpenter, plumber, electrician…" aria-label="Search professionals"></div>
+
+  <h3>Categories</h3>
+  <div class="cats" id="cats" aria-label="Service categories, swipe left or right"></div>
+  <div class="cd" id="cdots"></div>
+
+  <div class="sec"><h3>🕒 Recent Bookings</h3><button id="all">See all →</button></div>
+  <div class="list" id="list" style="margin-top:-4px"></div>
+  </div>
+  <div id="v-bk" hidden><div class="vh"><h2>Bookings</h2><p>Manage your customer requests</p></div><div class="ms" id="bsm" style="margin:14px 14px 0"></div>
+  <div class="bsr" style="margin-top:12px"><input id="bq" type="search" placeholder="Search customer or service" aria-label="Search bookings by customer or service" autocomplete="off"></div><div class="chips" id="bchips"></div><div class="list" id="blist" style="margin-top:0"></div></div>
+  <div id="v-sv" hidden><div class="vh"><h2>My Services</h2><p>Services you offer to customers</p></div>
+    <div class="list" id="slist" style="margin-top:14px;padding-bottom:0"></div>
+    <div style="padding:0 14px"><button class="cta" id="addbtn" style="width:100%;margin:14px 0" aria-expanded="false" aria-controls="addp">+ Add a service</button></div>
+    <div class="addp" id="addp" hidden><div class="chips" id="sugg"></div>
+      <label>Service name<input id="sn" maxlength="30" placeholder="e.g. Welder"></label>
+      <label>Rate per hour (₱)<input id="sr" type="number" min="1" inputmode="numeric" placeholder="350"></label>
+      <button class="cta" id="ssave">Save service</button></div></div>
+  <div id="v-in" hidden><div class="vh"><h2>Inbox</h2><p id="inc"></p></div><div class="list" id="ilist" style="margin-top:14px"></div></div>
+  <div id="v-th" hidden><div class="vh th"><button id="back" aria-label="Back to inbox">←</button><div><h2 id="thn"></h2><p id="thp">Customer</p></div></div>
+    <div class="msgs" id="msgs"></div><div class="chips" id="qr" style="padding-top:0"></div>
+    <div class="cmp"><input id="mi" placeholder="Type a message…" aria-label="Message"><button id="send" aria-label="Send message">➤</button></div></div>
+  <div id="v-pf" hidden><div class="vh"><h2>Juan Dela Cruz</h2><p>Merchant id : 004568</p><button class="st" id="on" aria-pressed="true">● Online</button></div>
+    <div style="padding:14px 14px 20px"><div class="ms" style="margin-top:0"><div><b id="pf1">0</b><small>Total bookings</small></div><div><b class="pfv" id="pf2">₱0</b><small>Earned (completed)</small></div><div><b>4.8</b><small>Average rating</small><i class="gs">★★★★★</i></div></div>
+    <div class="plan"><div><small>👑 <span id="hpn">Premium</span> Plan</small><b id="hpp">₱399/month</b></div><button class="cta" data-v="sb">Manage Plan</button></div>
+    <button class="cta" data-v="sh" style="width:100%;margin-top:14px">🛍️ My Store</button>
+    <button class="up" style="margin-top:10px" data-toast="You have been logged out (demo)">Log out</button></div></div>
+
+
+  <div id="v-mk" hidden><div class="vh"><h2>AI Marketing</h2><p>Premium • captions, posters &amp; videos</p></div>
+    <div class="addp" id="mklock" hidden style="margin:14px"><b>🔒 Premium feature</b><span style="color:var(--mute);font-weight:500">AI videos, posters and captions are included with the Premium plan (₱399/month).</span><button class="cta" data-pl="Premium">Upgrade to Premium</button></div>
+    <div style="padding:14px" id="mkbody"><div class="ms" style="margin-top:0;grid-template-columns:1fr 1fr"><div><b id="qv">4</b><small>Videos left this month</small></div><div><b id="qp">10</b><small>Posters left this month</small></div></div>
+    <div class="addp" style="margin:14px 0 0"><label>Service to promote<select id="mks"></select></label>
+      <div class="chips" id="mkt"></div>
+      <button class="cta" id="mkg">Generate caption &amp; hashtags</button>
+      <textarea id="mkc" rows="5" hidden aria-label="Generated caption"></textarea><button class="chip" id="mkcp" hidden>Copy caption</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="up" id="mkpb">Create poster</button><button class="up" id="mkvb">Create video</button></div>
+      <div class="pst" id="mkp" hidden></div></div></div></div>
+  <div id="v-rv" hidden><div class="vh"><h2>Ratings &amp; Reviews</h2><p>What customers say about you</p></div>
+    <div style="padding:14px"><div class="pro" style="display:block"><div style="display:flex;gap:18px;align-items:center"><div style="text-align:center"><div style="font-size:46px;font-weight:800;line-height:1">4.8</div><div class="stars" style="color:#f6a81a">★★★★★</div><small style="color:var(--mute)">128 reviews</small></div>
+      <div style="flex:1"><div class="bar"><span>5★</span><i style="--w:78%"></i><span>78%</span></div><div class="bar"><span>4★</span><i style="--w:15%"></i><span>15%</span></div><div class="bar"><span>3★</span><i style="--w:5%"></i><span>5%</span></div><div class="bar"><span>2★</span><i style="--w:1%"></i><span>1%</span></div><div class="bar"><span>1★</span><i style="--w:1%"></i><span>1%</span></div></div></div></div>
+    <div class="list" id="rvl" style="padding:14px 0 0"></div></div></div>
+  <div id="v-sb" hidden><div class="vh"><h2>Subscription</h2><p>Manage your plan</p></div>
+    <div style="padding:14px 14px 20px;display:grid;gap:14px">
+      <div class="plan"><div><small>👑 <span id="sbn">Premium</span> Plan • <span id="sbs">Active</span></small><b id="sbp">₱399/month</b><small id="sbr" style="font-weight:500">Renews Dec 28, 2026</small></div><button class="cta" data-toast="Billing details opened">Billing</button></div>
+      <div class="addp" style="margin:0"><b id="sbbt">Your Premium benefits</b><ul class="ml" id="sbb" style="margin:0"><li>AI Promotional Videos <small>(4 per month)</small></li><li>Marketing Posters <small>(10 per month)</small></li><li>AI Captions &amp; Hashtags</li><li>Advanced AI customer chat</li><li>Automated customer follow-ups</li></ul></div>
+      <div class="addp" style="margin:0"><b>Service Buddy AI – Suggested Pricing</b><div class="pt"><table><thead><tr><th scope="col">Feature</th><th scope="col">Basic</th><th scope="col" class="pm">Premium</th></tr></thead><tbody><tr><th scope="row">Monthly subscription</th><td>₱199</td><td>₱399</td></tr><tr><th scope="row">Customer matching</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr><tr><th scope="row">Booking management</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr><tr><th scope="row">AI customer chat</th><td>Basic</td><td>Advanced</td></tr><tr><th scope="row">AI promotional videos</th><td><span aria-label="Not included">—</span></td><td>4 per month</td></tr><tr><th scope="row">Promotional posters</th><td><span aria-label="Not included">—</span></td><td>10 per month</td></tr><tr><th scope="row">AI marketing captions</th><td><span aria-label="Not included">—</span></td><td>Included</td></tr><tr><th scope="row">Customer follow-ups</th><td>Basic</td><td>Automated</td></tr></tbody><tfoot><tr><th scope="row">Your plan</th><td id="plb"></td><td id="plp"></td></tr></tfoot></table></div></div>
+      <button class="up" id="sbc">Cancel subscription</button>
+      <button class="chip" data-ca="Billing" style="justify-self:center">Need billing help? Contact admin</button></div></div>
+  <div id="v-sh" hidden><div class="vh"><h2>My Store</h2><p>Sell products and packages to your customers</p></div><div id="shb" style="padding:14px;display:grid;gap:14px"></div></div>
+  <div id="ish" class="shx" hidden role="dialog" aria-modal="true" aria-labelledby="itl"><div class="rsc"><b id="itl">Add item</b>
+    <label>Item name<input id="inm" maxlength="60" placeholder="e.g. Custom cabinet"></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label>Price (₱)<input id="ipr" type="number" min="0" step="1" inputmode="numeric" placeholder="0"></label><label>Stock <small>(blank = unlimited)</small><input id="ist" type="number" min="0" step="1" inputmode="numeric" placeholder="Unlimited"></label></div>
+    <label>Description<textarea id="ids" rows="3" maxlength="300" placeholder="What does the customer get?"></textarea></label>
+    <div><b style="font-size:14px">Type</b><div class="chips" id="ity" style="padding:8px 0 0"></div></div>
+    <div style="display:flex;gap:12px;align-items:center"><div class="ith" id="iph"></div><div class="row2"><button class="chip" id="iadd" type="button">📷 Add photo</button><button class="chip" id="irm" type="button" hidden>Remove photo</button></div><input type="file" id="ifl" accept="image/*" hidden></div>
+    <div><b style="font-size:14px">Customizations <small style="font-weight:500;color:var(--mute)">(optional extras the customer can pick)</small></b><div id="iop" style="display:grid;gap:8px;margin-top:8px"></div><button class="chip" id="ioa" type="button" style="margin-top:8px">+ Add option</button></div>
+    <div class="act"><button class="sec" id="ix" type="button">Cancel</button><button class="pri" id="isv" type="button">Save item</button></div>
+    <button class="up" id="idl" type="button" style="background:#b42323" hidden>Delete item</button></div></div>
+  <div id="csh" class="shx" hidden role="dialog" aria-modal="true" aria-labelledby="ctl"><div class="rsc"><b id="ctl">Customize store</b>
+    <label>Store name<input id="cnm" maxlength="40"></label>
+    <label>Tagline<input id="cnt" maxlength="60" placeholder="What do you sell?"></label>
+    <div><b style="font-size:14px">Brand color</b><div class="row2" id="ccl" style="margin-top:8px"></div></div>
+    <div><b style="font-size:14px">Logo</b><div class="row2" id="cem" style="margin-top:8px"></div></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;font-weight:700"><span>Store is open for orders</span><button class="st sw" id="cop" type="button" aria-pressed="true">On</button></div>
+    <div class="act"><button class="sec" id="cxx" type="button">Cancel</button><button class="pri" id="csv" type="button">Save</button></div></div></div>
+  <div id="rsh" hidden role="dialog" aria-modal="true" aria-labelledby="rst"><div class="rsc"><b id="rst">Reschedule booking</b><small id="rsn"></small><label>Date<input type="date" id="rsd"></label><label>Time<input type="time" id="rstm"></label><div class="act"><button class="sec" id="rsx">Cancel</button><button class="pri" id="rss">Save</button></div></div></div>
+  <div id="v-ca" hidden><div class="vh th"><button id="caback" aria-label="Back">←</button><div><h2>Contact Admin</h2><p>We usually reply within 24 hours</p></div></div>
+    <div class="addp" style="margin-top:14px"><b>What do you need help with?</b><div class="chips" id="ctp"></div>
+      <label>Your message<textarea id="cam" rows="6" maxlength="500" placeholder="Describe your concern…"></textarea></label>
+      <small id="cac" style="color:var(--mute);text-align:right">0/500</small>
+      <button class="cta" id="cas">Send to admin</button>
+      <small style="color:var(--mute)">Your merchant ID (004568) and current plan are shared with the admin.</small></div></div>
+  <div id="v-st" hidden><div class="vh"><h2>Settings</h2><p>Preferences &amp; account</p></div>
+    <div class="list" id="stl" style="margin-top:14px;padding-bottom:0"></div>
+    <div class="addp" style="margin-top:14px"><label>Language<select id="lg"><option>English</option><option>Filipino</option><option>Cebuano</option></select></label><label>Service area<input id="sa" maxlength="40" placeholder="e.g. Quezon City"></label><button class="cta" id="ssv">Save settings</button></div>
+    <div style="padding:0 14px 20px"><button class="up" data-ca="" style="margin-bottom:10px;background:var(--or)">💬 Contact Admin</button><button class="up" data-toast="You have been logged out (demo)">Log out</button></div></div>
+
+  
+<nav aria-label="Main">
+    <div class="tabs" id="tabs"></div>
+    <p>Powered by AI • Serving Metro Manila • Cebu • Davao</p>
+  </nav>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <button class="dx" id="dx" aria-label="Close menu">✕</button>
+  <div class="db"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 30 32 8l26 22M14 26v28h36V26"/><path d="M22 40l8 6 10-8"/></svg><h1>Service<br>Buddy AI</h1><p>Find. Book. Grow.</p></div>
+  <div id="dnav" role="navigation" aria-label="Menu"></div>
+  <div class="dup" id="dupc"><div style="font-size:30px">🚀</div><h4>Upgrade to Premium</h4><p>Get AI Videos, Posters &amp; More!</p><button class="gold" id="dgo">Go Premium</button></div>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const $=s=>document.querySelector(s);
+let tt;function toast(m,undo){const t=$("#toast");t.textContent=m;t.classList.toggle("act",!!undo);
+  if(undo){const b=document.createElement("button");b.textContent="Undo";b.onclick=()=>{t.classList.remove("show","act");clearTimeout(tt);undo()};t.appendChild(b)}
+  t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),undo?6000:2200)}
+const cats=[["Carpenter","🔨","c1"],["Plumber","🔧","c2"],["Electrician","⚡","c3"],["Barber","✂️","c4"],["Massage Therapist","💆","c1"],["House Cleaning","🧹","c2"],["Aircon Technician","❄️","c3"],["Painter","🖌️","c4"],["Appliance Repair","🛠️","c1"],["Gardening / Gardener","🌱","c2"],["Nail Technician","💅","c3"],["Makeup Artist","💄","c4"],["Laundry Services","🧺","c1"],["Motorcycle Mechanic","🏍️","c2"],["Pest Control","🐜","c3"],["Roofer","🏠","c4"],["Welder","🔥","c1"],["Mason / Concrete Worker","🧱","c2"],["Tile Installer","🔲","c3"],["Glass and Aluminum Installer","🪟","c4"],["Locksmith","🔑","c1"],["Furniture Maker","🪑","c2"],["Handyman","🧰","c3"],["CCTV Installer","📹","c4"],["Solar Panel Installer","☀️","c1"],["Hair Stylist","💇","c2"],["Facial / Skin Care Therapist","🧖","c3"],["Eyelash Technician","👁️","c4"],["Eyebrow / Microblading Artist","🪮","c1"],["Personal Trainer","🏋️","c2"],["Yoga Instructor","🧘","c3"],["Home Caregiver","🧑‍⚕️","c4"],["Private Tutor","📚","c1"],["Music Teacher","🎵","c2"],["Language Tutor","🗣️","c3"],["Computer Technician","💻","c4"],["Graphic Designer","🎨","c1"],["Video Editor","🎬","c2"],["Photographer","📷","c3"],["Virtual Assistant","🎧","c4"],["Private Driver","🚗","c1"],["Delivery / Errand Service","📦","c2"],["Pet Groomer","🐩","c3"],["Pet Sitter","🐾","c4"],["Dog Trainer","🐕","c1"],["Event Planner","🎉","c2"],["Caterer","🍽️","c3"],["Home Baker","🧁","c4"],["Tailor / Dressmaker","🧵","c1"],["Shoe and Bag Repair","👜","c2"]];
+const bks=[["Maria Santos","Carpenter","Quezon City","Confirmed","Today, 3:30 PM","#c2410c"],["Pedro Reyes","Plumber","Manila","Pending","Today, 2:15 PM","#0f766e"],["Ana Cruz","Massage Therapist","Makati","Confirmed","Today, 1:45 PM","#a21caf"],["Carlo Mendoza","Barber","Mandaluyong","Pending","Tomorrow, 9:00 AM","#15803d"],["Juan Dela Cruz","Electrician","Pasig","Completed","Yesterday, 4:00 PM","#1d4ed8"],["Liza Ramos","House Cleaning","Taguig","Cancelled","Yesterday, 10:00 AM","#be123c"]];
+try{const m=JSON.parse(localStorage.getItem("sbm-bst")||"{}");bks.forEach(b=>{if(m[b[0]])b[3]=m[b[0]]})}catch(e){}
+const PRC={"Maria Santos":1200,"Pedro Reyes":800,"Ana Cruz":600,"Carlo Mendoza":250,"Juan Dela Cruz":1500,"Liza Ramos":900};bks.forEach(b=>b[6]=PRC[b[0]]||0);
+const peso=n=>"₱"+n.toLocaleString("en-PH");
+const pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+function whenLbl(d,t){const[y,m,da]=d.split("-").map(Number),[h,mi]=t.split(":").map(Number),dt=new Date(y,m-1,da),n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate()),df=Math.round((dt-t0)/864e5);
+  return(df===0?"Today":df===1?"Tomorrow":dt.toLocaleDateString("en-US",{month:"short",day:"numeric"}))+", "+(h%12||12)+":"+pad(mi)+" "+(h<12?"AM":"PM")}
+let RS={};try{RS=JSON.parse(localStorage.getItem("sbm-bwhen")||"{}")}catch(e){}
+bks.forEach(b=>{const r=RS[b[0]];if(r&&r.d&&r.t)b[4]=whenLbl(r.d,r.t)});
+const saveRS=()=>{try{localStorage.setItem("sbm-bwhen",JSON.stringify(RS))}catch(e){}};
+let cat=null,query="";
+const store={get(k){try{return localStorage.getItem("sbm-"+k)}catch(e){return null}},set(k,v){try{localStorage.setItem("sbm-"+k,v)}catch(e){}}};
+function setPhoto(el,src){const im=new Image();im.alt="";im.src=src;el.textContent="";el.appendChild(im)}
+const PG=8,NP=Math.ceil(cats.length/PG);
+function renderCats(){const el=$("#cats"),x=el.scrollLeft;let h="";
+  for(let p=0;p<NP;p++)h+=`<div class="cp">`+cats.slice(p*PG,p*PG+PG).map(c=>`<button class="${c[2]}" aria-pressed="${cat===c[0]}" data-c="${c[0]}"><span>${c[1]}</span>${c[0]}</button>`).join("")+`</div>`;
+  el.innerHTML=h;el.scrollLeft=x;
+  if(!$("#cdots").children.length)$("#cdots").innerHTML=Array.from({length:NP},(_,i)=>`<button data-p="${i}" aria-label="Page ${i+1} of ${NP}"></button>`).join("");
+  dots()}
+function dots(){const el=$("#cats"),p=Math.round(el.scrollLeft/el.clientWidth);document.querySelectorAll("#cdots button").forEach((b,i)=>b.setAttribute("aria-current",i===p))}
+function bcard(b){const n=b[0],st=b[3],cls={Pending:"tb",Confirmed:"ok",Completed:"dn",Cancelled:"cx"}[st]||"tb";
+  const A=st==="Pending"?[["Confirmed","Accept","pri"],["rs","Reschedule","sec"],["Cancelled","Decline","sec"]]:st==="Confirmed"?[["Completed","Complete","pri"],["rs","Reschedule","sec"],["Cancelled","Cancel","sec"]]:[];
+  return `<article class="pro bk"><div class="ph"><button class="av pic" data-key="${n}" aria-label="Change photo for ${n}" style="background:${b[5]}">${n.split(" ").map(w=>w[0]).join("")}</button><span class="ck" aria-label="Verified">✓</span></div><div class="info"><b style="font-size:19px">${n}</b><small style="font-size:14px">${b[1]} • ${b[2]}</small></div><div class="rg"><span class="tg ${cls}" style="padding:9px 6px;font-size:15px;border-radius:99px">${st}</span><span class="when">${b[4]}</span></div>${A.length?`<div class="act">${A.map(a=>a[0]==="rs"?`<button class="sec" data-rs="${n}" aria-label="Reschedule booking for ${n}">${a[1]}</button>`:`<button class="${a[2]}" data-act="${a[0]}" data-n="${n}" aria-label="${a[1]} booking for ${n}">${a[1]}</button>`).join("")}</div>`:""}</article>`}
+const MSG={Confirmed:"Booking accepted",Completed:"Marked as completed",Cancelled:"Booking cancelled"};
+function applySt(n,st){const b=bks.find(x=>x[0]===n);if(!b)return;b[3]=st;
+  try{const m=JSON.parse(localStorage.getItem("sbm-bst")||"{}");m[n]=st;localStorage.setItem("sbm-bst",JSON.stringify(m))}catch(e){}
+  renderList();renderB();updBadges()}
+function setStatus(n,st){const b=bks.find(x=>x[0]===n);if(!b||b[3]===st)return;const was=b[3];applySt(n,st);
+  toast(was==="Pending"&&st==="Cancelled"?"Booking declined":MSG[st],()=>{applySt(n,was);toast("Undone")})}
+function renderList(){
+  const L=bks.filter(b=>(!cat||b[1]===cat)&&(!query||(b[0]+b[1]+b[2]).toLowerCase().includes(query)));
+  $("#list").innerHTML=L.length?L.map(bcard).join(""):`<div class="empty">No bookings in this category yet.</div>`;
+  document.querySelectorAll(".pic").forEach(el=>{const s=store.get(el.dataset.key);if(s)setPhoto(el,s)})}
+renderCats();renderList();
+$("#cats").addEventListener("scroll",()=>requestAnimationFrame(dots),{passive:true});
+$("#cdots").onclick=e=>{const b=e.target.closest("[data-p]");if(b)$("#cats").scrollTo({left:b.dataset.p*$("#cats").clientWidth,behavior:"smooth"})};
+$("#cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=cat===b.dataset.c?null:b.dataset.c;renderCats();renderList()};
+$("#all").onclick=()=>{cat=null;query="";$("#q").value="";renderCats();renderList()};
+function openSearch(){go("home");$("#sb").classList.add("on");$("#q").focus()}
+$("#sbtn").onclick=openSearch;
+$("#q").oninput=e=>{query=e.target.value.trim().toLowerCase();renderList()};
+$("#bell").onclick=()=>{$("#dot").style.display="none";go("in")};
+const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const IC={home:'<path d="M4 17l12-11 12 11v11H19v-7h-6v7H4z" fill="currentColor"/>',bk:'<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="4" y="7" width="24" height="21" rx="4"/><path d="M10 3v6M22 3v6M4 14h24"/></g>',sv:'<path d="M20 5a7 7 0 0 0-6 9L4 24l4 4 10-10a7 7 0 0 0 9-6l-5 3-3-1-1-3z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',in:'<path d="M4 6h24v17H14l-6 5v-5H4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',pf:'<g fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="13" r="4"/><path d="M8 25c3-6 13-6 16 0"/></g>'};
+const TL=[["home","Home"],["bk","Bookings"],["sv","Services"],["in","Inbox"],["pf","Profile"]];
+$("#tabs").innerHTML=TL.map(t=>`<button data-v="${t[0]}"><svg viewBox="0 0 32 32">${IC[t[0]]}</svg>${t[1]}${t[0]==="in"?'<span class="bd" id="inb" hidden></span>':""}</button>`).join("");
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
+function applyPh(){document.querySelectorAll(".pic").forEach(el=>{const s=store.get(el.dataset.key);if(s)setPhoto(el,s)})}
+// Bookings
+let bf="All",bq="";
+const BF=["All","Pending","Confirmed","Completed","Cancelled"];
+function renderStats(){const sum=st=>bks.filter(b=>b[3]===st).reduce((a,b)=>a+b[6],0);
+  $("#bsm").innerHTML=`<div><b>${peso(sum("Completed"))}</b><small>Earned</small></div><div><b>${peso(sum("Confirmed"))}</b><small>Upcoming</small></div><div><b>${peso(sum("Pending"))}</b><small>Awaiting reply</small></div>`;
+  $("#pf1").textContent=bks.length;$("#pf2").textContent=peso(sum("Completed"))}
+function renderB(){renderStats();
+  const n=f=>f==="All"?bks.length:bks.filter(b=>b[3]===f).length;
+  $("#bchips").innerHTML=BF.map(f=>`<button class="chip" aria-pressed="${bf===f}" data-f="${f}">${f} <span class="cnt">${n(f)}</span></button>`).join("");
+  const L=bks.filter(b=>(bf==="All"||b[3]===bf)&&(!bq||(b[0]+" "+b[1]+" "+b[2]).toLowerCase().includes(bq)));
+  $("#blist").innerHTML=L.length?L.map(bcard).join(""):`<div class="empty">${bq?"No bookings match your search.":"No "+bf.toLowerCase()+" bookings."}</div>`;applyPh()}
+$("#bq").oninput=e=>{bq=e.target.value.trim().toLowerCase();renderB()};
+$("#v-bk").addEventListener("click",e=>{const f=e.target.closest("[data-f]");if(f){bf=f.dataset.f;renderB()}});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-act]");if(a)setStatus(a.dataset.n,a.dataset.act)});
+renderB();
+// Services
+const EM={"Carpenter":"🔨","Plumber":"🔧","Electrician":"⚡","Barber":"✂️","Massage Therapist":"💆","House Cleaning":"🧹","Aircon Technician":"❄️","Painter":"🖌️","Appliance Repair":"🛠️","Gardening / Gardener":"🌱","Nail Technician":"💅","Makeup Artist":"💄","Laundry Services":"🧺","Motorcycle Mechanic":"🏍️","Pest Control":"🐜","Roofer":"🏠","Welder":"🔥","Mason / Concrete Worker":"🧱","Tile Installer":"🔲","Glass and Aluminum Installer":"🪟","Locksmith":"🔑","Furniture Maker":"🪑","Handyman":"🧰","CCTV Installer":"📹","Solar Panel Installer":"☀️","Hair Stylist":"💇","Facial / Skin Care Therapist":"🧖","Eyelash Technician":"👁️","Eyebrow / Microblading Artist":"🪮","Personal Trainer":"🏋️","Yoga Instructor":"🧘","Home Caregiver":"🧑‍⚕️","Private Tutor":"📚","Music Teacher":"🎵","Language Tutor":"🗣️","Computer Technician":"💻","Graphic Designer":"🎨","Video Editor":"🎬","Photographer":"📷","Virtual Assistant":"🎧","Private Driver":"🚗","Delivery / Errand Service":"📦","Pet Groomer":"🐩","Pet Sitter":"🐾","Dog Trainer":"🐕","Event Planner":"🎉","Caterer":"🍽️","Home Baker":"🧁","Tailor / Dressmaker":"🧵","Shoe and Bag Repair":"👜"},CATN=Object.keys(EM);EM["Aircon Tech"]="❄️";
+let svc=[{n:"Carpenter",r:350,on:true}];
+try{const j=localStorage.getItem("sbm-svc");if(j)svc=JSON.parse(j)}catch(e){}
+const saveSvc=()=>{try{localStorage.setItem("sbm-svc",JSON.stringify(svc))}catch(e){}};
+function renderSv(){
+  $("#slist").innerHTML=svc.length?svc.map((s,i)=>`<article class="pro"><div class="avs" style="background:#fde4d4;font-size:28px">${EM[s.n]||"🛠️"}</div><div class="info"><b style="font-size:18px">${esc(s.n)}</b><small style="font-size:14px">₱${s.r}/hour • ${s.on?"Visible to customers":"Hidden"}</small></div><div class="rg" style="width:auto;flex-direction:row;gap:8px"><button class="st sw" data-t="${i}" aria-pressed="${s.on}" aria-label="Toggle ${esc(s.n)}">${s.on?"On":"Off"}</button><button class="x" data-x="${i}" aria-label="Remove ${esc(s.n)}">✕</button></div></article>`).join(""):`<div class="empty">No services yet. Add your first one below.</div>`;
+  $("#sugg").innerHTML=CATN.map(n=>`<button class="chip" data-s="${n}">${EM[n]} ${n}</button>`).join("")}
+$("#slist").onclick=e=>{const t=e.target.closest("[data-t]"),x=e.target.closest("[data-x]");
+  if(t){const s=svc[+t.dataset.t];s.on=!s.on;saveSvc();renderSv()}
+  else if(x){const r=svc.splice(+x.dataset.x,1)[0];saveSvc();renderSv();toast(r.n+" removed")}};
+$("#addbtn").onclick=()=>{const p=$("#addp");p.hidden=!p.hidden;$("#addbtn").setAttribute("aria-expanded",!p.hidden);if(!p.hidden)$("#sn").focus()};
+$("#sugg").onclick=e=>{const b=e.target.closest("[data-s]");if(b){$("#sn").value=b.dataset.s;$("#sr").focus()}};
+$("#ssave").onclick=()=>{const n=$("#sn").value.trim(),r=Math.round(+$("#sr").value);
+  if(!n)return toast("Enter a service name");if(!(r>0))return toast("Enter your hourly rate");
+  if(svc.some(s=>s.n.toLowerCase()===n.toLowerCase()))return toast("You already offer that service");
+  svc.push({n,r,on:true});saveSvc();renderSv();$("#sn").value="";$("#sr").value="";$("#addp").hidden=true;$("#addbtn").setAttribute("aria-expanded","false");toast(n+" added")};
+// Inbox
+const convs=[
+ {n:"Liza Gomez",c:"#0369a1",t:"10:42 AM",u:2,m:[["them","Hi! Do you do cabinet repairs?"],["them","I’m in Quezon City, need it this week."]]},
+ {n:"Maria Santos",c:"#c2410c",t:"9:15 AM",u:1,m:[["them","Hello, can you bring your own materials?"]]},
+ {n:"Pedro Reyes",c:"#0f766e",t:"Yesterday",u:0,m:[["them","Thanks for confirming!"],["me","You’re welcome, see you at 2:15 PM."]]},
+ {n:"Ana Cruz",c:"#a21caf",t:"Mon",u:0,m:[["me","Your booking is confirmed."],["them","Great, see you!"]]}];
+let cur=0;
+function av(n,c){const p=store.get(n);return `<div class="avs" style="background:${c}">${p?`<img src="${p}" alt="">`:n.split(" ").map(w=>w[0]).join("")}</div>`}
+function renderIn(){const u=convs.reduce((a,c)=>a+c.u,0);$("#inc").textContent=u?u+" unread message"+(u>1?"s":""):"You’re all caught up";
+  const b=$("#inb");b.textContent=u;b.hidden=!u;
+  $("#ilist").innerHTML=convs.map((c,i)=>{const l=c.m[c.m.length-1];return `<button class="pro cv" data-i="${i}">${av(c.n,c.c)}<div class="info"><b>${c.n}</b><small>${l[0]==="me"?"You: ":""}${esc(l[1])}</small></div><div class="rg" style="width:auto"><small>${c.t}</small>${c.u?`<span class="bd2" aria-label="${c.u} unread">${c.u}</span>`:""}</div></button>`}).join("")}
+function renderMsgs(){$("#msgs").innerHTML=convs[cur].m.map(x=>`<div class="mg ${x[0]}">${esc(x[1])}</div>`).join("");
+  $("#qr").innerHTML=(convs[cur].admin?["Thank you!","I have another question"]:["I’m on my way","Available today","Can you share your address?"]).map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join("")}
+function openTh(i){cur=i;convs[i].u=0;$("#thn").textContent=convs[i].n;$("#thp").textContent=convs[i].admin?"Admin":"Customer";renderMsgs();renderIn();go("th","in")}
+function send(t){t=t.trim();if(!t)return;const c=convs[cur];c.m.push(["me",t]);c.t="Now";renderMsgs();renderIn();$("#mi").value="";$("#mi").scrollIntoView({block:"nearest"})}
+$("#ilist").onclick=e=>{const b=e.target.closest("[data-i]");if(b)openTh(+b.dataset.i)};
+$("#back").onclick=()=>go("in");
+$("#send").onclick=()=>send($("#mi").value);
+$("#mi").onkeydown=e=>{if(e.key==="Enter")send(e.target.value)};
+$("#qr").onclick=e=>{const b=e.target.closest("[data-q]");if(b)send(b.dataset.q)};
+// Profile
+$("#on").onclick=function(){const on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);this.textContent=on?"● Online":"○ Offline";toast(on?"You’re visible to customers":"You’re hidden from customers")};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-toast]");if(b)toast(b.dataset.toast)});
+// ---- Hamburger drawer ----
+const DN=[["home","🏠","Dashboard"],["pf","👤","My Profile"],["sv","💼","Services"],["sh","🛍️","My Store"],["bk","📅","Bookings"],["in","💬","Messages"],["mk","▶","AI Marketing"],["rv","⭐","Ratings & Reviews"],["sb","👑","Subscription"],["ca","🛟","Contact Admin"],["st","⚙","Settings"]];
+$("#dnav").innerHTML=DN.map(d=>`<button data-v="${d[0]}"><span class="ic">${d[1]}</span>${d[2]}<span class="badge" id="dbg-${d[0]}" hidden></span></button>`).join("");
+function updBadges(){const p=bks.filter(b=>b[3]==="Pending").length,u=convs.reduce((a,c)=>a+c.u,0);
+  [["bk",p],["in",u]].forEach(x=>{const e=$("#dbg-"+x[0]);e.textContent=x[1];e.hidden=!x[1]})}
+let lastF;
+function drawer(open){const d=$("#drawer");d.classList.toggle("open",open);$("#scrim").classList.toggle("open",open);
+  $("#hb").setAttribute("aria-expanded",open);d.setAttribute("aria-hidden",!open);
+  if(open){lastF=document.activeElement;updBadges();setTimeout(()=>($("#dnav [aria-current]")||$("#dx")).focus(),60)}else if(lastF)lastF.focus()}
+$("#hb").onclick=()=>drawer(true);$("#dx").onclick=()=>drawer(false);$("#scrim").onclick=()=>drawer(false);
+$("#dnav").onclick=e=>{const b=e.target.closest("button");if(!b)return;drawer(false);go(b.dataset.v)};
+$("#dgo").onclick=()=>{drawer(false);go("sb")};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#drawer").classList.contains("open"))drawer(false)});
+// ---- AI Marketing ----
+let qv=4,qp=10,tone="Friendly";
+function renderMk(){const cur=$("#mks").value;
+  $("#mks").innerHTML=svc.length?svc.map(s=>`<option>${esc(s.n)}</option>`).join(""):`<option value="">Add a service first</option>`;if(cur)$("#mks").value=cur;
+  $("#mkt").innerHTML=["Friendly","Professional","Promo"].map(t=>`<button class="chip" aria-pressed="${tone===t}" data-tn="${t}">${t}</button>`).join("");
+  $("#qv").textContent=qv;$("#qp").textContent=qp}
+function caption(){const s=$("#mks").value;if(!s){toast("Add a service first");return ""}
+  const l=s.toLowerCase(),tg="#ServiceBuddyAI #"+s.replace(/\s/g,"")+" #Philippines #BookNow";
+  const T={Friendly:`Need a reliable ${l}? 🙌 Juan Dela Cruz is ready to help: fast, friendly and fairly priced. Message me to book today!`,Professional:`Professional ${l} services you can trust. On time, careful work and clear pricing. Book through Service Buddy AI today.`,Promo:`🔥 This week only: book a ${l} and get priority scheduling! Slots are limited, so tap Book Now.`};
+  return T[tone]+" "+tg}
+function poster(video){const s=$("#mks").value;if(!s)return toast("Add a service first");
+  if(video?qv<1:qp<1)return toast("No "+(video?"videos":"posters")+" left this month");
+  if(video)qv--;else qp--;renderMk();
+  const p=$("#mkp");p.hidden=false;p.innerHTML=`<div class="pe">${EM[s]||"🛠️"}</div><b>Your Trusted ${esc(s)}</b><em>Book Now!</em>${video?'<span class="pl">▶</span>':""}`;
+  toast(video?"Promo video created":"Poster created")}
+$("#mkt").onclick=e=>{const b=e.target.closest("[data-tn]");if(b){tone=b.dataset.tn;renderMk()}};
+$("#mkg").onclick=()=>{const c=caption();if(c){$("#mkc").value=c;$("#mkc").hidden=false;$("#mkcp").hidden=false}};
+$("#mkcp").onclick=async()=>{try{await navigator.clipboard.writeText($("#mkc").value);toast("Caption copied")}catch(e){$("#mkc").select();toast("Select and copy the text")}};
+$("#mkpb").onclick=()=>poster(false);$("#mkvb").onclick=()=>poster(true);
+// ---- Ratings & Reviews ----
+const rvw=[{n:"Maria Santos",s:5,t:"Fixed my kitchen cabinet in one visit. Neat work and very polite!",d:"2 days ago",r:""},{n:"Pedro Reyes",s:5,t:"On time and a fair price. Will book again.",d:"1 week ago",r:"Thank you, Pedro!"},{n:"Ana Cruz",s:4,t:"Great service, just a little late arriving.",d:"2 weeks ago",r:""},{n:"Liza Gomez",s:5,t:"Highly recommended, very professional.",d:"3 weeks ago",r:""}];
+let ro=-1;
+function renderRv(){$("#rvl").innerHTML=rvw.map((r,i)=>`<article class="pro" style="display:block"><div style="display:flex;justify-content:space-between"><b>${r.n}</b><small style="color:var(--mute)">${r.d}</small></div><div style="color:#f6a81a;letter-spacing:1px" aria-label="${r.s} out of 5 stars">${"★".repeat(r.s)+"☆".repeat(5-r.s)}</div><p style="margin:6px 0;font-weight:500">${esc(r.t)}</p>${r.r?`<div class="rp"><b>Your reply</b><br>${esc(r.r)}</div>`:ro===i?`<div class="cmp" style="padding:6px 0 0"><input id="ri" placeholder="Write a reply…" aria-label="Reply to ${r.n}"><button data-rs="${i}" aria-label="Send reply">➤</button></div>`:`<button class="chip" data-ro="${i}">Reply</button>`}</article>`).join("")}
+$("#rvl").onclick=e=>{const o=e.target.closest("[data-ro]"),s=e.target.closest("[data-rs]");
+  if(o){ro=+o.dataset.ro;renderRv();$("#ri").focus()}
+  else if(s){const v=$("#ri").value.trim();if(!v)return toast("Write a reply first");rvw[+s.dataset.rs].r=v;ro=-1;renderRv();toast("Reply posted")}};
+// ---- Subscription ----
+let sbstate=0;
+$("#sbc").onclick=function(){
+  if(sbstate===0){sbstate=1;this.textContent="Tap again to confirm cancellation";return}
+  if(sbstate===1){sbstate=2;$("#sbs").textContent="Cancelling";$("#sbr").textContent="Ends Dec 28, 2026";this.textContent="Keep "+plan;toast(plan+" will end on Dec 28");return}
+  sbstate=0;$("#sbs").textContent="Active";$("#sbr").textContent="Renews Dec 28, 2026";this.textContent="Cancel subscription";toast(plan+" kept")};
+// ---- Settings ----
+const SD=[["n","Push notifications"],["b","New booking alerts"],["m","Message alerts"],["d","Dark mode"]];
+let set={n:true,b:true,m:true,d:null,lg:"English",sa:"Quezon City"};
+try{Object.assign(set,JSON.parse(localStorage.getItem("sbm-set")||"{}"))}catch(e){}
+const saveSet=()=>{try{localStorage.setItem("sbm-set",JSON.stringify(set))}catch(e){}};
+const sval=k=>k==="d"&&set.d===null?matchMedia("(prefers-color-scheme: dark)").matches:set[k];
+function applyTheme(){if(set.d===null)delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=set.d?"dark":"light"}
+function renderSt(){$("#stl").innerHTML=SD.map(d=>`<article class="pro"><div class="info"><b>${d[1]}</b></div><button class="st sw" data-k="${d[0]}" aria-pressed="${sval(d[0])}" aria-label="${d[1]}">${sval(d[0])?"On":"Off"}</button></article>`).join("");$("#lg").value=set.lg;$("#sa").value=set.sa}
+$("#stl").onclick=e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;set[k]=!sval(k);saveSet();if(k==="d")applyTheme();renderSt()};
+$("#ssv").onclick=()=>{set.lg=$("#lg").value;set.sa=$("#sa").value.trim();saveSet();toast("Settings saved")};
+applyTheme();
+// Reschedule
+let rsN=null,rsFocus=null;
+function openRS(n){const b=bks.find(x=>x[0]===n);if(!b)return;rsN=n;rsFocus=document.activeElement;
+  const r=RS[n],now=new Date();$("#rsn").textContent=n+" • "+b[1]+" • currently "+b[4];
+  $("#rsd").min=iso(now);$("#rsd").value=r?r.d:iso(now);$("#rstm").value=r?r.t:"09:00";$("#rsh").hidden=false;$("#rsd").focus()}
+function closeRS(){$("#rsh").hidden=true;rsN=null;if(rsFocus&&rsFocus.focus)rsFocus.focus()}
+function saveRS2(){const d=$("#rsd").value,t=$("#rstm").value;if(!d||!t){toast("Pick a date and time");return}
+  const[y,m,da]=d.split("-").map(Number),[h,mi]=t.split(":").map(Number);if(new Date(y,m-1,da,h,mi)<new Date()){toast("Pick a future date and time");return}
+  const n=rsN,b=bks.find(x=>x[0]===n),prevL=b[4],prevR=RS[n];b[4]=whenLbl(d,t);RS[n]={d,t};saveRS();closeRS();renderList();renderB();
+  toast("Rescheduled to "+b[4],()=>{b[4]=prevL;if(prevR)RS[n]=prevR;else delete RS[n];saveRS();renderList();renderB();toast("Undone")})}
+$("#rss").onclick=saveRS2;$("#rsx").onclick=closeRS;
+$("#rsh").addEventListener("click",e=>{if(e.target.id==="rsh")closeRS()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#rsh").hidden)closeRS()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-rs]");if(b)openRS(b.dataset.rs)});
+// Store
+const TE={Product:"📦",Package:"🎁",Service:"🛠️"},ITY=["Product","Package","Service"];
+const SCL=[["#f4661b","Orange"],["#13267f","Navy"],["#0f766e","Teal"],["#7c3aed","Purple"],["#be123c","Red"],["#334155","Slate"]],SEM=["🔨","🛍️","💈","🧹","💅","🍰","📷","🔧"];
+const SDEF={cfg:{name:"Juan’s Workshop",tag:"Custom carpentry & repairs",color:"#f4661b",emoji:"🔨",open:true},items:[
+ {id:"i1",name:"Custom kitchen cabinet",price:8500,desc:"Made-to-measure cabinet in marine plywood, delivered and installed.",type:"Product",stock:3,photo:"",on:true,opts:[{l:"Soft-close hinges",p:600},{l:"Glossy finish",p:900}]},
+ {id:"i2",name:"Furniture repair visit",price:600,desc:"On-site assessment and repair of chairs, tables and cabinets.",type:"Service",stock:null,photo:"",on:true,opts:[{l:"Weekend visit",p:200}]},
+ {id:"i3",name:"Wood polish package",price:1500,desc:"Sand, stain and seal for one piece of furniture.",type:"Package",stock:null,photo:"",on:false,opts:[]}]};
+let SH=JSON.parse(JSON.stringify(SDEF)),shMode="manage",draft=null,cdraft=null,shFocus=null;
+try{const j=JSON.parse(localStorage.getItem("sbm-store")||"null");if(j&&j.cfg&&Array.isArray(j.items))SH={cfg:Object.assign({},SDEF.cfg,j.cfg),items:j.items}}catch(e){}
+function saveSh(){try{localStorage.setItem("sbm-store",JSON.stringify(SH));return true}catch(e){toast("Couldn’t save – storage is full. Try a smaller photo.");return false}}
+const phTile=it=>it.photo&&String(it.photo).startsWith("data:image/")?`<img src="${it.photo}" alt="">`:`<span aria-hidden="true">${TE[it.type]||"🛍️"}</span>`;
+const stockTag=it=>it.stock===null?"":it.stock===0?'<span class="tagx w">Out of stock</span>':`<span class="tagx">${it.stock} in stock</span>`;
+function renderSh(){const c=SH.cfg,its=SH.items,vis=its.filter(i=>i.on).length,oos=its.filter(i=>i.stock===0).length;
+  const brand=`<div class="sbn" style="background-color:${c.color}"><div class="lg" aria-hidden="true">${c.emoji}</div><div><b>${esc(c.name)}</b><small>${esc(c.tag)||"&nbsp;"}</small><small>${c.open?"🟢 Open for orders":"🔴 Closed"}</small></div>${shMode==="manage"?'<button class="cta" data-sh="cust">Customize</button>':""}</div>`;
+  const modes=`<div class="chips" style="padding:0">${[["manage","Manage"],["preview","Customer preview"]].map(m=>`<button class="chip" aria-pressed="${shMode===m[0]}" data-shm="${m[0]}">${m[1]}</button>`).join("")}</div>`;
+  let body="";
+  if(shMode==="manage"){
+    body=`<div class="ms" id="shs" style="margin-top:0"><div><b>${its.length}</b><small>Items</small></div><div><b>${vis}</b><small>Visible</small></div><div><b>${oos}</b><small>Out of stock</small></div></div><button class="cta" data-sh="add" style="width:100%">+ Add item</button>`;
+    body+=its.length?its.map(it=>`<article class="pro bk it${it.on?"":" off"}"><div class="ith">${phTile(it)}</div><div class="info"><b style="font-size:18px">${esc(it.name)}</b><small class="pr">${peso(it.price)}</small><small>${esc(it.desc)}</small><div>${it.on?'<span class="tagx g">Visible</span>':'<span class="tagx">Hidden</span>'}<span class="tagx">${it.type}</span>${it.opts.length?`<span class="tagx">${it.opts.length} option${it.opts.length>1?"s":""}</span>`:""}${stockTag(it)}</div></div><div class="act"><button class="pri" data-sh="edit" data-id="${it.id}" aria-label="Edit ${esc(it.name)}">Edit</button><button class="sec" data-sh="tog" data-id="${it.id}" aria-label="${it.on?"Hide":"Show"} ${esc(it.name)}">${it.on?"Hide":"Show"}</button><button class="sec" data-sh="del" data-id="${it.id}" aria-label="Delete ${esc(it.name)}">Delete</button></div></article>`).join(""):`<div class="empty">Your store is empty. Tap “Add item” to list your first product or package.</div>`;
+  }else{
+    const L=its.filter(i=>i.on);
+    body=(c.open?"":`<div class="empty" style="background:var(--card);border-radius:16px">This store is closed right now. Customers can browse but not order.</div>`)+(L.length?L.map(it=>{const dis=!c.open||it.stock===0;
+      return `<article class="pro pvc it" style="display:grid" data-price="${it.price}"><div style="display:flex;gap:12px"><div class="ith">${phTile(it)}</div><div class="info"><b style="font-size:18px">${esc(it.name)}</b><small>${esc(it.desc)}</small>${stockTag(it)}</div></div>${it.opts.length?`<div>${it.opts.map(o=>`<label class="chk"><span><input type="checkbox" data-pv="${o.p}"${dis?" disabled":""}> ${esc(o.l)}</span><span>+${peso(o.p)}</span></label>`).join("")}</div>`:""}<div style="display:flex;justify-content:space-between;align-items:center"><span class="tt">Total ${peso(it.price)}</span><button class="cta" data-order="1"${dis?" disabled":""}>${it.stock===0?"Sold out":"Order now"}</button></div></article>`}).join(""):`<div class="empty">No visible items yet. Show an item from the Manage tab.</div>`);
+  }
+  $("#shb").innerHTML=brand+modes+body}
+function closeSh(id){$("#"+id).hidden=true;if(shFocus&&shFocus.focus)shFocus.focus()}
+// item editor
+function openItem(id){const it=SH.items.find(x=>x.id===id);shFocus=document.activeElement;
+  draft=it?JSON.parse(JSON.stringify(it)):{id:null,name:"",price:"",desc:"",type:"Product",stock:null,photo:"",on:true,opts:[]};
+  $("#itl").textContent=it?"Edit item":"Add item";$("#inm").value=draft.name;$("#ipr").value=draft.price;$("#ids").value=draft.desc;$("#ist").value=draft.stock===null?"":draft.stock;
+  $("#idl").hidden=!it;renderItemSheet();$("#ish").hidden=false;$("#inm").focus()}
+function renderItemSheet(){$("#ity").innerHTML=ITY.map(t=>`<button class="chip" type="button" aria-pressed="${draft.type===t}" data-ty="${t}">${t}</button>`).join("");
+  $("#iph").innerHTML=phTile(draft);$("#irm").hidden=!draft.photo;
+  $("#iop").innerHTML=draft.opts.map((o,i)=>`<div class="orow"><input data-ol="${i}" value="${esc(String(o.l))}" placeholder="e.g. Gift wrap" maxlength="40" aria-label="Option name"><input data-op="${i}" type="number" min="0" step="1" value="${o.p}" placeholder="₱" aria-label="Extra price"><button type="button" data-orm="${i}" aria-label="Remove option">✕</button></div>`).join("")}
+function saveItem(){const name=$("#inm").value.trim(),pv=$("#ipr").value.trim(),price=Number(pv),sv=$("#ist").value.trim();
+  if(!name){toast("Give the item a name");$("#inm").focus();return}
+  if(pv===""||!isFinite(price)||price<0){toast("Enter a valid price");$("#ipr").focus();return}
+  if(sv!==""&&!/^\d+$/.test(sv)){toast("Stock must be a whole number");$("#ist").focus();return}
+  draft.name=name;draft.price=Math.round(price);draft.desc=$("#ids").value.trim();draft.stock=sv===""?null:Number(sv);
+  draft.opts=draft.opts.filter(o=>String(o.l).trim()).map(o=>({l:String(o.l).trim(),p:Math.max(0,Math.round(Number(o.p)||0))}));
+  const isNew=!draft.id;if(isNew){draft.id="i"+Date.now();SH.items.unshift(draft)}else{const i=SH.items.findIndex(x=>x.id===draft.id);if(i>-1)SH.items[i]=draft}
+  saveSh();closeSh("ish");renderSh();toast(isNew?"Item added":"Item updated")}
+function delItem(id){const i=SH.items.findIndex(x=>x.id===id);if(i<0)return;const it=SH.items.splice(i,1)[0];saveSh();renderSh();
+  toast("Item deleted",()=>{SH.items.splice(Math.min(i,SH.items.length),0,it);saveSh();renderSh();toast("Item restored")})}
+// store customize
+function openCust(){shFocus=document.activeElement;cdraft=Object.assign({},SH.cfg);$("#cnm").value=cdraft.name;$("#cnt").value=cdraft.tag;renderCust();$("#csh").hidden=false;$("#cnm").focus()}
+function renderCust(){$("#ccl").innerHTML=SCL.map(c=>`<button type="button" class="sw2" style="background:${c[0]}" aria-label="${c[1]}" aria-pressed="${cdraft.color===c[0]}" data-cc="${c[0]}"></button>`).join("");
+  $("#cem").innerHTML=SEM.map(e=>`<button type="button" class="chip" aria-pressed="${cdraft.emoji===e}" data-ce="${e}" aria-label="Logo ${e}">${e}</button>`).join("");
+  $("#cop").setAttribute("aria-pressed",cdraft.open);$("#cop").textContent=cdraft.open?"On":"Off"}
+function saveCust(){const n=$("#cnm").value.trim();if(!n){toast("Your store needs a name");$("#cnm").focus();return}
+  SH.cfg=Object.assign({},cdraft,{name:n,tag:$("#cnt").value.trim()});saveSh();closeSh("csh");renderSh();toast("Store updated")}
+// events
+$("#v-sh").addEventListener("click",e=>{const m=e.target.closest("[data-shm]");if(m){shMode=m.dataset.shm;renderSh();return}
+  if(e.target.closest("[data-order]")){toast("Preview only – ordering opens when your store goes live");return}
+  const b=e.target.closest("[data-sh]");if(!b)return;const a=b.dataset.sh,id=b.dataset.id;
+  if(a==="add")openItem(null);else if(a==="edit")openItem(id);else if(a==="cust")openCust();else if(a==="del")delItem(id);
+  else if(a==="tog"){const it=SH.items.find(x=>x.id===id);if(it){it.on=!it.on;saveSh();renderSh();toast(it.on?"Item is now visible":"Item hidden from customers",()=>{it.on=!it.on;saveSh();renderSh();toast("Undone")})}}});
+$("#v-sh").addEventListener("change",e=>{const cb=e.target.closest("[data-pv]");if(!cb)return;const card=cb.closest("[data-price]");let t=Number(card.dataset.price);card.querySelectorAll("[data-pv]:checked").forEach(x=>t+=Number(x.dataset.pv));card.querySelector(".tt").textContent="Total "+peso(t)});
+$("#ish").addEventListener("click",e=>{if(e.target.id==="ish"){closeSh("ish");return}
+  const t=e.target.closest("[data-ty]");if(t){draft.type=t.dataset.ty;renderItemSheet();return}
+  const r=e.target.closest("[data-orm]");if(r){draft.opts.splice(+r.dataset.orm,1);renderItemSheet()}});
+$("#ish").addEventListener("input",e=>{const l=e.target.closest("[data-ol]"),p=e.target.closest("[data-op]");if(l)draft.opts[+l.dataset.ol].l=l.value;if(p)draft.opts[+p.dataset.op].p=p.value});
+$("#ioa").onclick=()=>{if(draft.opts.length>=8){toast("Up to 8 options per item");return}draft.opts.push({l:"",p:0});renderItemSheet();const r=$("#iop").querySelectorAll("[data-ol]");r[r.length-1].focus()};
+$("#iadd").onclick=()=>$("#ifl").click();$("#irm").onclick=()=>{draft.photo="";renderItemSheet()};
+$("#ifl").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!f.type.startsWith("image/")){toast("Please choose an image file");return}
+  const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);draft.photo=c.toDataURL("image/jpeg",.8);renderItemSheet()};im.onerror=()=>toast("Couldn’t read that image");im.src=r.result};r.readAsDataURL(f)};
+$("#isv").onclick=saveItem;$("#ix").onclick=()=>closeSh("ish");$("#idl").onclick=()=>{const id=draft.id;closeSh("ish");delItem(id)};
+$("#csh").addEventListener("click",e=>{if(e.target.id==="csh"){closeSh("csh");return}
+  const c=e.target.closest("[data-cc]"),m=e.target.closest("[data-ce]");if(c){cdraft.color=c.dataset.cc;renderCust()}else if(m){cdraft.emoji=m.dataset.ce;renderCust()}});
+$("#cop").onclick=()=>{cdraft.open=!cdraft.open;renderCust()};$("#csv").onclick=saveCust;$("#cxx").onclick=()=>closeSh("csh");
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!$("#ish").hidden)closeSh("ish");else if(!$("#csh").hidden)closeSh("csh")});
+// Contact admin
+let caTopic="Billing",lastV="home";
+const CAT=["Billing","Account","Bookings","Report a problem","Other"];
+try{const a=JSON.parse(localStorage.getItem("sbm-adm")||"null");if(a&&a.m&&a.m.length)convs.unshift({n:"Admin Support",c:"#0c1a5c",t:a.t||"Earlier",u:a.u||0,m:a.m,admin:true})}catch(e){}
+function admConv(){let c=convs.find(x=>x.admin);if(!c){c={n:"Admin Support",c:"#0c1a5c",t:"Now",u:0,m:[],admin:true};convs.unshift(c)}return c}
+function saveAdm(){const c=convs.find(x=>x.admin);try{if(c)localStorage.setItem("sbm-adm",JSON.stringify({m:c.m,t:c.t,u:c.u}))}catch(e){}}
+function renderCA(){$("#ctp").innerHTML=CAT.map(t=>`<button class="chip" aria-pressed="${caTopic===t}" data-ct="${t}">${t}</button>`).join("");$("#cac").textContent=$("#cam").value.length+"/500"}
+function openCA(t){if(CAT.includes(t))caTopic=t;go("ca")}
+function sendAdmin(){const t=$("#cam").value.trim();if(!t){toast("Write a message first");$("#cam").focus();return}
+  const c=admConv(),topic=caTopic;c.m.push(["me","["+topic+"] "+t]);c.t="Now";saveAdm();$("#cam").value="";
+  renderIn();updBadges();toast("Message sent to admin");openTh(convs.indexOf(c));
+  setTimeout(()=>{c.m.push(["them","Thanks for contacting Service Buddy AI about "+topic.toLowerCase()+". This is an automatic reply: our admin team will get back to you within 24 hours."]);c.t="Now";
+    const viewing=!$("#v-th").hidden&&convs[cur]===c;if(!viewing)c.u++;saveAdm();renderIn();updBadges();if(viewing)renderMsgs()},1200)}
+$("#ctp").onclick=e=>{const b=e.target.closest("[data-ct]");if(b){caTopic=b.dataset.ct;renderCA()}};
+$("#cam").oninput=()=>{$("#cac").textContent=$("#cam").value.length+"/500"};
+$("#cas").onclick=sendAdmin;
+$("#caback").onclick=()=>go(lastV);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-ca]");if(b)openCA(b.dataset.ca)});
+// Plans
+const PL={Basic:{price:"₱199/month",ben:["Customer matching","Booking management","Basic AI customer chat","Basic customer follow-ups"]},Premium:{price:"₱399/month",ben:["AI Promotional Videos <small>(4 per month)</small>","Marketing Posters <small>(10 per month)</small>","AI Captions &amp; Hashtags","Advanced AI customer chat","Automated customer follow-ups"]}};
+let plan="Premium",dgArm=false;try{const p=localStorage.getItem("sbm-plan");if(PL[p])plan=p}catch(e){}
+function applyPlan(){const P=PL[plan];
+  $("#hpn").textContent=$("#sbn").textContent=plan;$("#hpp").textContent=$("#sbp").textContent=P.price;
+  $("#sbbt").textContent=`Your ${plan} benefits`;$("#sbb").innerHTML=P.ben.map(x=>`<li>${x}</li>`).join("");
+  $("#dupc").hidden=plan==="Premium";$("#mklock").hidden=plan==="Premium";$("#mkbody").hidden=plan!=="Premium";
+  $("#plb").innerHTML=plan==="Basic"?'<span class="bd">Current plan</span>':`<button class="pb sec${dgArm?" arm":""}" data-pl="Basic">${dgArm?"Tap again to confirm":"Switch to Basic"}</button>`;
+  $("#plp").innerHTML=plan==="Premium"?'<span class="bd">Current plan</span>':'<button class="pb pri" data-pl="Premium">Upgrade</button>'}
+function setPlan(p){if(p===plan)return;
+  if(p==="Basic"&&!dgArm){dgArm=true;applyPlan();return}
+  dgArm=false;plan=p;try{localStorage.setItem("sbm-plan",p)}catch(e){}
+  sbstate=0;$("#sbs").textContent="Active";$("#sbr").textContent="Renews Dec 28, 2026";$("#sbc").textContent="Cancel subscription";
+  applyPlan();toast(p==="Premium"?"Upgraded to Premium – ₱399/month":"Switched to Basic – ₱199/month")}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(b){setPlan(b.dataset.pl);return}if(dgArm&&!e.target.closest("#plb")){dgArm=false;applyPlan()}const v=e.target.closest("[data-v].cta");if(v)go(v.dataset.v)});
+applyPlan();
+function onView(v){if(v==="sh")renderSh();else if(v==="ca")renderCA();else if(v==="mk")renderMk();else if(v==="rv")renderRv();else if(v==="st")renderSt();else if(v==="sv")renderSv();
+  else if(v==="sb"&&sbstate===1){sbstate=0;$("#sbc").textContent="Cancel subscription"}}
+function go(v,tab){if(v!=="ca")lastV=v==="th"?"in":v;["home","bk","sv","in","th","pf","mk","rv","sb","st","ca","sh"].forEach(x=>$("#v-"+x).hidden=x!==v);
+  const t=tab||v;document.querySelectorAll("#tabs button,#dnav button").forEach(b=>{if(b.dataset.v===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  onView(v);scrollTo(0,0)}
+renderB();renderSv();renderIn();go("home");
+// Photo upload: tap an avatar
+const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.hidden=true;document.body.appendChild(fi);let target;
+document.addEventListener("click",e=>{const p=e.target.closest(".pic");if(p){target=p;fi.click()}});
+fi.onchange=()=>{const f=fi.files[0];if(!f||!target)return;const rd=new FileReader();
+ rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement("canvas"),z=160,r=Math.min(img.width,img.height);c.width=c.height=z;
+  c.getContext("2d").drawImage(img,(img.width-r)/2,(img.height-r)/2,r,r,0,0,z,z);const d=c.toDataURL("image/jpeg",.85);
+  setPhoto(target,d);store.set(target.dataset.key,d);toast("Photo updated")};img.src=rd.result};rd.readAsDataURL(f);fi.value=""};
+</script>
+</body>
+</html>
