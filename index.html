@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c1a5c">
 <title>Service Buddy AI – Merchant</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,11 +13,11 @@ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:en
 :root[data-theme="dark"]{--bg:#0f1230;--card:#1a1e45;--ink:#f1efff;--mute:#b3b8de;--line:#2b3064}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#070b2b;color:var(--ink);display:flex;justify-content:center;min-height:100vh}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#070b2b;color:var(--ink);display:flex;justify-content:center;min-height:100vh;min-height:100dvh}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none}
 button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.app{width:100%;max-width:440px;background:var(--bg);min-height:100vh;position:relative;display:flex;flex-direction:column;overflow:hidden}
+.app{width:100%;max-width:440px;background:var(--bg);min-height:100vh;min-height:100dvh;position:relative;display:flex;flex-direction:column;overflow-x:clip}
 .top{position:relative;background:var(--navy);color:#fff;padding:22px 20px 56px;display:flex;align-items:center;gap:12px}
 .top:before{content:"";position:absolute;inset:0;background:var(--or);clip-path:polygon(0 0,72% 0,58% 100%,0 100%)}
 .top>*{position:relative}
@@ -93,7 +94,7 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
 .plan .cta{background:#fff;color:#c2480d;font-size:15px;padding:10px 16px}
 .avs{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}
 .tg.ok{background:#dff6ea;color:#17703f}.tg.dn{background:#e6e3f7;color:#4b3fa3}.tg.cx{background:#fde0e0;color:#b42323}.rg .tg{display:block}
-.pro.bk{flex-wrap:wrap}.act{flex:1 0 100%;display:flex;gap:8px}.act button{flex:1;min-height:44px;border-radius:99px;font-weight:800;font-size:15px}.act .pri{background:var(--or);color:#fff}.act .sec{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.pro.bk{flex-wrap:wrap}.act{flex:1 0 100%;display:flex;gap:8px}.act button{flex:1;min-height:44px;border-radius:99px;font-weight:800;font-size:15px}.act .pri{background:var(--or);color:#fff}.act .gh{background:transparent;border:2px solid var(--line);color:var(--ink)}
 .bsr{padding:0 14px}.bsr input{width:100%;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}.bsr input:focus{border-color:var(--or);outline:none}
 .chip .cnt{opacity:.7;font-weight:800;margin-left:2px}
 .sv{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
@@ -101,7 +102,7 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
 .sv button span{font-size:28px}
 .sv button.sel{border-color:var(--or)}
 [hidden]{display:none!important}
-.pt tfoot th,.pt tfoot td{border-bottom:0;padding-top:14px;vertical-align:middle}.pt tfoot th{font-weight:800}.pb{width:100%;min-height:44px;padding:8px 6px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.2}.pb.pri{background:var(--or);color:#fff}.pb.sec{background:transparent;border:2px solid var(--line);color:var(--ink)}.pb.arm{border-color:var(--or);color:var(--or)}
+.pt tfoot th,.pt tfoot td{border-bottom:0;padding-top:14px;vertical-align:middle}.pt tfoot th{font-weight:800}.pb{width:100%;min-height:44px;padding:8px 6px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.2}.pb.pri{background:var(--or);color:#fff}.pb.gh{background:transparent;border:2px solid var(--line);color:var(--ink)}.pb.arm{border-color:var(--or);color:var(--or)}
 .pt{overflow-x:auto;margin-top:8px}.pt table{width:100%;border-collapse:collapse;font-size:14px;min-width:300px}.pt th,.pt td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:500;color:var(--ink)}.pt thead th{font-weight:800;font-size:15px}.pt thead th.pm{color:var(--or)}.pt tbody th{text-align:left;font-weight:500}.pt tbody tr:first-child td{font-weight:800;font-size:16px}.pt tbody tr:last-child th,.pt tbody tr:last-child td{border-bottom:0}.bd{display:inline-block;background:#dff6ea;color:#17703f;font-weight:700;font-size:13px;padding:4px 8px;border-radius:6px}
 .ml{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:10px;font-weight:700}
 .ml li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:#16a34a;color:#fff;font-size:13px}
@@ -115,7 +116,7 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
 .mid{background:var(--or);color:#fff;font-weight:800;font-style:italic;border-radius:12px;padding:12px 18px;font-size:18px;border:2px solid rgba(255,255,255,.25)}
 .when{display:block;color:var(--mute);font-size:13px;font-weight:600;margin-top:6px;text-align:center}
 .tabs{grid-template-columns:repeat(5,1fr)}.tabs button{font-size:12.5px;position:relative}.tabs button svg{width:30px;height:30px}
-.bd{position:absolute;top:-2px;right:18%;background:var(--or);color:#fff;font-size:11px;font-weight:800;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;border:2px solid var(--navy)}
+.nb{position:absolute;top:-2px;right:18%;background:var(--or);color:#fff;font-size:11px;font-weight:800;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;border:2px solid var(--navy)}
 .vh{position:relative;margin:-36px 14px 0;background:linear-gradient(135deg,#0f2070,#0a1450);border-radius:22px;padding:18px 20px;color:#fff;box-shadow:0 14px 30px rgba(8,14,70,.35)}
 .vh h2{margin:0;font-size:28px;font-weight:800}.vh p{margin:4px 0 0;color:var(--lav);font-weight:700}
 .vh.th{display:flex;gap:14px;align-items:center}.vh.th button{font-size:26px;color:#fff;width:40px;height:40px}
@@ -166,6 +167,12 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:380px){.hero h2{font-size:30px}.rg{width:108px}.title b{font-size:26px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{color-scheme:light dark}:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
+h2[tabindex="-1"]:focus{outline:none}
+#toast.ut{pointer-events:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{background:var(--or);border-color:var(--or)}}
+:root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--or);border-color:var(--or)}
+.wc .av:before{content:"📷";position:absolute;right:4px;bottom:4px;width:26px;height:26px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-size:13px;border:2px solid #fff}
 </style>
 </head>
 <body>
@@ -178,7 +185,7 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
   </header>
 
   <div id="v-home"><section class="hero wc"><button class="av pic" data-key="me" aria-label="Change profile photo">JD</button><div><small>Welcome back,</small><h2>Juan Dela Cruz!</h2></div><span class="mid">Merchant id : 004568</span></section>
-  <div class="sb" id="sb"><input id="q" type="search" placeholder="Search carpenter, plumber, electrician…" aria-label="Search professionals"></div>
+  <div class="sb" id="sb"><input id="q" type="search" placeholder="Search customer, service or city…" aria-label="Search bookings"></div>
 
   <h3>Categories</h3>
   <div class="cats" id="cats" aria-label="Service categories, swipe left or right"></div>
@@ -222,7 +229,7 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
     <div style="padding:14px 14px 20px;display:grid;gap:14px">
       <div class="plan"><div><small>👑 <span id="sbn">Premium</span> Plan • <span id="sbs">Active</span></small><b id="sbp">₱399/month</b><small id="sbr" style="font-weight:500">Renews Dec 28, 2026</small></div><button class="cta" data-toast="Billing details opened">Billing</button></div>
       <div class="addp" style="margin:0"><b id="sbbt">Your Premium benefits</b><ul class="ml" id="sbb" style="margin:0"><li>AI Promotional Videos <small>(4 per month)</small></li><li>Marketing Posters <small>(10 per month)</small></li><li>AI Captions &amp; Hashtags</li><li>Advanced AI customer chat</li><li>Automated customer follow-ups</li></ul></div>
-      <div class="addp" style="margin:0"><b>Service Buddy AI – Suggested Pricing</b><div class="pt"><table><thead><tr><th scope="col">Feature</th><th scope="col">Basic</th><th scope="col" class="pm">Premium</th></tr></thead><tbody><tr><th scope="row">Monthly subscription</th><td>₱199</td><td>₱399</td></tr><tr><th scope="row">Customer matching</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr><tr><th scope="row">Booking management</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr><tr><th scope="row">AI customer chat</th><td>Basic</td><td>Advanced</td></tr><tr><th scope="row">AI promotional videos</th><td><span aria-label="Not included">—</span></td><td>4 per month</td></tr><tr><th scope="row">Promotional posters</th><td><span aria-label="Not included">—</span></td><td>10 per month</td></tr><tr><th scope="row">AI marketing captions</th><td><span aria-label="Not included">—</span></td><td>Included</td></tr><tr><th scope="row">Customer follow-ups</th><td>Basic</td><td>Automated</td></tr></tbody><tfoot><tr><th scope="row">Your plan</th><td id="plb"></td><td id="plp"></td></tr></tfoot></table></div></div>
+      <div class="addp" style="margin:0"><b>Compare plans</b><div class="pt"><table><thead><tr><th scope="col">Feature</th><th scope="col">Basic</th><th scope="col" class="pm">Premium</th></tr></thead><tbody><tr><th scope="row">Monthly subscription</th><td>₱199</td><td>₱399</td></tr><tr><th scope="row">Customer matching</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr><tr><th scope="row">Booking management</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr><tr><th scope="row">AI customer chat</th><td>Basic</td><td>Advanced</td></tr><tr><th scope="row">AI promotional videos</th><td><span aria-label="Not included">—</span></td><td>4 per month</td></tr><tr><th scope="row">Promotional posters</th><td><span aria-label="Not included">—</span></td><td>10 per month</td></tr><tr><th scope="row">AI marketing captions</th><td><span aria-label="Not included">—</span></td><td>Included</td></tr><tr><th scope="row">Customer follow-ups</th><td>Basic</td><td>Automated</td></tr></tbody><tfoot><tr><th scope="row">Your plan</th><td id="plb"></td><td id="plp"></td></tr></tfoot></table></div></div>
       <button class="up" id="sbc">Cancel subscription</button>
       <button class="chip" data-ca="Billing" style="justify-self:center">Need billing help? Contact admin</button></div></div>
   <div id="v-ca" hidden><div class="vh th"><button id="caback" aria-label="Back">←</button><div><h2>Contact Admin</h2><p>We usually reply within 24 hours</p></div></div>
@@ -239,7 +246,7 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
   
 <nav aria-label="Main">
     <div class="tabs" id="tabs"></div>
-    <p>Powered by AI • Serving Metro Manila • Cebu • Davao</p>
+    
   </nav>
 </div>
 <div class="scrim" id="scrim"></div>
@@ -248,11 +255,13 @@ nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
   <div class="db"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 30 32 8l26 22M14 26v28h36V26"/><path d="M22 40l8 6 10-8"/></svg><h1>Service<br>Buddy AI</h1><p>Find. Book. Grow.</p></div>
   <div id="dnav" role="navigation" aria-label="Menu"></div>
   <div class="dup" id="dupc"><div style="font-size:30px">🚀</div><h4>Upgrade to Premium</h4><p>Get AI Videos, Posters &amp; More!</p><button class="gold" id="dgo">Go Premium</button></div>
+  <p style="margin:auto 0 0;padding-top:16px;font-size:12px;opacity:.7;text-align:center">Powered by AI • Serving Metro Manila • Cebu • Davao</p>
 </aside>
 <div id="toast" role="status" aria-live="polite"></div>
 <script>
 const $=s=>document.querySelector(s);
-let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200)}
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("ut");t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200)}
+function toastU(m,fn){const t=$("#toast"),b=document.createElement("button");t.textContent=m;b.textContent="Undo";b.style.cssText="color:var(--or);font-weight:800;margin-left:12px;padding:4px 8px";b.onclick=()=>{clearTimeout(tt);t.classList.remove("show","ut");fn()};t.appendChild(b);t.classList.add("show","ut");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show","ut"),5000)}
 const cats=[["Carpenter","🔨","c1"],["Plumber","🔧","c2"],["Electrician","⚡","c3"],["Barber","✂️","c4"],["Massage Therapist","💆","c1"],["House Cleaning","🧹","c2"],["Aircon Technician","❄️","c3"],["Painter","🖌️","c4"],["Appliance Repair","🛠️","c1"],["Gardening / Gardener","🌱","c2"],["Nail Technician","💅","c3"],["Makeup Artist","💄","c4"],["Laundry Services","🧺","c1"],["Motorcycle Mechanic","🏍️","c2"],["Pest Control","🐜","c3"],["Roofer","🏠","c4"],["Welder","🔥","c1"],["Mason / Concrete Worker","🧱","c2"],["Tile Installer","🔲","c3"],["Glass and Aluminum Installer","🪟","c4"],["Locksmith","🔑","c1"],["Furniture Maker","🪑","c2"],["Handyman","🧰","c3"],["CCTV Installer","📹","c4"],["Solar Panel Installer","☀️","c1"],["Hair Stylist","💇","c2"],["Facial / Skin Care Therapist","🧖","c3"],["Eyelash Technician","👁️","c4"],["Eyebrow / Microblading Artist","🪮","c1"],["Personal Trainer","🏋️","c2"],["Yoga Instructor","🧘","c3"],["Home Caregiver","🧑‍⚕️","c4"],["Private Tutor","📚","c1"],["Music Teacher","🎵","c2"],["Language Tutor","🗣️","c3"],["Computer Technician","💻","c4"],["Graphic Designer","🎨","c1"],["Video Editor","🎬","c2"],["Photographer","📷","c3"],["Virtual Assistant","🎧","c4"],["Private Driver","🚗","c1"],["Delivery / Errand Service","📦","c2"],["Pet Groomer","🐩","c3"],["Pet Sitter","🐾","c4"],["Dog Trainer","🐕","c1"],["Event Planner","🎉","c2"],["Caterer","🍽️","c3"],["Home Baker","🧁","c4"],["Tailor / Dressmaker","🧵","c1"],["Shoe and Bag Repair","👜","c2"]];
 const bks=[["Maria Santos","Carpenter","Quezon City","Confirmed","Today, 3:30 PM","#c2410c"],["Pedro Reyes","Plumber","Manila","Pending","Today, 2:15 PM","#0f766e"],["Ana Cruz","Massage Therapist","Makati","Confirmed","Today, 1:45 PM","#a21caf"],["Carlo Mendoza","Barber","Mandaluyong","Pending","Tomorrow, 9:00 AM","#15803d"],["Juan Dela Cruz","Electrician","Pasig","Completed","Yesterday, 4:00 PM","#1d4ed8"],["Liza Ramos","House Cleaning","Taguig","Cancelled","Yesterday, 10:00 AM","#be123c"]];
 try{const m=JSON.parse(localStorage.getItem("sbm-bst")||"{}");bks.forEach(b=>{if(m[b[0]])b[3]=m[b[0]]})}catch(e){}
@@ -266,13 +275,13 @@ function renderCats(){const el=$("#cats"),x=el.scrollLeft;let h="";
   if(!$("#cdots").children.length)$("#cdots").innerHTML=Array.from({length:NP},(_,i)=>`<button data-p="${i}" aria-label="Page ${i+1} of ${NP}"></button>`).join("");
   dots()}
 function dots(){const el=$("#cats"),p=Math.round(el.scrollLeft/el.clientWidth);document.querySelectorAll("#cdots button").forEach((b,i)=>b.setAttribute("aria-current",i===p))}
-function bcard(b){const n=b[0],st=b[3],cls={Pending:"tb",Confirmed:"ok",Completed:"dn",Cancelled:"cx"}[st]||"tb";
-  const A=st==="Pending"?[["Confirmed","Accept","pri"],["Cancelled","Decline","sec"]]:st==="Confirmed"?[["Completed","Complete","pri"],["Cancelled","Cancel","sec"]]:[];
-  return `<article class="pro bk"><div class="ph"><button class="av pic" data-key="${n}" aria-label="Change photo for ${n}" style="background:${b[5]}">${n.split(" ").map(w=>w[0]).join("")}</button><span class="ck" aria-label="Verified">✓</span></div><div class="info"><b style="font-size:19px">${n}</b><small style="font-size:14px">${b[1]} • ${b[2]}</small></div><div class="rg"><span class="tg ${cls}" style="padding:9px 6px;font-size:15px;border-radius:99px">${st}</span><span class="when">${b[4]}</span></div>${A.length?`<div class="act">${A.map(a=>`<button class="${a[2]}" data-act="${a[0]}" data-n="${n}" aria-label="${a[1]} booking for ${n}">${a[1]}</button>`).join("")}</div>`:""}</article>`}
-const MSG={Confirmed:"Booking accepted",Completed:"Marked as completed",Cancelled:"Booking cancelled"};
+function bcard(b){const n=esc(b[0]),st=b[3],cls={Pending:"tb",Confirmed:"ok",Completed:"dn",Cancelled:"cx"}[st]||"tb";
+  const A=st==="Pending"?[["Confirmed","Accept","pri"],["Cancelled","Decline","gh"]]:st==="Confirmed"?[["Completed","Complete","pri"],["Cancelled","Cancel","gh"]]:[];
+  return `<article class="pro bk"><div class="ph"><div class="av" style="background:${b[5]}" aria-hidden="true">${esc(b[0].split(" ").map(w=>w[0]).join(""))}</div></div><div class="info"><b style="font-size:19px">${n}</b><small style="font-size:14px">${esc(b[1])} • ${esc(b[2])}</small></div><div class="rg"><span class="tg ${cls}" style="padding:9px 6px;font-size:15px;border-radius:99px">${st}</span><span class="when">${b[4]}</span></div>${A.length?`<div class="act">${A.map(a=>`<button class="${a[2]}" data-act="${a[0]}" data-n="${n}" aria-label="${a[1]} booking for ${n}">${a[1]}</button>`).join("")}</div>`:""}</article>`}
+const MSG={Pending:"Booking restored",Confirmed:"Booking accepted",Completed:"Marked as completed",Cancelled:"Booking cancelled"};
 function setStatus(n,st){const b=bks.find(x=>x[0]===n);if(!b||b[3]===st)return;const was=b[3];b[3]=st;
   try{const m=JSON.parse(localStorage.getItem("sbm-bst")||"{}");m[n]=st;localStorage.setItem("sbm-bst",JSON.stringify(m))}catch(e){}
-  renderList();renderB();updBadges();toast(was==="Pending"&&st==="Cancelled"?"Booking declined":MSG[st])}
+  renderList();renderB();updBadges();const m=was==="Pending"&&st==="Cancelled"?"Booking declined":MSG[st];if(st==="Cancelled")toastU(m,()=>setStatus(n,was));else toast(m)}
 function renderList(){
   const L=bks.filter(b=>(!cat||b[1]===cat)&&(!query||(b[0]+b[1]+b[2]).toLowerCase().includes(query)));
   $("#list").innerHTML=L.length?L.map(bcard).join(""):`<div class="empty">No bookings in this category yet.</div>`;
@@ -281,15 +290,15 @@ renderCats();renderList();
 $("#cats").addEventListener("scroll",()=>requestAnimationFrame(dots),{passive:true});
 $("#cdots").onclick=e=>{const b=e.target.closest("[data-p]");if(b)$("#cats").scrollTo({left:b.dataset.p*$("#cats").clientWidth,behavior:"smooth"})};
 $("#cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;cat=cat===b.dataset.c?null:b.dataset.c;renderCats();renderList()};
-$("#all").onclick=()=>{cat=null;query="";$("#q").value="";renderCats();renderList()};
+$("#all").onclick=()=>go("bk");
 function openSearch(){go("home");$("#sb").classList.add("on");$("#q").focus()}
 $("#sbtn").onclick=openSearch;
 $("#q").oninput=e=>{query=e.target.value.trim().toLowerCase();renderList()};
-$("#bell").onclick=()=>{$("#dot").style.display="none";go("in")};
-const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#bell").onclick=()=>go("in");
+function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 const IC={home:'<path d="M4 17l12-11 12 11v11H19v-7h-6v7H4z" fill="currentColor"/>',bk:'<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><rect x="4" y="7" width="24" height="21" rx="4"/><path d="M10 3v6M22 3v6M4 14h24"/></g>',sv:'<path d="M20 5a7 7 0 0 0-6 9L4 24l4 4 10-10a7 7 0 0 0 9-6l-5 3-3-1-1-3z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',in:'<path d="M4 6h24v17H14l-6 5v-5H4z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>',pf:'<g fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="16" r="12"/><circle cx="16" cy="13" r="4"/><path d="M8 25c3-6 13-6 16 0"/></g>'};
 const TL=[["home","Home"],["bk","Bookings"],["sv","Services"],["in","Inbox"],["pf","Profile"]];
-$("#tabs").innerHTML=TL.map(t=>`<button data-v="${t[0]}"><svg viewBox="0 0 32 32">${IC[t[0]]}</svg>${t[1]}${t[0]==="in"?'<span class="bd" id="inb" hidden></span>':""}</button>`).join("");
+$("#tabs").innerHTML=TL.map(t=>`<button data-v="${t[0]}"><svg viewBox="0 0 32 32">${IC[t[0]]}</svg>${t[1]}${t[0]==="in"?'<span class="nb" id="inb" hidden></span>':""}</button>`).join("");
 $("#tabs").onclick=e=>{const b=e.target.closest("button");if(b)go(b.dataset.v)};
 function applyPh(){document.querySelectorAll(".pic").forEach(el=>{const s=store.get(el.dataset.key);if(s)setPhoto(el,s)})}
 // Bookings
@@ -328,18 +337,18 @@ const convs=[
  {n:"Pedro Reyes",c:"#0f766e",t:"Yesterday",u:0,m:[["them","Thanks for confirming!"],["me","You’re welcome, see you at 2:15 PM."]]},
  {n:"Ana Cruz",c:"#a21caf",t:"Mon",u:0,m:[["me","Your booking is confirmed."],["them","Great, see you!"]]}];
 let cur=0;
-function av(n,c){const p=store.get(n);return `<div class="avs" style="background:${c}">${p?`<img src="${p}" alt="">`:n.split(" ").map(w=>w[0]).join("")}</div>`}
+function av(n,c){const p=store.get(n);return `<div class="avs" style="background:${c}">${p?`<img src="${p}" alt="">`:esc(n.split(" ").map(w=>w[0]).join(""))}</div>`}
 function renderIn(){const u=convs.reduce((a,c)=>a+c.u,0);$("#inc").textContent=u?u+" unread message"+(u>1?"s":""):"You’re all caught up";
-  const b=$("#inb");b.textContent=u;b.hidden=!u;
-  $("#ilist").innerHTML=convs.map((c,i)=>{const l=c.m[c.m.length-1];return `<button class="pro cv" data-i="${i}">${av(c.n,c.c)}<div class="info"><b>${c.n}</b><small>${l[0]==="me"?"You: ":""}${esc(l[1])}</small></div><div class="rg" style="width:auto"><small>${c.t}</small>${c.u?`<span class="bd2" aria-label="${c.u} unread">${c.u}</span>`:""}</div></button>`}).join("")}
+  const b=$("#inb");b.textContent=u;b.hidden=!u;$("#dot").hidden=!u;
+  $("#ilist").innerHTML=convs.map((c,i)=>{const l=c.m[c.m.length-1];return `<button class="pro cv" data-i="${i}">${av(c.n,c.c)}<div class="info"><b>${esc(c.n)}</b><small>${l[0]==="me"?"You: ":""}${esc(l[1])}</small></div><div class="rg" style="width:auto"><small>${c.t}</small>${c.u?`<span class="bd2" aria-label="${c.u} unread">${c.u}</span>`:""}</div></button>`}).join("")}
 function renderMsgs(){$("#msgs").innerHTML=convs[cur].m.map(x=>`<div class="mg ${x[0]}">${esc(x[1])}</div>`).join("");
   $("#qr").innerHTML=(convs[cur].admin?["Thank you!","I have another question"]:["I’m on my way","Available today","Can you share your address?"]).map(q=>`<button class="chip" data-q="${q}">${q}</button>`).join("")}
 function openTh(i){cur=i;convs[i].u=0;$("#thn").textContent=convs[i].n;$("#thp").textContent=convs[i].admin?"Admin":"Customer";renderMsgs();renderIn();go("th","in")}
-function send(t){t=t.trim();if(!t)return;const c=convs[cur];c.m.push(["me",t]);c.t="Now";renderMsgs();renderIn();$("#mi").value="";$("#mi").scrollIntoView({block:"nearest"})}
+function send(t){t=t.trim();if(!t)return;const c=convs[cur];c.m.push(["me",t]);c.t="Now";if(c.admin)saveAdm();renderMsgs();renderIn();$("#mi").value="";$("#mi").scrollIntoView({block:"nearest"})}
 $("#ilist").onclick=e=>{const b=e.target.closest("[data-i]");if(b)openTh(+b.dataset.i)};
 $("#back").onclick=()=>go("in");
 $("#send").onclick=()=>send($("#mi").value);
-$("#mi").onkeydown=e=>{if(e.key==="Enter")send(e.target.value)};
+$("#mi").onkeydown=e=>{if(e.key==="Enter"&&!e.isComposing)send(e.target.value)};
 $("#qr").onclick=e=>{const b=e.target.closest("[data-q]");if(b)send(b.dataset.q)};
 // Profile
 $("#on").onclick=function(){const on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);this.textContent=on?"● Online":"○ Offline";toast(on?"You’re visible to customers":"You’re hidden from customers")};
@@ -350,7 +359,7 @@ $("#dnav").innerHTML=DN.map(d=>`<button data-v="${d[0]}"><span class="ic">${d[1]
 function updBadges(){const p=bks.filter(b=>b[3]==="Pending").length,u=convs.reduce((a,c)=>a+c.u,0);
   [["bk",p],["in",u]].forEach(x=>{const e=$("#dbg-"+x[0]);e.textContent=x[1];e.hidden=!x[1]})}
 let lastF;
-function drawer(open){const d=$("#drawer");d.classList.toggle("open",open);$("#scrim").classList.toggle("open",open);
+function drawer(open){$(".app").inert=open;const d=$("#drawer");d.classList.toggle("open",open);$("#scrim").classList.toggle("open",open);
   $("#hb").setAttribute("aria-expanded",open);d.setAttribute("aria-hidden",!open);
   if(open){lastF=document.activeElement;updBadges();setTimeout(()=>($("#dnav [aria-current]")||$("#dx")).focus(),60)}else if(lastF)lastF.focus()}
 $("#hb").onclick=()=>drawer(true);$("#dx").onclick=()=>drawer(false);$("#scrim").onclick=()=>drawer(false);
@@ -358,18 +367,18 @@ $("#dnav").onclick=e=>{const b=e.target.closest("button");if(!b)return;drawer(fa
 $("#dgo").onclick=()=>{drawer(false);go("sb")};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("#drawer").classList.contains("open"))drawer(false)});
 // ---- AI Marketing ----
-let qv=4,qp=10,tone="Friendly";
+let qv=4,qp=10,tone="Friendly";const qm=new Date().toISOString().slice(0,7);try{const q=JSON.parse(localStorage.getItem("sbm-q")||"{}");if(q.m===qm){qv=q.v;qp=q.p}}catch(e){}
 function renderMk(){const cur=$("#mks").value;
   $("#mks").innerHTML=svc.length?svc.map(s=>`<option>${esc(s.n)}</option>`).join(""):`<option value="">Add a service first</option>`;if(cur)$("#mks").value=cur;
   $("#mkt").innerHTML=["Friendly","Professional","Promo"].map(t=>`<button class="chip" aria-pressed="${tone===t}" data-tn="${t}">${t}</button>`).join("");
   $("#qv").textContent=qv;$("#qp").textContent=qp}
 function caption(){const s=$("#mks").value;if(!s){toast("Add a service first");return ""}
-  const l=s.toLowerCase(),tg="#ServiceBuddyAI #"+s.replace(/\s/g,"")+" #Philippines #BookNow";
+  const l=s.toLowerCase(),tg="#ServiceBuddyAI #"+s.replace(/[^\p{L}\p{N}]/gu,"")+" #Philippines #BookNow";
   const T={Friendly:`Need a reliable ${l}? 🙌 Juan Dela Cruz is ready to help: fast, friendly and fairly priced. Message me to book today!`,Professional:`Professional ${l} services you can trust. On time, careful work and clear pricing. Book through Service Buddy AI today.`,Promo:`🔥 This week only: book a ${l} and get priority scheduling! Slots are limited, so tap Book Now.`};
   return T[tone]+" "+tg}
 function poster(video){const s=$("#mks").value;if(!s)return toast("Add a service first");
   if(video?qv<1:qp<1)return toast("No "+(video?"videos":"posters")+" left this month");
-  if(video)qv--;else qp--;renderMk();
+  if(video)qv--;else qp--;try{localStorage.setItem("sbm-q",JSON.stringify({m:qm,v:qv,p:qp}))}catch(e){}renderMk();
   const p=$("#mkp");p.hidden=false;p.innerHTML=`<div class="pe">${EM[s]||"🛠️"}</div><b>Your Trusted ${esc(s)}</b><em>Book Now!</em>${video?'<span class="pl">▶</span>':""}`;
   toast(video?"Promo video created":"Poster created")}
 $("#mkt").onclick=e=>{const b=e.target.closest("[data-tn]");if(b){tone=b.dataset.tn;renderMk()}};
@@ -379,10 +388,11 @@ $("#mkpb").onclick=()=>poster(false);$("#mkvb").onclick=()=>poster(true);
 // ---- Ratings & Reviews ----
 const rvw=[{n:"Maria Santos",s:5,t:"Fixed my kitchen cabinet in one visit. Neat work and very polite!",d:"2 days ago",r:""},{n:"Pedro Reyes",s:5,t:"On time and a fair price. Will book again.",d:"1 week ago",r:"Thank you, Pedro!"},{n:"Ana Cruz",s:4,t:"Great service, just a little late arriving.",d:"2 weeks ago",r:""},{n:"Liza Gomez",s:5,t:"Highly recommended, very professional.",d:"3 weeks ago",r:""}];
 let ro=-1;
-function renderRv(){$("#rvl").innerHTML=rvw.map((r,i)=>`<article class="pro" style="display:block"><div style="display:flex;justify-content:space-between"><b>${r.n}</b><small style="color:var(--mute)">${r.d}</small></div><div style="color:#f6a81a;letter-spacing:1px" aria-label="${r.s} out of 5 stars">${"★".repeat(r.s)+"☆".repeat(5-r.s)}</div><p style="margin:6px 0;font-weight:500">${esc(r.t)}</p>${r.r?`<div class="rp"><b>Your reply</b><br>${esc(r.r)}</div>`:ro===i?`<div class="cmp" style="padding:6px 0 0"><input id="ri" placeholder="Write a reply…" aria-label="Reply to ${r.n}"><button data-rs="${i}" aria-label="Send reply">➤</button></div>`:`<button class="chip" data-ro="${i}">Reply</button>`}</article>`).join("")}
+function renderRv(){$("#rvl").innerHTML=rvw.map((r,i)=>`<article class="pro" style="display:block"><div style="display:flex;justify-content:space-between"><b>${esc(r.n)}</b><small style="color:var(--mute)">${r.d}</small></div><div style="color:#f6a81a;letter-spacing:1px" aria-label="${r.s} out of 5 stars">${"★".repeat(r.s)+"☆".repeat(5-r.s)}</div><p style="margin:6px 0;font-weight:500">${esc(r.t)}</p>${r.r?`<div class="rp"><b>Your reply</b><br>${esc(r.r)}</div>`:ro===i?`<div class="cmp" style="padding:6px 0 0"><input id="ri" placeholder="Write a reply…" aria-label="Reply to ${r.n}"><button data-rs="${i}" aria-label="Send reply">➤</button></div>`:`<button class="chip" data-ro="${i}">Reply</button>`}</article>`).join("")}
 $("#rvl").onclick=e=>{const o=e.target.closest("[data-ro]"),s=e.target.closest("[data-rs]");
   if(o){ro=+o.dataset.ro;renderRv();$("#ri").focus()}
   else if(s){const v=$("#ri").value.trim();if(!v)return toast("Write a reply first");rvw[+s.dataset.rs].r=v;ro=-1;renderRv();toast("Reply posted")}};
+$("#rvl").onkeydown=e=>{if(e.key==="Enter"&&e.target.id==="ri"&&!e.isComposing){e.preventDefault();const b=e.target.parentElement.querySelector("[data-rs]");if(b)b.click()}};
 // ---- Subscription ----
 let sbstate=0;
 $("#sbc").onclick=function(){
@@ -425,7 +435,7 @@ function applyPlan(){const P=PL[plan];
   $("#hpn").textContent=$("#sbn").textContent=plan;$("#hpp").textContent=$("#sbp").textContent=P.price;
   $("#sbbt").textContent=`Your ${plan} benefits`;$("#sbb").innerHTML=P.ben.map(x=>`<li>${x}</li>`).join("");
   $("#dupc").hidden=plan==="Premium";$("#mklock").hidden=plan==="Premium";$("#mkbody").hidden=plan!=="Premium";
-  $("#plb").innerHTML=plan==="Basic"?'<span class="bd">Current plan</span>':`<button class="pb sec${dgArm?" arm":""}" data-pl="Basic">${dgArm?"Tap again to confirm":"Switch to Basic"}</button>`;
+  $("#plb").innerHTML=plan==="Basic"?'<span class="bd">Current plan</span>':`<button class="pb gh${dgArm?" arm":""}" data-pl="Basic">${dgArm?"Tap again to confirm":"Switch to Basic"}</button>`;
   $("#plp").innerHTML=plan==="Premium"?'<span class="bd">Current plan</span>':'<button class="pb pri" data-pl="Premium">Upgrade</button>'}
 function setPlan(p){if(p===plan)return;
   if(p==="Basic"&&!dgArm){dgArm=true;applyPlan();return}
@@ -438,8 +448,19 @@ function onView(v){if(v==="ca")renderCA();else if(v==="mk")renderMk();else if(v=
   else if(v==="sb"&&sbstate===1){sbstate=0;$("#sbc").textContent="Cancel subscription"}}
 function go(v,tab){if(v!=="ca")lastV=v==="th"?"in":v;["home","bk","sv","in","th","pf","mk","rv","sb","st","ca"].forEach(x=>$("#v-"+x).hidden=x!==v);
   const t=tab||v;document.querySelectorAll("#tabs button,#dnav button").forEach(b=>{if(b.dataset.v===t)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
-  onView(v);scrollTo(0,0)}
-renderB();renderSv();renderIn();go("home");
+  onView(v);scrollTo(0,0);navFx(v)}
+const VT={home:"Dashboard",bk:"Bookings",sv:"Services",in:"Inbox",th:"Chat",pf:"Profile",mk:"AI Marketing",rv:"Reviews",sb:"Subscription",st:"Settings",ca:"Contact Admin"},HV=["home","bk","sv","in","pf","mk","rv","sb","st","ca"];
+let hashNav=false,booted=false;
+function navFx(v){document.title="Service Buddy AI – "+VT[v];
+  const hv=v==="th"?"chat":v;if(!hashNav&&location.hash!=="#"+hv){try{history.pushState(null,"","#"+hv)}catch(e){try{location.hash=hv}catch(e2){}}}
+  if(booted){const h=$("#v-"+v+" h2");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
+function route(){const h=location.hash.slice(1),v=HV.includes(h)?h:h==="chat"?($("#thn").textContent?"th":"in"):"home";hashNav=true;go(v,v==="th"?"in":undefined);hashNav=false}
+addEventListener("hashchange",route);
+function keepFocus(fn){const a=document.activeElement,k=a&&a.dataset?Object.keys(a.dataset)[0]:null,c=k&&a.closest("[id]");let sel=null;
+  if(k&&c&&c.id!=="blist")sel="#"+c.id+" [data-"+k.replace(/[A-Z]/g,m=>"-"+m.toLowerCase())+'="'+CSS.escape(a.dataset[k])+'"]';
+  fn();if(sel){const n=document.querySelector(sel);if(n)n.focus({preventScroll:true})}}
+{const f1=renderCats,f2=renderB,f3=renderSv,f4=renderSt,f5=renderCA,f6=renderMk;renderCats=()=>keepFocus(f1);renderB=()=>keepFocus(f2);renderSv=()=>keepFocus(f3);renderSt=()=>keepFocus(f4);renderCA=()=>keepFocus(f5);renderMk=()=>keepFocus(f6)}
+renderB();renderSv();renderIn();route();booted=true;
 // Photo upload: tap an avatar
 const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.hidden=true;document.body.appendChild(fi);let target;
 document.addEventListener("click",e=>{const p=e.target.closest(".pic");if(p){target=p;fi.click()}});
