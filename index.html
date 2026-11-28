@@ -3,261 +3,1393 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c1a5c">
+<meta name="theme-color" content="#0b1654">
 <title>Service Buddy AI – Merchant</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0c1a5c;--navy2:#13267f;--or:#f4661b;--bg:#f6f3ef;--card:#fff;--ink:#0c1a5c;--mute:#3d4468;--line:#e9e5df;--lav:#8fa0ff;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1230;--card:#1a1e45;--ink:#f1efff;--mute:#b3b8de;--line:#2b3064}}
-:root[data-theme="dark"]{--bg:#0f1230;--card:#1a1e45;--ink:#f1efff;--mute:#b3b8de;--line:#2b3064}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box}
-body{margin:0;font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:#070b2b;color:var(--ink);display:flex;justify-content:center;min-height:100vh;min-height:100dvh}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-button:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-.app{width:100%;max-width:440px;background:var(--bg);min-height:100vh;min-height:100dvh;position:relative;display:flex;flex-direction:column;overflow-x:clip}
-.top{position:relative;background:var(--navy);color:#fff;padding:22px 20px 56px;display:flex;align-items:center;gap:12px}
-.top:before{content:"";position:absolute;inset:0;background:var(--or);clip-path:polygon(0 0,72% 0,58% 100%,0 100%)}
-.top>*{position:relative}
-.logo{width:62px;height:62px;flex:none}
-.title{flex:1;line-height:1.02}
-.title b{font-size:30px;font-weight:800;display:block;letter-spacing:-.5px}
-.title small{font-size:15px;font-weight:700;color:var(--lav)}
-.ib{width:44px;height:44px;display:grid;place-items:center;position:relative;border-radius:50%}
-.ib svg{width:30px;height:30px}
-.dot{position:absolute;top:6px;right:5px;width:12px;height:12px;border-radius:50%;background:var(--or)}
-.hero{position:relative;margin:-36px 14px 0;background:linear-gradient(135deg,#0f2070,#0a1450);border-radius:22px;padding:22px 20px;color:#fff;box-shadow:0 14px 30px rgba(8,14,70,.35);overflow:hidden}
-.hero h2{margin:0;font-size:36px;line-height:1.05;font-weight:800;max-width:70%;letter-spacing:-1px}
-.hero h2 span{color:var(--or);display:block}
-.hero p{margin:12px 0 16px;color:var(--lav);font-weight:700;font-size:14px}
-.robot{position:absolute;right:6px;top:14px;width:118px}
-.cta{background:linear-gradient(180deg,#ff7a2a,#ee5a10);color:#fff;font-weight:800;font-size:18px;border-radius:14px;padding:14px 28px}
-.sb{display:none;margin:12px 14px 0}
-.sb.on{display:block}
-.sb input{width:100%;padding:14px 16px;border-radius:14px;border:2px solid var(--or);background:var(--card);font-weight:600}
-h3{margin:22px 20px 12px;font-size:26px;font-weight:800;letter-spacing:-.5px}
-.sec{display:flex;align-items:center;justify-content:space-between;padding-right:20px}
-.sec button{color:var(--or);font-weight:800;font-size:17px}
-.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:4px 0 6px;-webkit-overflow-scrolling:touch}.cats::-webkit-scrollbar{display:none}
-.cp{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:0 12px;align-content:start}
-.cd{display:flex;justify-content:center;gap:4px;margin-top:6px}.cd button{width:24px;height:24px;display:grid;place-items:center}.cd button:after{content:"";width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .2s,background .2s}.cd button[aria-current="true"]:after{width:22px;background:var(--or)}
-.cats button{border-radius:16px;padding:12px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--navy);box-shadow:0 8px 16px rgba(20,20,60,.15);border:3px solid transparent}
-.cats button span{font-size:42px;line-height:1.1}
-.cats button{font-size:12px;text-align:center;line-height:1.15;word-break:break-word;justify-content:flex-start}
-.cats button[aria-pressed="true"]{border-color:var(--navy);transform:translateY(-2px)}
-.c1{background:#ffb81f}.c2{background:#5fa2f7}.c3{background:#a58bf7}.c4{background:#f276b4}
-.list{display:grid;gap:14px;padding:0 14px 20px}
-.pro{background:var(--card);border-radius:20px;padding:14px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 16px rgba(20,20,60,.1)}
-.ph{position:relative;flex:none}
-.av{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:24px;overflow:hidden;padding:0}
-.av img{width:100%;height:100%;object-fit:cover;display:block}
-.av:hover:after,.av:focus-visible:after{content:"📷";position:absolute;inset:0;border-radius:22px;display:grid;place-items:center;background:rgba(12,26,92,.55);font-size:20px}
-.ck{position:absolute;right:-4px;bottom:-4px;width:24px;height:24px;border-radius:50%;background:#3b82f6;color:#fff;font-size:13px;display:grid;place-items:center;border:2px solid var(--card)}
-.info{flex:1;min-width:0;line-height:1.3}
-.info b{font-size:17px;font-weight:800}
-.info .rt{font-weight:700;font-size:14px;margin:2px 0}
-.info .rt i{color:#f6a81a;font-style:normal}
-.info small{display:block;color:var(--mute);font-size:12.5px;font-weight:500}
-.rg{display:flex;flex-direction:column;align-items:center;gap:7px;flex:none;width:122px}
-.pr{width:100%;text-align:center;color:#fff;font-weight:800;font-size:18px;border-radius:10px;padding:8px 4px}
-.pr small{font-size:13px;font-weight:700}
-.o{background:var(--or)}.n{background:var(--navy)}
-.tg{font-size:11px;font-weight:700;border-radius:8px;padding:5px 6px;text-align:center;width:100%}
-.to{background:#fde4d4;color:#c2480d}.tb{background:#dbe6ff;color:#1f4bb8}
-.empty{text-align:center;color:var(--mute);font-weight:600;padding:20px}
-nav{position:sticky;bottom:0;margin-top:auto;background:var(--navy);border-radius:26px 26px 0 0;padding:14px 8px calc(10px + env(safe-area-inset-bottom,0px));color:#c3c8e8;z-index:5}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr)}
-.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:700;font-size:15px;color:#aeb4dc;padding:4px}
-.tabs button svg{width:36px;height:36px}
-.tabs button[aria-current="page"]{color:var(--or)}
-nav p{margin:8px 0 0;text-align:center;font-size:12px;color:#aeb4dc}
-#prof{padding:0 14px 20px}
-#prof h3{margin:22px 6px 12px}
-#prof .list{padding:0}
-.mh{position:relative;margin-top:-36px;border-radius:22px;padding:20px;display:flex;gap:16px;align-items:center;color:#fff;background:linear-gradient(135deg,#0f2070,#0a1450);box-shadow:0 14px 30px rgba(8,14,70,.35)}
-.mi{display:flex;flex-direction:column;gap:4px;line-height:1.2}
-.mi b{font-size:24px;font-weight:800}
-.mi small{color:var(--lav);font-weight:700;font-size:14px}
-.st{align-self:flex-start;margin-top:6px;background:#dff6ea;color:#17703f;font-weight:700;border-radius:99px;padding:6px 14px;font-size:14px}
-.st[aria-pressed="false"]{background:#e5e7eb;color:#4b5563}
-.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.ms>div{background:var(--card);border-radius:16px;padding:14px 8px;text-align:center;box-shadow:0 6px 16px rgba(20,20,60,.1);display:flex;flex-direction:column;gap:2px}
-.ms b{font-size:30px;font-weight:800}
-.ms small{color:var(--mute);font-size:12.5px;font-weight:600}
-.ms i{font-style:normal;font-weight:800;font-size:13px;color:#16a34a}
-.ms i.gs{color:#f6a81a;letter-spacing:1px}
-.plan{margin-top:14px;border-radius:18px;padding:16px 18px;background:linear-gradient(135deg,#ff8a2a,#ee5a10);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.plan small{font-weight:700;font-size:15px;display:block}
-.plan b{font-size:24px;font-weight:800}
-.plan .cta{background:#fff;color:#c2480d;font-size:15px;padding:10px 16px}
-.avs{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}
-.tg.ok{background:#dff6ea;color:#17703f}.tg.dn{background:#e6e3f7;color:#4b3fa3}.tg.cx{background:#fde0e0;color:#b42323}.rg .tg{display:block}
-.pro.bk{flex-wrap:wrap}.act{flex:1 0 100%;display:flex;gap:8px}.act button{flex:1;min-height:44px;border-radius:99px;font-weight:800;font-size:15px}.act .pri{background:var(--or);color:#fff}.act .gh{background:transparent;border:2px solid var(--line);color:var(--ink)}
-.bsr{padding:0 14px}.bsr input{width:100%;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}.bsr input:focus{border-color:var(--or);outline:none}
-.chip .cnt{opacity:.7;font-weight:800;margin-left:2px}
-.sv{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.sv button{background:var(--card);border-radius:14px;padding:10px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;font-weight:700;box-shadow:0 4px 12px rgba(20,20,60,.08);border:2px solid transparent}
-.sv button span{font-size:28px}
-.sv button.sel{border-color:var(--or)}
-[hidden]{display:none!important}
-.pt tfoot th,.pt tfoot td{border-bottom:0;padding-top:14px;vertical-align:middle}.pt tfoot th{font-weight:800}.pb{width:100%;min-height:44px;padding:8px 6px;border-radius:12px;font-weight:800;font-size:13px;line-height:1.2}.pb.pri{background:var(--or);color:#fff}.pb.gh{background:transparent;border:2px solid var(--line);color:var(--ink)}.pb.arm{border-color:var(--or);color:var(--or)}
-.pt{overflow-x:auto;margin-top:8px}.pt table{width:100%;border-collapse:collapse;font-size:14px;min-width:300px}.pt th,.pt td{padding:11px 6px;border-bottom:1px solid var(--line);text-align:right;font-weight:500;color:var(--ink)}.pt thead th{font-weight:800;font-size:15px}.pt thead th.pm{color:var(--or)}.pt tbody th{text-align:left;font-weight:500}.pt tbody tr:first-child td{font-weight:800;font-size:16px}.pt tbody tr:last-child th,.pt tbody tr:last-child td{border-bottom:0}.bd{display:inline-block;background:#dff6ea;color:#17703f;font-weight:700;font-size:13px;padding:4px 8px;border-radius:6px}
-.ml{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:10px;font-weight:700}
-.ml li:before{content:"✓";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:10px;border-radius:50%;background:#16a34a;color:#fff;font-size:13px}
-.ml small{color:var(--mute);font-weight:500}
-.up{width:100%;background:var(--navy);color:#fff;font-weight:800;border-radius:12px;padding:13px}
-.wc{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;padding:22px 20px}
-.wc .av{position:relative;width:96px;height:96px;border-radius:50%;border:3px solid #fff;font-size:30px;background:#f4661b}
-.wc .av:hover:after,.wc .av:focus-visible:after{border-radius:50%}
-.wc small{display:block;color:#fff;font-weight:700;font-size:18px}
-.wc h2{font-size:28px;max-width:none;margin-top:2px}
-.mid{background:var(--or);color:#fff;font-weight:800;font-style:italic;border-radius:12px;padding:12px 18px;font-size:18px;border:2px solid rgba(255,255,255,.25)}
-.when{display:block;color:var(--mute);font-size:13px;font-weight:600;margin-top:6px;text-align:center}
-.tabs{grid-template-columns:repeat(5,1fr)}.tabs button{font-size:12.5px;position:relative}.tabs button svg{width:30px;height:30px}
-.nb{position:absolute;top:-2px;right:18%;background:var(--or);color:#fff;font-size:11px;font-weight:800;border-radius:99px;min-width:18px;height:18px;display:grid;place-items:center;border:2px solid var(--navy)}
-.vh{position:relative;margin:-36px 14px 0;background:linear-gradient(135deg,#0f2070,#0a1450);border-radius:22px;padding:18px 20px;color:#fff;box-shadow:0 14px 30px rgba(8,14,70,.35)}
-.vh h2{margin:0;font-size:28px;font-weight:800}.vh p{margin:4px 0 0;color:var(--lav);font-weight:700}
-.vh.th{display:flex;gap:14px;align-items:center}.vh.th button{font-size:26px;color:#fff;width:40px;height:40px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px}
-.chip{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;color:var(--ink)}
-.chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.addp{margin:0 14px 20px;background:var(--card);border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:0 6px 16px rgba(20,20,60,.1)}
-.addp .chips{padding:0;max-height:180px;overflow-y:auto}.addp label{display:grid;gap:6px;font-weight:700;font-size:14px}
-.addp input{padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-.x{width:36px;height:36px;border-radius:50%;background:#fde4d4;color:#c2480d;font-weight:800}
-.sw{margin:0;align-self:center}
-.avs{overflow:hidden}.avs img{width:100%;height:100%;object-fit:cover}
-.cv{width:100%;text-align:left;font:inherit;color:inherit;border:0}
-.cv .info small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bd2{background:var(--or);color:#fff;font-weight:800;font-size:12px;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center}
-.msgs{display:grid;gap:8px;padding:16px 14px}
-.mg{max-width:80%;padding:10px 14px;border-radius:16px;font-weight:600;font-size:15px;line-height:1.35}
-.mg.them{background:var(--card);justify-self:start;box-shadow:0 3px 10px rgba(20,20,60,.08)}
-.mg.me{background:var(--or);color:#fff;justify-self:end}
-.cmp{display:flex;gap:8px;padding:0 14px 18px}
-.cmp input{flex:1;min-width:0;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
-.cmp button{width:50px;border-radius:14px;background:var(--navy);color:#fff;font-size:18px}
-.top{gap:8px;padding-left:12px;padding-right:12px}.logo{width:50px;height:50px}.title b{font-size:26px}.ib{width:40px}
-.scrim{position:fixed;top:0;bottom:0;left:max(0px,calc((100vw - 440px)/2));width:min(100vw,440px);background:rgba(5,8,40,.55);z-index:14;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-.scrim.open{opacity:1;visibility:visible}
-.drawer{position:fixed;top:0;bottom:0;left:max(0px,calc((100vw - 440px)/2));width:min(290px,84vw);z-index:15;background:linear-gradient(180deg,#1b1888,#241f9e);color:#fff;padding:16px 12px;overflow-y:auto;transform:translateX(-102%);visibility:hidden;transition:transform .25s,visibility .25s;display:flex;flex-direction:column}
-.drawer.open{transform:none;visibility:visible}
-.dx{align-self:flex-end;width:40px;height:40px;font-size:20px;color:#fff;border-radius:50%}
-.db{text-align:center;margin:-8px 0 18px}.db svg{width:60px;height:60px}.db h1{margin:2px 0;font-size:26px;line-height:1;font-weight:800}.db p{margin:6px 0 0;font-size:13px;opacity:.85}
-#dnav button{display:flex;align-items:center;gap:16px;width:100%;padding:12px 16px;border-radius:12px;font-weight:600;color:#fff;margin-bottom:4px;text-align:left;font-size:16px}
-#dnav button:hover{background:rgba(255,255,255,.1)}
-#dnav button[aria-current]{background:linear-gradient(90deg,#6c4cf1,#8a63f5);font-weight:800}
-#dnav .ic{width:24px;text-align:center}
-#dnav .badge{margin-left:auto;background:#ef3b4b;font-size:12px;font-weight:700;border-radius:99px;min-width:22px;height:22px;display:grid;place-items:center}
-.dup{margin-top:16px;border-radius:16px;padding:16px 12px;text-align:center;background:linear-gradient(160deg,#4b3fe0,#2a25b0);border:1px solid rgba(255,255,255,.18)}
-.dup h4{margin:6px 0 4px;font-size:17px}.dup p{margin:0 0 12px;font-size:13px;opacity:.85}
-.gold{background:linear-gradient(180deg,#ffbf2e,#f29b0c);color:#3b2600;font-weight:800;border-radius:10px;padding:10px 24px}
-.addp textarea,.addp select{padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
-.pst{position:relative;border-radius:16px;padding:22px 16px;text-align:center;color:#fff;background:linear-gradient(135deg,#0f2070,#f4661b);display:grid;gap:6px}
-.pst .pe{font-size:46px}.pst b{font-size:24px}
-.pst em{background:#ffb81f;color:#222;font-style:normal;font-weight:800;border-radius:8px;padding:4px 12px;justify-self:center}
-.pst .pl{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center}
-.bar{display:grid;grid-template-columns:28px 1fr 38px;gap:8px;align-items:center;font-size:13px;font-weight:700;margin-top:6px}
-.bar i{height:8px;border-radius:99px;background:var(--line);position:relative;display:block}
-.bar i:after{content:"";position:absolute;inset:0;width:var(--w);border-radius:99px;background:#f6a81a}
-.rp{background:#f3f1ff;color:#1a1840;border-radius:12px;padding:10px 12px;font-size:14px;margin-top:6px}
-#toast{position:fixed;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#fff;color:var(--navy);font-weight:700;padding:11px 18px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:90vw;text-align:center}
-#toast.show{opacity:1;transform:translate(-50%,0)}
-@media (max-width:380px){.hero h2{font-size:30px}.rg{width:108px}.title b{font-size:26px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-:root{color-scheme:light dark}:root[data-theme="light"]{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}
-h2[tabindex="-1"]:focus{outline:none}
-#toast.ut{pointer-events:auto}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"]{background:var(--or);border-color:var(--or)}}
-:root[data-theme="dark"] .chip[aria-pressed="true"]{background:var(--or);border-color:var(--or)}
-.wc .av:before{content:"📷";position:absolute;right:4px;bottom:4px;width:26px;height:26px;border-radius:50%;background:var(--navy);display:grid;place-items:center;font-size:13px;border:2px solid #fff}
+:root {
+  --navy: #0b1654;
+  --navy2: #13267f;
+  --navy3: #1a2f9e;
+  --or: #f4661b;
+  --or2: #ff7a2a;
+  --or-soft: #fff0e6;
+  --bg: #f4f1ec;
+  --card: #ffffff;
+  --ink: #0b1654;
+  --mute: #4a5178;
+  --line: #e6e1da;
+  --lav: #9aa8ff;
+  --success: #16a34a;
+  --success-bg: #e8f8ef;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --radius: 20px;
+  --radius-sm: 14px;
+  --shadow: 0 4px 20px rgba(11, 22, 84, 0.08);
+  --shadow-lg: 0 12px 32px rgba(11, 22, 84, 0.14);
+  --shadow-or: 0 8px 24px rgba(244, 102, 27, 0.28);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0c0f28;
+    --card: #161b3d;
+    --ink: #f0efff;
+    --mute: #a8add8;
+    --line: #2a2f5c;
+    --or-soft: #2a1a12;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0c0f28;
+  --card: #161b3d;
+  --ink: #f0efff;
+  --mute: #a8add8;
+  --line: #2a2f5c;
+  --or-soft: #2a1a12;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  background: #06091f;
+  color: var(--ink);
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--or);
+  outline-offset: 2px;
+}
+
+.app {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg);
+  min-height: 100vh;
+  min-height: 100dvh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  transition: background 0.3s var(--ease);
+}
+
+/* ——— Header ——— */
+.top {
+  position: relative;
+  background: var(--navy);
+  color: #fff;
+  padding: 18px 16px 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: hidden;
+}
+.top:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, var(--or) 0%, #ff8a3d 45%, transparent 45.5%);
+  opacity: 0.95;
+}
+.top:after {
+  content: "";
+  position: absolute;
+  right: -20%;
+  top: -40%;
+  width: 60%;
+  height: 140%;
+  background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.top > * { position: relative; z-index: 1; }
+.logo { width: 48px; height: 48px; flex: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.2)); }
+.title { flex: 1; line-height: 1.05; }
+.title b {
+  font-size: 24px;
+  font-weight: 800;
+  display: block;
+  letter-spacing: -0.6px;
+}
+.title small {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lav);
+  letter-spacing: 0.2px;
+}
+.ib {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 50%;
+  transition: background 0.2s var(--ease), transform 0.15s var(--ease);
+}
+.ib:active { transform: scale(0.92); }
+.ib:hover { background: rgba(255,255,255,0.1); }
+.ib svg { width: 26px; height: 26px; }
+.dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--or);
+  border: 2px solid var(--navy);
+  box-shadow: 0 0 0 2px rgba(244,102,27,0.3);
+  animation: pulse-dot 2s ease infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(244,102,27,0.3); }
+  50% { box-shadow: 0 0 0 5px rgba(244,102,27,0.15); }
+}
+
+/* ——— Hero / Welcome ——— */
+.hero, .vh, .mh {
+  position: relative;
+  margin: -36px 14px 0;
+  background: linear-gradient(145deg, #122078 0%, #0a1450 100%);
+  border-radius: 22px;
+  padding: 20px;
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+.hero:before, .vh:before {
+  content: "";
+  position: absolute;
+  right: -10%;
+  top: -30%;
+  width: 50%;
+  height: 160%;
+  background: radial-gradient(circle, rgba(244,102,27,0.18) 0%, transparent 65%);
+  pointer-events: none;
+}
+.hero h2, .vh h2 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+.vh p {
+  margin: 4px 0 0;
+  color: var(--lav);
+  font-weight: 600;
+  font-size: 14px;
+}
+.hero.wc {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  padding: 18px 18px 20px;
+}
+.wc .av {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid rgba(255,255,255,0.9);
+  font-size: 24px;
+  background: var(--or);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+.wc .av:before {
+  content: "📷";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--navy);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  border: 2px solid #fff;
+}
+.wc small {
+  display: block;
+  color: var(--lav);
+  font-weight: 600;
+  font-size: 13px;
+}
+.wc h2 {
+  font-size: 24px;
+  max-width: none;
+  margin-top: 2px;
+}
+.mid {
+  background: linear-gradient(135deg, var(--or), #ee5a10);
+  color: #fff;
+  font-weight: 800;
+  font-style: italic;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 15px;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: var(--shadow-or);
+  letter-spacing: 0.2px;
+}
+
+/* ——— Search ——— */
+.sb { display: none; margin: 14px 14px 0; }
+.sb.on { display: block; animation: fadeUp 0.3s var(--ease); }
+.sb input, .bsr input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  font-weight: 600;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.sb input { border-color: var(--or); }
+.sb input:focus, .bsr input:focus {
+  border-color: var(--or);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(244,102,27,0.15);
+}
+
+/* ——— Sections ——— */
+h3 {
+  margin: 24px 18px 12px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+.sec {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 18px;
+}
+.sec button {
+  color: var(--or);
+  font-weight: 800;
+  font-size: 15px;
+  padding: 6px 4px;
+  transition: opacity 0.2s;
+}
+.sec button:active { opacity: 0.7; }
+
+/* ——— Categories ——— */
+.cats {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  padding: 4px 0 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.cats::-webkit-scrollbar { display: none; }
+.cp {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  padding: 0 14px;
+  align-content: start;
+}
+.cd {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.cd button {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+}
+.cd button:after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--line);
+  transition: width 0.25s var(--ease), background 0.25s;
+}
+.cd button[aria-current="true"]:after {
+  width: 20px;
+  background: var(--or);
+}
+.cats button {
+  border-radius: 16px;
+  padding: 12px 4px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 11.5px;
+  text-align: center;
+  line-height: 1.2;
+  word-break: break-word;
+  color: var(--navy);
+  box-shadow: var(--shadow);
+  border: 2.5px solid transparent;
+  transition: transform 0.2s var(--ease), border-color 0.2s, box-shadow 0.2s;
+}
+.cats button span { font-size: 34px; line-height: 1.15; }
+.cats button[aria-pressed="true"] {
+  border-color: var(--navy);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(11,22,84,0.18);
+}
+.cats button:active { transform: scale(0.96); }
+.c1 { background: linear-gradient(160deg, #ffc94a, #ffb81f); }
+.c2 { background: linear-gradient(160deg, #7bb8fb, #5fa2f7); }
+.c3 { background: linear-gradient(160deg, #b8a0fb, #a58bf7); }
+.c4 { background: linear-gradient(160deg, #f98ec4, #f276b4); }
+
+/* ——— Cards & Lists ——— */
+.list {
+  display: grid;
+  gap: 12px;
+  padding: 0 14px 24px;
+}
+.pro {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 14px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(11,22,84,0.04);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s;
+}
+.pro:active { transform: scale(0.985); }
+.ph { position: relative; flex: none; }
+.av {
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 22px;
+  overflow: hidden;
+  padding: 0;
+}
+.av img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.av:hover:after, .av:focus-visible:after {
+  content: "📷";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(11,22,84,0.55);
+  font-size: 18px;
+}
+.ck {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--card);
+}
+.info { flex: 1; min-width: 0; line-height: 1.3; }
+.info b { font-size: 16px; font-weight: 800; }
+.info .rt { font-weight: 700; font-size: 13px; margin: 2px 0; }
+.info .rt i { color: #f6a81a; font-style: normal; }
+.info small {
+  display: block;
+  color: var(--mute);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.rg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  width: 118px;
+}
+.pr {
+  width: 100%;
+  text-align: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 17px;
+  border-radius: 10px;
+  padding: 8px 4px;
+}
+.pr small { font-size: 12px; font-weight: 700; }
+.o { background: var(--or); }
+.n { background: var(--navy); }
+.tg {
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 99px;
+  padding: 6px 10px;
+  text-align: center;
+  width: 100%;
+  letter-spacing: 0.2px;
+}
+.to { background: #fde4d4; color: #c2480d; }
+.tb { background: #dbe6ff; color: #1f4bb8; }
+.tg.ok { background: var(--success-bg); color: #17703f; }
+.tg.dn { background: #ebe8f8; color: #4b3fa3; }
+.tg.cx { background: #fde8e8; color: #b42323; }
+.rg .tg { display: block; }
+.when {
+  display: block;
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: 2px;
+  text-align: center;
+}
+.empty {
+  text-align: center;
+  color: var(--mute);
+  font-weight: 600;
+  padding: 28px 16px;
+  font-size: 15px;
+}
+
+/* ——— Booking actions ——— */
+.pro.bk { flex-wrap: wrap; }
+.act {
+  flex: 1 0 100%;
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.act button {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 99px;
+  font-weight: 800;
+  font-size: 14px;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.act button:active { transform: scale(0.97); }
+.act .pri {
+  background: linear-gradient(180deg, var(--or2), var(--or));
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(244,102,27,0.3);
+}
+.act .gh {
+  background: transparent;
+  border: 2px solid var(--line);
+  color: var(--ink);
+}
+
+/* ——— Bottom Nav ——— */
+nav {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  background: var(--navy);
+  border-radius: 24px 24px 0 0;
+  padding: 10px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+  color: #c3c8e8;
+  z-index: 5;
+  box-shadow: 0 -8px 28px rgba(11,22,84,0.18);
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-weight: 700;
+  font-size: 11.5px;
+  color: #9aa3d4;
+  padding: 6px 2px;
+  position: relative;
+  border-radius: 12px;
+  transition: color 0.2s, background 0.2s;
+}
+.tabs button svg { width: 26px; height: 26px; transition: transform 0.2s var(--ease); }
+.tabs button[aria-current="page"] {
+  color: var(--or);
+}
+.tabs button[aria-current="page"] svg {
+  transform: translateY(-1px);
+}
+.tabs button:active { background: rgba(255,255,255,0.06); }
+.nb {
+  position: absolute;
+  top: 0;
+  right: 16%;
+  background: var(--or);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  border-radius: 99px;
+  min-width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--navy);
+  padding: 0 3px;
+}
+
+/* ——— Profile stats ——— */
+#prof { padding: 0 14px 20px; }
+#prof h3 { margin: 22px 6px 12px; }
+#prof .list { padding: 0; }
+.ms {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+.ms > div {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 14px 8px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 1px solid rgba(11,22,84,0.04);
+}
+.ms b { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+.ms small { color: var(--mute); font-size: 11.5px; font-weight: 600; }
+.ms i { font-style: normal; font-weight: 800; font-size: 12px; color: var(--success); }
+.ms i.gs { color: #f6a81a; letter-spacing: 1px; }
+
+/* ——— Plan banner ——— */
+.plan {
+  margin-top: 14px;
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, #ff8a2a, #ee5a10);
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow-or);
+}
+.plan small { font-weight: 700; font-size: 14px; display: block; }
+.plan b { font-size: 22px; font-weight: 800; }
+.plan .cta {
+  background: #fff;
+  color: #c2480d;
+  font-size: 14px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ——— CTA & buttons ——— */
+.cta {
+  background: linear-gradient(180deg, var(--or2), var(--or));
+  color: #fff;
+  font-weight: 800;
+  font-size: 16px;
+  border-radius: 14px;
+  padding: 14px 24px;
+  box-shadow: 0 6px 18px rgba(244,102,27,0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.cta:active {
+  transform: scale(0.97);
+  box-shadow: 0 3px 10px rgba(244,102,27,0.25);
+}
+.up {
+  width: 100%;
+  background: var(--navy);
+  color: #fff;
+  font-weight: 800;
+  border-radius: 14px;
+  padding: 14px;
+  transition: transform 0.15s, opacity 0.15s;
+}
+.up:active { transform: scale(0.98); opacity: 0.9; }
+
+/* ——— Services ——— */
+.avs {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 22px;
+  flex: none;
+  overflow: hidden;
+}
+.avs img { width: 100%; height: 100%; object-fit: cover; }
+.st {
+  align-self: flex-start;
+  margin-top: 4px;
+  background: var(--success-bg);
+  color: #17703f;
+  font-weight: 700;
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 13px;
+  transition: background 0.2s, color 0.2s;
+}
+.st[aria-pressed="false"] {
+  background: #e8e8ed;
+  color: #5a5f78;
+}
+.sw { margin: 0; align-self: center; }
+.x {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fde4d4;
+  color: #c2480d;
+  font-weight: 800;
+  transition: transform 0.15s;
+}
+.x:active { transform: scale(0.9); }
+
+/* ——— Chips ——— */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 14px;
+}
+.chip {
+  background: var(--card);
+  border: 2px solid var(--line);
+  border-radius: 99px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.15s;
+}
+.chip:active { transform: scale(0.96); }
+.chip[aria-pressed="true"] {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.chip .cnt { opacity: 0.7; font-weight: 800; margin-left: 3px; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .chip[aria-pressed="true"] {
+    background: var(--or);
+    border-color: var(--or);
+  }
+}
+:root[data-theme="dark"] .chip[aria-pressed="true"] {
+  background: var(--or);
+  border-color: var(--or);
+}
+
+/* ——— Add service form ——— */
+.addp {
+  margin: 0 14px 20px;
+  background: var(--card);
+  border-radius: 18px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(11,22,84,0.04);
+  animation: fadeUp 0.3s var(--ease);
+}
+.addp .chips { padding: 0; max-height: 160px; overflow-y: auto; }
+.addp label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.addp input, .addp textarea, .addp select {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.2s;
+}
+.addp input:focus, .addp textarea:focus, .addp select:focus {
+  border-color: var(--or);
+  outline: none;
+}
+
+/* ——— Inbox / Chat ——— */
+.cv { width: 100%; text-align: left; font: inherit; color: inherit; border: 0; }
+.cv .info small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bd2 {
+  background: var(--or);
+  color: #fff;
+  font-weight: 800;
+  font-size: 11px;
+  border-radius: 99px;
+  min-width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+}
+.msgs {
+  display: grid;
+  gap: 8px;
+  padding: 16px 14px;
+  min-height: 180px;
+}
+.mg {
+  max-width: 78%;
+  padding: 11px 15px;
+  border-radius: 18px;
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.4;
+  animation: fadeUp 0.25s var(--ease);
+}
+.mg.them {
+  background: var(--card);
+  justify-self: start;
+  box-shadow: var(--shadow);
+  border-bottom-left-radius: 6px;
+}
+.mg.me {
+  background: linear-gradient(135deg, var(--or2), var(--or));
+  color: #fff;
+  justify-self: end;
+  border-bottom-right-radius: 6px;
+  box-shadow: 0 4px 12px rgba(244,102,27,0.25);
+}
+.cmp {
+  display: flex;
+  gap: 8px;
+  padding: 0 14px 18px;
+}
+.cmp input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+}
+.cmp input:focus { border-color: var(--or); outline: none; }
+.cmp button {
+  width: 48px;
+  border-radius: 14px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 18px;
+  transition: transform 0.15s;
+}
+.cmp button:active { transform: scale(0.92); }
+.vh.th {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.vh.th button {
+  font-size: 24px;
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  transition: background 0.2s;
+}
+.vh.th button:hover { background: rgba(255,255,255,0.1); }
+
+/* ——— AI Marketing ——— */
+.pst {
+  position: relative;
+  border-radius: 16px;
+  padding: 22px 16px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #0f2070, #f4661b);
+  display: grid;
+  gap: 6px;
+  animation: fadeUp 0.35s var(--ease);
+  box-shadow: var(--shadow-lg);
+}
+.pst .pe { font-size: 42px; }
+.pst b { font-size: 22px; }
+.pst em {
+  background: #ffb81f;
+  color: #222;
+  font-style: normal;
+  font-weight: 800;
+  border-radius: 8px;
+  padding: 4px 12px;
+  justify-self: center;
+}
+.pst .pl {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+
+/* ——— Ratings ——— */
+.bar {
+  display: grid;
+  grid-template-columns: 28px 1fr 36px;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+.bar i {
+  height: 7px;
+  border-radius: 99px;
+  background: var(--line);
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.bar i:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--w);
+  border-radius: 99px;
+  background: linear-gradient(90deg, #f6a81a, #ffc94a);
+}
+.rp {
+  background: #f3f1ff;
+  color: #1a1840;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  margin-top: 6px;
+}
+:root[data-theme="dark"] .rp,
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .rp {
+    background: #252a52;
+    color: #e8e6ff;
+  }
+}
+
+/* ——— Subscription table ——— */
+.pt { overflow-x: auto; margin-top: 8px; }
+.pt table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 280px;
+}
+.pt th, .pt td {
+  padding: 11px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-weight: 500;
+  color: var(--ink);
+}
+.pt thead th { font-weight: 800; font-size: 14px; }
+.pt thead th.pm { color: var(--or); }
+.pt tbody th { text-align: left; font-weight: 500; }
+.pt tbody tr:first-child td { font-weight: 800; font-size: 15px; }
+.pt tbody tr:last-child th,
+.pt tbody tr:last-child td { border-bottom: 0; }
+.pt tfoot th, .pt tfoot td {
+  border-bottom: 0;
+  padding-top: 14px;
+  vertical-align: middle;
+}
+.pt tfoot th { font-weight: 800; }
+.bd {
+  display: inline-block;
+  background: var(--success-bg);
+  color: #17703f;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 6px;
+}
+.ml {
+  list-style: none;
+  margin: 10px 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.ml li:before {
+  content: "✓";
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: var(--success);
+  color: #fff;
+  font-size: 12px;
+}
+.ml small { color: var(--mute); font-weight: 500; }
+.pb {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 13px;
+  line-height: 1.2;
+  transition: transform 0.15s;
+}
+.pb:active { transform: scale(0.97); }
+.pb.pri {
+  background: linear-gradient(180deg, var(--or2), var(--or));
+  color: #fff;
+}
+.pb.gh {
+  background: transparent;
+  border: 2px solid var(--line);
+  color: var(--ink);
+}
+.pb.arm { border-color: var(--or); color: var(--or); }
+
+/* ——— Drawer ——— */
+.scrim {
+  position: fixed;
+  top: 0; bottom: 0;
+  left: max(0px, calc((100vw - 440px) / 2));
+  width: min(100vw, 440px);
+  background: rgba(5, 8, 30, 0.55);
+  z-index: 14;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s var(--ease), visibility 0.28s;
+  backdrop-filter: blur(4px);
+}
+.scrim.open { opacity: 1; visibility: visible; }
+.drawer {
+  position: fixed;
+  top: 0; bottom: 0;
+  left: max(0px, calc((100vw - 440px) / 2));
+  width: min(290px, 84vw);
+  z-index: 15;
+  background: linear-gradient(175deg, #1a1788 0%, #221e9c 50%, #2a25b0 100%);
+  color: #fff;
+  padding: 16px 12px;
+  overflow-y: auto;
+  transform: translateX(-104%);
+  visibility: hidden;
+  transition: transform 0.3s var(--ease), visibility 0.3s;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 8px 0 32px rgba(0,0,0,0.25);
+}
+.drawer.open { transform: none; visibility: visible; }
+.dx {
+  align-self: flex-end;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  color: #fff;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+.dx:hover { background: rgba(255,255,255,0.12); }
+.db { text-align: center; margin: -4px 0 20px; }
+.db svg { width: 56px; height: 56px; }
+.db h1 {
+  margin: 4px 0;
+  font-size: 24px;
+  line-height: 1.05;
+  font-weight: 800;
+}
+.db p { margin: 4px 0 0; font-size: 13px; opacity: 0.8; }
+#dnav button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 3px;
+  text-align: left;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+#dnav button:hover { background: rgba(255,255,255,0.1); }
+#dnav button[aria-current] {
+  background: linear-gradient(90deg, #6c4cf1, #8a63f5);
+  font-weight: 800;
+  box-shadow: 0 4px 14px rgba(108,76,241,0.35);
+}
+#dnav .ic { width: 24px; text-align: center; font-size: 18px; }
+#dnav .badge {
+  margin-left: auto;
+  background: #ef3b4b;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 99px;
+  min-width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+}
+.dup {
+  margin-top: 16px;
+  border-radius: 16px;
+  padding: 16px 12px;
+  text-align: center;
+  background: linear-gradient(160deg, #4b3fe0, #2a25b0);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+.dup h4 { margin: 6px 0 4px; font-size: 16px; }
+.dup p { margin: 0 0 12px; font-size: 12.5px; opacity: 0.85; }
+.gold {
+  background: linear-gradient(180deg, #ffbf2e, #f29b0c);
+  color: #3b2600;
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 10px 22px;
+  box-shadow: 0 4px 12px rgba(242,155,12,0.35);
+  transition: transform 0.15s;
+}
+.gold:active { transform: scale(0.97); }
+
+/* ——— Toast ——— */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px);
+  background: #fff;
+  color: var(--navy);
+  font-weight: 700;
+  padding: 12px 18px;
+  border-radius: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+  z-index: 20;
+  box-shadow: 0 10px 32px rgba(0,0,0,0.28);
+  max-width: 88vw;
+  text-align: center;
+  font-size: 14px;
+}
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+#toast.ut { pointer-events: auto; }
+
+/* ——— Utilities ——— */
+[hidden] { display: none !important; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@media (max-width: 380px) {
+  .hero h2, .wc h2 { font-size: 22px; }
+  .rg { width: 104px; }
+  .title b { font-size: 22px; }
+  .cats button span { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+:root { color-scheme: light dark; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+h2[tabindex="-1"]:focus { outline: none; }
 </style>
 </head>
 <body>
 <div class="app">
-  <header class="top"><button class="ib" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" style="width:28px;height:28px"><path d="M5 9h22M5 16h22M5 23h22"/></svg></button>
-    <svg class="logo" viewBox="0 0 64 64" fill="#fff" aria-hidden="true"><path d="M20 4l3.5 9.5L33 17l-9.5 3.5L20 30l-3.5-9.5L7 17l9.5-3.5zM44 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM8 36l2 4.5 4.5 2-4.5 2L8 49l-2-4.5L1.5 42.500 6 40.500z"/><circle cx="26" cy="38" r="2.600"/><circle cx="40" cy="38" r="2.600"/><path d="M26 44q7 6 14 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M14 40q2 22 28 20 14-2 18-18-6 16-22 16-20 0-24-18z"/></svg>
+  <header class="top">
+    <button class="ib" id="hb" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" style="width:26px;height:26px"><path d="M5 9h22M5 16h22M5 23h22"/></svg>
+    </button>
+    <svg class="logo" viewBox="0 0 64 64" fill="#fff" aria-hidden="true">
+      <path d="M20 4l3.5 9.5L33 17l-9.5 3.5L20 30l-3.5-9.5L7 17l9.5-3.5zM44 6l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM8 36l2 4.5 4.5 2-4.5 2L8 49l-2-4.5L1.5 42.5 6 40.5z"/>
+      <circle cx="26" cy="38" r="2.6"/><circle cx="40" cy="38" r="2.6"/>
+      <path d="M26 44q7 6 14 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M14 40q2 22 28 20 14-2 18-18-6 16-22 16-20 0-24-18z"/>
+    </svg>
     <div class="title"><b>Service<br>Buddy AI</b><small>Philippines</small></div>
-    <button class="ib" id="sbtn" aria-label="Search"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="14" cy="14" r="9"/><path d="M21 21l8 8"/></svg></button>
-    <button class="ib" id="bell" aria-label="Notifications"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a2 2 0 0 1 2 2v1.200c4 1 6.500 4.500 6.500 8.800V20l3 4.500H4.500L7.500 20v-5c0-4.300 2.500-7.800 6.500-8.800V5a2 2 0 0 1 2-2zM12.500 26h7a3.500 3.500 0 0 1-7 0z"/></svg><i class="dot" id="dot"></i></button>
+    <button class="ib" id="sbtn" aria-label="Search">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="14" cy="14" r="9"/><path d="M21 21l8 8"/></svg>
+    </button>
+    <button class="ib" id="bell" aria-label="Notifications">
+      <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3a2 2 0 0 1 2 2v1.2c4 1 6.5 4.5 6.5 8.8V20l3 4.5H4.5L7.5 20v-5c0-4.3 2.5-7.8 6.5-8.8V5a2 2 0 0 1 2-2zM12.5 26h7a3.5 3.5 0 0 1-7 0z"/></svg>
+      <i class="dot" id="dot"></i>
+    </button>
   </header>
 
-  <div id="v-home"><section class="hero wc"><button class="av pic" data-key="me" aria-label="Change profile photo">JD</button><div><small>Welcome back,</small><h2>Juan Dela Cruz!</h2></div><span class="mid">Merchant id : 004568</span></section>
-  <div class="sb" id="sb"><input id="q" type="search" placeholder="Search customer, service or city…" aria-label="Search bookings"></div>
+  <div id="v-home">
+    <section class="hero wc">
+      <button class="av pic" data-key="me" aria-label="Change profile photo">JD</button>
+      <div><small>Welcome back,</small><h2>Juan Dela Cruz!</h2></div>
+      <span class="mid">Merchant id : 004568</span>
+    </section>
+    <div class="sb" id="sb"><input id="q" type="search" placeholder="Search customer, service or city…" aria-label="Search bookings"></div>
 
-  <h3>Categories</h3>
-  <div class="cats" id="cats" aria-label="Service categories, swipe left or right"></div>
-  <div class="cd" id="cdots"></div>
+    <h3>Categories</h3>
+    <div class="cats" id="cats" aria-label="Service categories, swipe left or right"></div>
+    <div class="cd" id="cdots"></div>
 
-  <div class="sec"><h3>🕒 Recent Bookings</h3><button id="all">See all →</button></div>
-  <div class="list" id="list" style="margin-top:-4px"></div>
+    <div class="sec"><h3>🕒 Recent Bookings</h3><button id="all">See all →</button></div>
+    <div class="list" id="list" style="margin-top:-4px"></div>
   </div>
-  <div id="v-bk" hidden><div class="vh"><h2>Bookings</h2><p>Manage your customer requests</p></div><div class="bsr"><input id="bq" type="search" placeholder="Search customer or service" aria-label="Search bookings by customer or service" autocomplete="off"></div><div class="chips" id="bchips"></div><div class="list" id="blist" style="margin-top:0"></div></div>
-  <div id="v-sv" hidden><div class="vh"><h2>My Services</h2><p>Services you offer to customers</p></div>
+
+  <div id="v-bk" hidden>
+    <div class="vh"><h2>Bookings</h2><p>Manage your customer requests</p></div>
+    <div class="bsr"><input id="bq" type="search" placeholder="Search customer or service" aria-label="Search bookings by customer or service" autocomplete="off"></div>
+    <div class="chips" id="bchips"></div>
+    <div class="list" id="blist" style="margin-top:0"></div>
+  </div>
+
+  <div id="v-sv" hidden>
+    <div class="vh"><h2>My Services</h2><p>Services you offer to customers</p></div>
     <div class="list" id="slist" style="margin-top:14px;padding-bottom:0"></div>
     <div style="padding:0 14px"><button class="cta" id="addbtn" style="width:100%;margin:14px 0" aria-expanded="false" aria-controls="addp">+ Add a service</button></div>
-    <div class="addp" id="addp" hidden><div class="chips" id="sugg"></div>
+    <div class="addp" id="addp" hidden>
+      <div class="chips" id="sugg"></div>
       <label>Service name<input id="sn" maxlength="30" placeholder="e.g. Welder"></label>
       <label>Rate per hour (₱)<input id="sr" type="number" min="1" inputmode="numeric" placeholder="350"></label>
-      <button class="cta" id="ssave">Save service</button></div></div>
-  <div id="v-in" hidden><div class="vh"><h2>Inbox</h2><p id="inc"></p></div><div class="list" id="ilist" style="margin-top:14px"></div></div>
-  <div id="v-th" hidden><div class="vh th"><button id="back" aria-label="Back to inbox">←</button><div><h2 id="thn"></h2><p id="thp">Customer</p></div></div>
-    <div class="msgs" id="msgs"></div><div class="chips" id="qr" style="padding-top:0"></div>
-    <div class="cmp"><input id="mi" placeholder="Type a message…" aria-label="Message"><button id="send" aria-label="Send message">➤</button></div></div>
-  <div id="v-pf" hidden><div class="vh"><h2>Juan Dela Cruz</h2><p>Merchant id : 004568</p><button class="st" id="on" aria-pressed="true">● Online</button></div>
-    <div style="padding:14px 14px 20px"><div class="ms" style="margin-top:0"><div><b>12</b><small>Bookings this month</small><i>↑ +20%</i></div><div><b>48</b><small>New customers</small><i>↑ +15%</i></div><div><b>4.8</b><small>Average rating</small><i class="gs">★★★★★</i></div></div>
-    <div class="plan"><div><small>👑 <span id="hpn">Premium</span> Plan</small><b id="hpp">₱399/month</b></div><button class="cta" data-v="sb">Manage Plan</button></div>
-    <button class="up" style="margin-top:14px" data-toast="You have been logged out (demo)">Log out</button></div></div>
+      <button class="cta" id="ssave">Save service</button>
+    </div>
+  </div>
 
+  <div id="v-in" hidden>
+    <div class="vh"><h2>Inbox</h2><p id="inc"></p></div>
+    <div class="list" id="ilist" style="margin-top:14px"></div>
+  </div>
 
-  <div id="v-mk" hidden><div class="vh"><h2>AI Marketing</h2><p>Premium • captions, posters &amp; videos</p></div>
-    <div class="addp" id="mklock" hidden style="margin:14px"><b>🔒 Premium feature</b><span style="color:var(--mute);font-weight:500">AI videos, posters and captions are included with the Premium plan (₱399/month).</span><button class="cta" data-pl="Premium">Upgrade to Premium</button></div>
-    <div style="padding:14px" id="mkbody"><div class="ms" style="margin-top:0;grid-template-columns:1fr 1fr"><div><b id="qv">4</b><small>Videos left this month</small></div><div><b id="qp">10</b><small>Posters left this month</small></div></div>
-    <div class="addp" style="margin:14px 0 0"><label>Service to promote<select id="mks"></select></label>
-      <div class="chips" id="mkt"></div>
-      <button class="cta" id="mkg">Generate caption &amp; hashtags</button>
-      <textarea id="mkc" rows="5" hidden aria-label="Generated caption"></textarea><button class="chip" id="mkcp" hidden>Copy caption</button>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="up" id="mkpb">Create poster</button><button class="up" id="mkvb">Create video</button></div>
-      <div class="pst" id="mkp" hidden></div></div></div></div>
-  <div id="v-rv" hidden><div class="vh"><h2>Ratings &amp; Reviews</h2><p>What customers say about you</p></div>
-    <div style="padding:14px"><div class="pro" style="display:block"><div style="display:flex;gap:18px;align-items:center"><div style="text-align:center"><div style="font-size:46px;font-weight:800;line-height:1">4.8</div><div class="stars" style="color:#f6a81a">★★★★★</div><small style="color:var(--mute)">128 reviews</small></div>
-      <div style="flex:1"><div class="bar"><span>5★</span><i style="--w:78%"></i><span>78%</span></div><div class="bar"><span>4★</span><i style="--w:15%"></i><span>15%</span></div><div class="bar"><span>3★</span><i style="--w:5%"></i><span>5%</span></div><div class="bar"><span>2★</span><i style="--w:1%"></i><span>1%</span></div><div class="bar"><span>1★</span><i style="--w:1%"></i><span>1%</span></div></div></div></div>
-    <div class="list" id="rvl" style="padding:14px 0 0"></div></div></div>
-  <div id="v-sb" hidden><div class="vh"><h2>Subscription</h2><p>Manage your plan</p></div>
+  <div id="v-th" hidden>
+    <div class="vh th">
+      <button id="back" aria-label="Back to inbox">←</button>
+      <div><h2 id="thn"></h2><p id="thp">Customer</p></div>
+    </div>
+    <div class="msgs" id="msgs"></div>
+    <div class="chips" id="qr" style="padding-top:0"></div>
+    <div class="cmp"><input id="mi" placeholder="Type a message…" aria-label="Message"><button id="send" aria-label="Send message">➤</button></div>
+  </div>
+
+  <div id="v-pf" hidden>
+    <div class="vh">
+      <h2>Juan Dela Cruz</h2>
+      <p>Merchant id : 004568</p>
+      <button class="st" id="on" aria-pressed="true">● Online</button>
+    </div>
+    <div style="padding:14px 14px 20px">
+      <div class="ms" style="margin-top:0">
+        <div><b>12</b><small>Bookings this month</small><i>↑ +20%</i></div>
+        <div><b>48</b><small>New customers</small><i>↑ +15%</i></div>
+        <div><b>4.8</b><small>Average rating</small><i class="gs">★★★★★</i></div>
+      </div>
+      <div class="plan">
+        <div><small>👑 <span id="hpn">Premium</span> Plan</small><b id="hpp">₱399/month</b></div>
+        <button class="cta" data-v="sb">Manage Plan</button>
+      </div>
+      <button class="up" style="margin-top:14px" data-toast="You have been logged out (demo)">Log out</button>
+    </div>
+  </div>
+
+  <div id="v-mk" hidden>
+    <div class="vh"><h2>AI Marketing</h2><p>Premium • captions, posters &amp; videos</p></div>
+    <div class="addp" id="mklock" hidden style="margin:14px">
+      <b>🔒 Premium feature</b>
+      <span style="color:var(--mute);font-weight:500">AI videos, posters and captions are included with the Premium plan (₱399/month).</span>
+      <button class="cta" data-pl="Premium">Upgrade to Premium</button>
+    </div>
+    <div style="padding:14px" id="mkbody">
+      <div class="ms" style="margin-top:0;grid-template-columns:1fr 1fr">
+        <div><b id="qv">4</b><small>Videos left this month</small></div>
+        <div><b id="qp">10</b><small>Posters left this month</small></div>
+      </div>
+      <div class="addp" style="margin:14px 0 0">
+        <label>Service to promote<select id="mks"></select></label>
+        <div class="chips" id="mkt"></div>
+        <button class="cta" id="mkg">Generate caption &amp; hashtags</button>
+        <textarea id="mkc" rows="5" hidden aria-label="Generated caption"></textarea>
+        <button class="chip" id="mkcp" hidden>Copy caption</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <button class="up" id="mkpb">Create poster</button>
+          <button class="up" id="mkvb">Create video</button>
+        </div>
+        <div class="pst" id="mkp" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="v-rv" hidden>
+    <div class="vh"><h2>Ratings &amp; Reviews</h2><p>What customers say about you</p></div>
+    <div style="padding:14px">
+      <div class="pro" style="display:block">
+        <div style="display:flex;gap:18px;align-items:center">
+          <div style="text-align:center">
+            <div style="font-size:44px;font-weight:800;line-height:1">4.8</div>
+            <div class="stars" style="color:#f6a81a">★★★★★</div>
+            <small style="color:var(--mute)">128 reviews</small>
+          </div>
+          <div style="flex:1">
+            <div class="bar"><span>5★</span><i style="--w:78%"></i><span>78%</span></div>
+            <div class="bar"><span>4★</span><i style="--w:15%"></i><span>15%</span></div>
+            <div class="bar"><span>3★</span><i style="--w:5%"></i><span>5%</span></div>
+            <div class="bar"><span>2★</span><i style="--w:1%"></i><span>1%</span></div>
+            <div class="bar"><span>1★</span><i style="--w:1%"></i><span>1%</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="list" id="rvl" style="padding:14px 0 0"></div>
+    </div>
+  </div>
+
+  <div id="v-sb" hidden>
+    <div class="vh"><h2>Subscription</h2><p>Manage your plan</p></div>
     <div style="padding:14px 14px 20px;display:grid;gap:14px">
-      <div class="plan"><div><small>👑 <span id="sbn">Premium</span> Plan • <span id="sbs">Active</span></small><b id="sbp">₱399/month</b><small id="sbr" style="font-weight:500">Renews Dec 28, 2026</small></div><button class="cta" data-toast="Billing details opened">Billing</button></div>
-      <div class="addp" style="margin:0"><b id="sbbt">Your Premium benefits</b><ul class="ml" id="sbb" style="margin:0"><li>AI Promotional Videos <small>(4 per month)</small></li><li>Marketing Posters <small>(10 per month)</small></li><li>AI Captions &amp; Hashtags</li><li>Advanced AI customer chat</li><li>Automated customer follow-ups</li></ul></div>
-      <div class="addp" style="margin:0"><b>Compare plans</b><div class="pt"><table><thead><tr><th scope="col">Feature</th><th scope="col">Basic</th><th scope="col" class="pm">Premium</th></tr></thead><tbody><tr><th scope="row">Monthly subscription</th><td>₱199</td><td>₱399</td></tr><tr><th scope="row">Customer matching</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr><tr><th scope="row">Booking management</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr><tr><th scope="row">AI customer chat</th><td>Basic</td><td>Advanced</td></tr><tr><th scope="row">AI promotional videos</th><td><span aria-label="Not included">—</span></td><td>4 per month</td></tr><tr><th scope="row">Promotional posters</th><td><span aria-label="Not included">—</span></td><td>10 per month</td></tr><tr><th scope="row">AI marketing captions</th><td><span aria-label="Not included">—</span></td><td>Included</td></tr><tr><th scope="row">Customer follow-ups</th><td>Basic</td><td>Automated</td></tr></tbody><tfoot><tr><th scope="row">Your plan</th><td id="plb"></td><td id="plp"></td></tr></tfoot></table></div></div>
+      <div class="plan">
+        <div>
+          <small>👑 <span id="sbn">Premium</span> Plan • <span id="sbs">Active</span></small>
+          <b id="sbp">₱399/month</b>
+          <small id="sbr" style="font-weight:500">Renews Dec 28, 2026</small>
+        </div>
+        <button class="cta" data-toast="Billing details opened">Billing</button>
+      </div>
+      <div class="addp" style="margin:0">
+        <b id="sbbt">Your Premium benefits</b>
+        <ul class="ml" id="sbb" style="margin:0">
+          <li>AI Promotional Videos <small>(4 per month)</small></li>
+          <li>Marketing Posters <small>(10 per month)</small></li>
+          <li>AI Captions &amp; Hashtags</li>
+          <li>Advanced AI customer chat</li>
+          <li>Automated customer follow-ups</li>
+        </ul>
+      </div>
+      <div class="addp" style="margin:0">
+        <b>Compare plans</b>
+        <div class="pt">
+          <table>
+            <thead><tr><th scope="col">Feature</th><th scope="col">Basic</th><th scope="col" class="pm">Premium</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Monthly subscription</th><td>₱199</td><td>₱399</td></tr>
+              <tr><th scope="row">Customer matching</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr>
+              <tr><th scope="row">Booking management</th><td><span class="bd">Included</span></td><td><span class="bd">Included</span></td></tr>
+              <tr><th scope="row">AI customer chat</th><td>Basic</td><td>Advanced</td></tr>
+              <tr><th scope="row">AI promotional videos</th><td><span aria-label="Not included">—</span></td><td>4 per month</td></tr>
+              <tr><th scope="row">Promotional posters</th><td><span aria-label="Not included">—</span></td><td>10 per month</td></tr>
+              <tr><th scope="row">AI marketing captions</th><td><span aria-label="Not included">—</span></td><td>Included</td></tr>
+              <tr><th scope="row">Customer follow-ups</th><td>Basic</td><td>Automated</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Your plan</th><td id="plb"></td><td id="plp"></td></tr></tfoot>
+          </table>
+        </div>
+      </div>
       <button class="up" id="sbc">Cancel subscription</button>
-      <button class="chip" data-ca="Billing" style="justify-self:center">Need billing help? Contact admin</button></div></div>
-  <div id="v-ca" hidden><div class="vh th"><button id="caback" aria-label="Back">←</button><div><h2>Contact Admin</h2><p>We usually reply within 24 hours</p></div></div>
-    <div class="addp" style="margin-top:14px"><b>What do you need help with?</b><div class="chips" id="ctp"></div>
+      <button class="chip" data-ca="Billing" style="justify-self:center">Need billing help? Contact admin</button>
+    </div>
+  </div>
+
+  <div id="v-ca" hidden>
+    <div class="vh th">
+      <button id="caback" aria-label="Back">←</button>
+      <div><h2>Contact Admin</h2><p>We usually reply within 24 hours</p></div>
+    </div>
+    <div class="addp" style="margin-top:14px">
+      <b>What do you need help with?</b>
+      <div class="chips" id="ctp"></div>
       <label>Your message<textarea id="cam" rows="6" maxlength="500" placeholder="Describe your concern…"></textarea></label>
       <small id="cac" style="color:var(--mute);text-align:right">0/500</small>
       <button class="cta" id="cas">Send to admin</button>
-      <small style="color:var(--mute)">Your merchant ID (004568) and current plan are shared with the admin.</small></div></div>
-  <div id="v-st" hidden><div class="vh"><h2>Settings</h2><p>Preferences &amp; account</p></div>
-    <div class="list" id="stl" style="margin-top:14px;padding-bottom:0"></div>
-    <div class="addp" style="margin-top:14px"><label>Language<select id="lg"><option>English</option><option>Filipino</option><option>Cebuano</option></select></label><label>Service area<input id="sa" maxlength="40" placeholder="e.g. Quezon City"></label><button class="cta" id="ssv">Save settings</button></div>
-    <div style="padding:0 14px 20px"><button class="up" data-ca="" style="margin-bottom:10px;background:var(--or)">💬 Contact Admin</button><button class="up" data-toast="You have been logged out (demo)">Log out</button></div></div>
+      <small style="color:var(--mute)">Your merchant ID (004568) and current plan are shared with the admin.</small>
+    </div>
+  </div>
 
-  
-<nav aria-label="Main">
+  <div id="v-st" hidden>
+    <div class="vh"><h2>Settings</h2><p>Preferences &amp; account</p></div>
+    <div class="list" id="stl" style="margin-top:14px;padding-bottom:0"></div>
+    <div class="addp" style="margin-top:14px">
+      <label>Language<select id="lg"><option>English</option><option>Filipino</option><option>Cebuano</option></select></label>
+      <label>Service area<input id="sa" maxlength="40" placeholder="e.g. Quezon City"></label>
+      <button class="cta" id="ssv">Save settings</button>
+    </div>
+    <div style="padding:0 14px 20px">
+      <button class="up" data-ca="" style="margin-bottom:10px;background:var(--or)">💬 Contact Admin</button>
+      <button class="up" data-toast="You have been logged out (demo)">Log out</button>
+    </div>
+  </div>
+
+  <nav aria-label="Main">
     <div class="tabs" id="tabs"></div>
-    
   </nav>
 </div>
+
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
   <button class="dx" id="dx" aria-label="Close menu">✕</button>
-  <div class="db"><svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 30 32 8l26 22M14 26v28h36V26"/><path d="M22 40l8 6 10-8"/></svg><h1>Service<br>Buddy AI</h1><p>Find. Book. Grow.</p></div>
+  <div class="db">
+    <svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 30 32 8l26 22M14 26v28h36V26"/><path d="M22 40l8 6 10-8"/>
+    </svg>
+    <h1>Service<br>Buddy AI</h1>
+    <p>Find. Book. Grow.</p>
+  </div>
   <div id="dnav" role="navigation" aria-label="Menu"></div>
-  <div class="dup" id="dupc"><div style="font-size:30px">🚀</div><h4>Upgrade to Premium</h4><p>Get AI Videos, Posters &amp; More!</p><button class="gold" id="dgo">Go Premium</button></div>
+  <div class="dup" id="dupc">
+    <div style="font-size:28px">🚀</div>
+    <h4>Upgrade to Premium</h4>
+    <p>Get AI Videos, Posters &amp; More!</p>
+    <button class="gold" id="dgo">Go Premium</button>
+  </div>
   <p style="margin:auto 0 0;padding-top:16px;font-size:12px;opacity:.7;text-align:center">Powered by AI • Serving Metro Manila • Cebu • Davao</p>
 </aside>
 <div id="toast" role="status" aria-live="polite"></div>
+
 <script>
 const $=s=>document.querySelector(s);
 let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.remove("ut");t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200)}
@@ -277,7 +1409,7 @@ function renderCats(){const el=$("#cats"),x=el.scrollLeft;let h="";
 function dots(){const el=$("#cats"),p=Math.round(el.scrollLeft/el.clientWidth);document.querySelectorAll("#cdots button").forEach((b,i)=>b.setAttribute("aria-current",i===p))}
 function bcard(b){const n=esc(b[0]),st=b[3],cls={Pending:"tb",Confirmed:"ok",Completed:"dn",Cancelled:"cx"}[st]||"tb";
   const A=st==="Pending"?[["Confirmed","Accept","pri"],["Cancelled","Decline","gh"]]:st==="Confirmed"?[["Completed","Complete","pri"],["Cancelled","Cancel","gh"]]:[];
-  return `<article class="pro bk"><div class="ph"><div class="av" style="background:${b[5]}" aria-hidden="true">${esc(b[0].split(" ").map(w=>w[0]).join(""))}</div></div><div class="info"><b style="font-size:19px">${n}</b><small style="font-size:14px">${esc(b[1])} • ${esc(b[2])}</small></div><div class="rg"><span class="tg ${cls}" style="padding:9px 6px;font-size:15px;border-radius:99px">${st}</span><span class="when">${b[4]}</span></div>${A.length?`<div class="act">${A.map(a=>`<button class="${a[2]}" data-act="${a[0]}" data-n="${n}" aria-label="${a[1]} booking for ${n}">${a[1]}</button>`).join("")}</div>`:""}</article>`}
+  return `<article class="pro bk"><div class="ph"><div class="av" style="background:${b[5]}" aria-hidden="true">${esc(b[0].split(" ").map(w=>w[0]).join(""))}</div></div><div class="info"><b style="font-size:17px">${n}</b><small style="font-size:13.5px">${esc(b[1])} • ${esc(b[2])}</small></div><div class="rg"><span class="tg ${cls}" style="padding:8px 6px;font-size:13px;border-radius:99px">${st}</span><span class="when">${b[4]}</span></div>${A.length?`<div class="act">${A.map(a=>`<button class="${a[2]}" data-act="${a[0]}" data-n="${n}" aria-label="${a[1]} booking for ${n}">${a[1]}</button>`).join("")}</div>`:""}</article>`}
 const MSG={Pending:"Booking restored",Confirmed:"Booking accepted",Completed:"Marked as completed",Cancelled:"Booking cancelled"};
 function setStatus(n,st){const b=bks.find(x=>x[0]===n);if(!b||b[3]===st)return;const was=b[3];b[3]=st;
   try{const m=JSON.parse(localStorage.getItem("sbm-bst")||"{}");m[n]=st;localStorage.setItem("sbm-bst",JSON.stringify(m))}catch(e){}
@@ -319,7 +1451,7 @@ let svc=[{n:"Carpenter",r:350,on:true}];
 try{const j=localStorage.getItem("sbm-svc");if(j)svc=JSON.parse(j)}catch(e){}
 const saveSvc=()=>{try{localStorage.setItem("sbm-svc",JSON.stringify(svc))}catch(e){}};
 function renderSv(){
-  $("#slist").innerHTML=svc.length?svc.map((s,i)=>`<article class="pro"><div class="avs" style="background:#fde4d4;font-size:28px">${EM[s.n]||"🛠️"}</div><div class="info"><b style="font-size:18px">${esc(s.n)}</b><small style="font-size:14px">₱${s.r}/hour • ${s.on?"Visible to customers":"Hidden"}</small></div><div class="rg" style="width:auto;flex-direction:row;gap:8px"><button class="st sw" data-t="${i}" aria-pressed="${s.on}" aria-label="Toggle ${esc(s.n)}">${s.on?"On":"Off"}</button><button class="x" data-x="${i}" aria-label="Remove ${esc(s.n)}">✕</button></div></article>`).join(""):`<div class="empty">No services yet. Add your first one below.</div>`;
+  $("#slist").innerHTML=svc.length?svc.map((s,i)=>`<article class="pro"><div class="avs" style="background:#fde4d4;font-size:26px">${EM[s.n]||"🛠️"}</div><div class="info"><b style="font-size:16px">${esc(s.n)}</b><small style="font-size:13px">₱${s.r}/hour • ${s.on?"Visible to customers":"Hidden"}</small></div><div class="rg" style="width:auto;flex-direction:row;gap:8px"><button class="st sw" data-t="${i}" aria-pressed="${s.on}" aria-label="Toggle ${esc(s.n)}">${s.on?"On":"Off"}</button><button class="x" data-x="${i}" aria-label="Remove ${esc(s.n)}">✕</button></div></article>`).join(""):`<div class="empty">No services yet. Add your first one below.</div>`;
   $("#sugg").innerHTML=CATN.map(n=>`<button class="chip" data-s="${n}">${EM[n]} ${n}</button>`).join("")}
 $("#slist").onclick=e=>{const t=e.target.closest("[data-t]"),x=e.target.closest("[data-x]");
   if(t){const s=svc[+t.dataset.t];s.on=!s.on;saveSvc();renderSv()}
